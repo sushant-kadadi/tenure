@@ -32,7 +32,8 @@ Roblox scaled AI code review and autonomous merges ("Trust Is How Autonomy Scale
 ## Quickstart
 
 ```bash
-export ANTHROPIC_API_KEY=...            # FACTORY_MODEL defaults to claude-sonnet-5-5
+export ANTHROPIC_API_KEY=...            # from platform.claude.com/settings/keys; FACTORY_MODEL defaults to claude-sonnet-5-5
+# export ANTHROPIC_WORKSPACE_ID=...     # only if your key isn't scoped to a single workspace
 go build -o tenure ./cmd/tenure         # or: bazel build //cmd/tenure
 
 # 1. run a ticket against the demo monorepo (Go, Rust and C++ targets, built by Bazel)

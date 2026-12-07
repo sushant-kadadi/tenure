@@ -46,10 +46,11 @@ type Client interface {
 
 // Anthropic calls the Anthropic Messages API.
 type Anthropic struct {
-	APIKey  string
-	Model   string
-	BaseURL string
-	HTTP    *http.Client
+	APIKey      string
+	Model       string
+	BaseURL     string
+	WorkspaceID string // optional; needed for keys not scoped to one workspace
+	HTTP        *http.Client
 }
 
 // DefaultModel is used when FACTORY_MODEL is unset.
@@ -71,7 +72,8 @@ func NewAnthropicFromEnv() (*Anthropic, error) {
 		base = "https://api.anthropic.com"
 	}
 	return &Anthropic{APIKey: key, Model: model, BaseURL: strings.TrimRight(base, "/"),
-		HTTP: &http.Client{Timeout: 5 * time.Minute}}, nil
+		WorkspaceID: os.Getenv("ANTHROPIC_WORKSPACE_ID"),
+		HTTP:        &http.Client{Timeout: 5 * time.Minute}}, nil
 }
 
 type apiReq struct {
@@ -119,6 +121,9 @@ func (a *Anthropic) Complete(ctx context.Context, req Request) (Response, error)
 		hreq.Header.Set("content-type", "application/json")
 		hreq.Header.Set("x-api-key", a.APIKey)
 		hreq.Header.Set("anthropic-version", "2023-06-01")
+		if a.WorkspaceID != "" {
+			hreq.Header.Set("anthropic-workspace-id", a.WorkspaceID)
+		}
 		res, err := a.HTTP.Do(hreq)
 		if err != nil {
 			lastErr = err
