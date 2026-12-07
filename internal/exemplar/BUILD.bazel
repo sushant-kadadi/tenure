@@ -1,0 +1,15 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "exemplar",
+    srcs = ["exemplar.go"],
+    importpath = "github.com/sushant-kadadi/tenure/internal/exemplar",
+    visibility = ["//:__subpackages__"],
+)
+
+go_test(
+    name = "exemplar_test",
+    srcs = ["exemplar_test.go"],
+    embed = [":exemplar"],
+    data = ["//exemplars"],
+)

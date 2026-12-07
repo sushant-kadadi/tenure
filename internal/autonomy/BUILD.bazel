@@ -1,0 +1,16 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "autonomy",
+    srcs = ["autonomy.go"],
+    importpath = "github.com/sushant-kadadi/tenure/internal/autonomy",
+    visibility = ["//:__subpackages__"],
+    deps = ["//internal/events", "//internal/metrics"],
+)
+
+go_test(
+    name = "autonomy_test",
+    srcs = ["autonomy_test.go"],
+    embed = [":autonomy"],
+    deps = ["//internal/events"],
+)

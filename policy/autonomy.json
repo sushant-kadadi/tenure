@@ -1,0 +1,23 @@
+{
+  "default_level": 1,
+  "levels": {
+    "targets/go": 1,
+    "targets/rust": 1,
+    "targets/cpp": 1
+  },
+  "ceilings": {
+    "cmd": 1,
+    "internal": 1,
+    "policy": 0,
+    "deploy": 1
+  },
+  "promote": {
+    "min_changes": 20,
+    "max_change_failure_rate": 0.05,
+    "max_rework_rate": 0.1,
+    "min_review_acceptance": 0.6,
+    "max_abandon_rate": 0.25
+  },
+  "demote_on_failure": true,
+  "demote_change_failure_rate_above": 0.15
+}

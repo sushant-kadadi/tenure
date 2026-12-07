@@ -1,0 +1,6 @@
+apiVersion: v2
+name: tenure
+description: Agentic software factory where AI agents earn autonomy through rules, gates and production signals
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

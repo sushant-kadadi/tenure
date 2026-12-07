@@ -1,0 +1,44 @@
+image:
+  repository: ghcr.io/sushant-kadadi/tenure
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+# Repository the agents work on. Cloned into the work volume on start.
+repo:
+  url: https://github.com/sushant-kadadi/tenure
+  branch: main
+  # Secret with key "token" for private repos (optional)
+  tokenSecret: ""
+
+# Model gateway. For on-prem / air-gapped installs, point baseURL at an
+# internal Anthropic-compatible gateway and leave the public API unreachable.
+model:
+  name: claude-sonnet-5-5
+  baseURL: https://api.anthropic.com
+  # Secret with key "api-key" holding ANTHROPIC_API_KEY
+  apiKeySecret: tenure-anthropic
+
+factory:
+  testCommand: "bazel test //..."
+  cryptoBlock: false
+  bazelRdeps: true
+  iterations: 3
+
+# Autonomy policy (JSON). Empty = use the policy file in the repo.
+policy: ""
+
+persistence:
+  size: 20Gi
+  storageClass: ""
+
+service:
+  port: 8080
+
+resources:
+  requests: {cpu: "1", memory: 2Gi}
+  limits: {cpu: "4", memory: 8Gi}
+
+# Agents should not have open egress. Allow only the model gateway, git host
+# and Bazel caches through your egress proxy / NetworkPolicy.
+networkPolicy:
+  enabled: true

@@ -1,0 +1,17 @@
+common --enable_bzlmod
+build --incompatible_strict_action_env
+test --test_output=errors
+
+# Remote cache + build event UI (BuildBuddy free tier or any REAPI cache).
+# Put your key in a user.bazelrc (git-ignored):
+#   build:remote --remote_header=x-buildbuddy-api-key=YOUR_KEY
+build:remote --bes_results_url=https://app.buildbuddy.io/invocation/
+build:remote --bes_backend=grpcs://remote.buildbuddy.io
+build:remote --remote_cache=grpcs://remote.buildbuddy.io
+build:remote --remote_timeout=3600
+
+# CI profile
+build:ci --config=remote
+build:ci --noshow_progress
+
+try-import %workspace%/user.bazelrc

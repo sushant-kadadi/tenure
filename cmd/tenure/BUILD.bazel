@@ -1,0 +1,19 @@
+load("@rules_go//go:def.bzl", "go_binary")
+
+go_binary(
+    name = "tenure",
+    srcs = ["main.go"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//internal/autonomy",
+        "//internal/events",
+        "//internal/exemplar",
+        "//internal/gates",
+        "//internal/llm",
+        "//internal/metrics",
+        "//internal/miner",
+        "//internal/pipeline",
+        "//internal/risk",
+        "//internal/sandbox",
+    ],
+)

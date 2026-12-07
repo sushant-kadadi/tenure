@@ -1,0 +1,12 @@
+id: rust-no-unwrap
+title: "No unwrap/expect in library code"
+severity: warn
+source: "manual"
+support: 0
+paths:
+  - "**/*.rs"
+rule: |
+  Library code returns Result and lets the caller decide. unwrap()/expect() are allowed
+  only in tests, or with a comment proving the invariant.
+rationale: |
+  A panic in a library takes down the caller's process.

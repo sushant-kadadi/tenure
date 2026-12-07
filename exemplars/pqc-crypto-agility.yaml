@@ -1,0 +1,13 @@
+id: pqc-crypto-agility
+title: "No new classical public-key crypto; keep algorithms configurable"
+severity: block
+source: "manual"
+support: 0
+paths: []
+rule: |
+  Do not introduce new RSA, ECDSA, ECDH or Ed25519 usage. For key exchange prefer hybrid
+  X25519MLKEM768; for signatures plan ML-DSA. Algorithm choice must come from config,
+  not hard-coded constants, so it can be rotated without a code change.
+rationale: |
+  NSA's Dec 2026 advisory and CNSA 2.0 timelines make every new classical dependency
+  future migration debt.

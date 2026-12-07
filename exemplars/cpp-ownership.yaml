@@ -1,0 +1,15 @@
+id: cpp-ownership
+title: "No raw owning pointers in C++"
+severity: block
+source: "manual"
+support: 0
+paths:
+  - "**/*.cc"
+  - "**/*.h"
+  - "**/*.cpp"
+  - "**/*.hpp"
+rule: |
+  Use std::unique_ptr / std::shared_ptr or value types for ownership. No naked new/delete.
+  Mark single-argument constructors explicit. Prefer std::string_view for read-only string params.
+rationale: |
+  Ownership bugs are the most common C++ review finding and the most expensive in production.

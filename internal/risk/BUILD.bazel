@@ -1,0 +1,16 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "risk",
+    srcs = ["risk.go"],
+    importpath = "github.com/sushant-kadadi/tenure/internal/risk",
+    visibility = ["//:__subpackages__"],
+    deps = ["//internal/exemplar", "//internal/sandbox"],
+)
+
+go_test(
+    name = "risk_test",
+    srcs = ["risk_test.go"],
+    embed = [":risk"],
+    deps = ["//internal/sandbox"],
+)

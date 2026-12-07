@@ -1,0 +1,16 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "miner",
+    srcs = ["miner.go"],
+    importpath = "github.com/sushant-kadadi/tenure/internal/miner",
+    visibility = ["//:__subpackages__"],
+    deps = ["//internal/exemplar", "//internal/jsonx", "//internal/llm"],
+)
+
+go_test(
+    name = "miner_test",
+    srcs = ["miner_test.go"],
+    embed = [":miner"],
+    deps = ["//internal/exemplar", "//internal/llm"],
+)

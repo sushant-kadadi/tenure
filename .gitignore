@@ -1,0 +1,6 @@
+bazel-*
+user.bazelrc
+/tenure
+.tenure/
+*.out
+target/

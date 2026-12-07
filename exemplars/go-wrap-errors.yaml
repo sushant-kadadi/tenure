@@ -1,0 +1,15 @@
+# Seed exemplar (manual). Replace/extend with `tenure mine`.
+id: go-wrap-errors
+title: "Wrap errors with context; never drop them"
+severity: block
+source: "manual"
+support: 0
+paths:
+  - "**/*.go"
+rule: |
+  Return errors with context using fmt.Errorf("doing X: %w", err).
+  Never assign an error to _ or ignore it without a comment explaining why.
+rationale: |
+  Bare errors lose the call path; dropped errors turn into silent data loss in production.
+examples:
+  - "return fmt.Errorf(\"load config %s: %w\", path, err)"

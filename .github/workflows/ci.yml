@@ -1,0 +1,38 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+      - run: go vet ./...
+      - run: go test -race ./...
+
+  bazel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: bazel-contrib/setup-bazel@0.14.0
+        with:
+          bazelisk-cache: true
+          disk-cache: ${{ github.workflow }}
+          repository-cache: true
+      - name: Build and test everything (Go, Rust, C++)
+        run: bazel test //...
+      - name: Blast radius of this change (what tenure's risk scorer sees)
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --depth=1 origin ${{ github.base_ref }}
+          files=$(git diff --name-only FETCH_HEAD HEAD | grep -E '\.(go|rs|cc|h)$|BUILD.bazel$' | tr '\n' ' ')
+          [ -z "$files" ] && exit 0
+          bazel query "rdeps(//..., set($files))" --keep_going --output=label || true

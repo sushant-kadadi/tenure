@@ -1,0 +1,14 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "jsonx",
+    srcs = ["jsonx.go"],
+    importpath = "github.com/sushant-kadadi/tenure/internal/jsonx",
+    visibility = ["//:__subpackages__"],
+)
+
+go_test(
+    name = "jsonx_test",
+    srcs = ["jsonx_test.go"],
+    embed = [":jsonx"],
+)

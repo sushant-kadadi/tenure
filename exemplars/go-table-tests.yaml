@@ -1,0 +1,12 @@
+id: go-table-tests
+title: "New behavior ships with table-driven tests"
+severity: warn
+source: "manual"
+support: 0
+paths:
+  - "**/*.go"
+rule: |
+  Any new exported function or changed behavior gets a table-driven test in the
+  package's _test.go, covering the edge cases (zero, negative, boundary, error).
+rationale: |
+  Reviewers repeatedly ask for edge-case coverage; table tests make it cheap to add.

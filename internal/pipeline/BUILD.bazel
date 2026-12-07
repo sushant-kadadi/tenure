@@ -1,0 +1,16 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "pipeline",
+    srcs = ["pipeline.go", "prompts.go"],
+    importpath = "github.com/sushant-kadadi/tenure/internal/pipeline",
+    visibility = ["//:__subpackages__"],
+    deps = ["//internal/autonomy", "//internal/events", "//internal/exemplar", "//internal/gates", "//internal/jsonx", "//internal/llm", "//internal/risk", "//internal/sandbox"],
+)
+
+go_test(
+    name = "pipeline_test",
+    srcs = ["pipeline_test.go"],
+    embed = [":pipeline"],
+    deps = ["//internal/autonomy", "//internal/events", "//internal/exemplar", "//internal/gates", "//internal/llm", "//internal/risk", "//internal/sandbox"],
+)
