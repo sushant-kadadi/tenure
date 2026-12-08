@@ -36,6 +36,19 @@ func TestEndToEndWithScriptedAgents(t *testing.T) {
 	if _, err := exec.LookPath("git"); err != nil {
 		t.Skip("git not on PATH")
 	}
+	// Under `bazel test` there is no HOME, so the inner `go test` has no build
+	// cache or GOPATH and fails. Give it its own, and keep it offline.
+	if os.Getenv("HOME") == "" {
+		scratch := t.TempDir()
+		if os.Getenv("GOCACHE") == "" && os.Getenv("XDG_CACHE_HOME") == "" {
+			t.Setenv("GOCACHE", filepath.Join(scratch, "gocache"))
+		}
+		if os.Getenv("GOPATH") == "" {
+			t.Setenv("GOPATH", filepath.Join(scratch, "gopath"))
+		}
+		t.Setenv("GOTOOLCHAIN", "local")
+		t.Setenv("GOPROXY", "off")
+	}
 	repo := t.TempDir()
 	write := func(p, s string) {
 		full := filepath.Join(repo, p)
