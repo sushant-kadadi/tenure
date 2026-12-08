@@ -10,6 +10,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/sushant-kadadi/tenure/internal/exemplar"
 	"github.com/sushant-kadadi/tenure/internal/sandbox"
 )
 
@@ -110,6 +111,38 @@ func (c Command) Run(ctx context.Context, dir string, _ Change) Result {
 			Message: fmt.Sprintf("`%s` exited %d", strings.Join(c.Cmd, " "), r.ExitCode)}}
 	}
 	return res
+}
+
+// OnlyIf runs Inner only when the change touches one of Paths, and passes
+// without running otherwise. It keeps expensive gates off the hot path: the
+// first-day onboarding check only matters when docs or build files change.
+type OnlyIf struct {
+	Inner Gate
+	Paths []string
+}
+
+// Name implements Gate.
+func (o OnlyIf) Name() string { return o.Inner.Name() }
+
+// Run implements Gate.
+func (o OnlyIf) Run(ctx context.Context, dir string, ch Change) Result {
+	for _, f := range ch.Files {
+		for _, p := range o.Paths {
+			if exemplar.Match(p, f) {
+				return o.Inner.Run(ctx, dir, ch)
+			}
+		}
+	}
+	return Result{Gate: o.Name(), Pass: true, Output: "skipped: change touches no matching files"}
+}
+
+// OnboardingPaths are files whose changes can break a new engineer's setup:
+// docs, build definitions, dependency manifests and dev-environment config.
+var OnboardingPaths = []string{
+	"**/README*", "**/CONTRIBUTING*", "docs/**", "**/Makefile", "**/Dockerfile",
+	"MODULE.bazel", "WORKSPACE*", ".bazelrc", ".bazelversion", "**/BUILD.bazel",
+	"**/go.mod", "**/Cargo.toml", "**/package.json", "**/pyproject.toml", "**/requirements*.txt",
+	".devcontainer/**", "**/docker-compose*.y*ml", "**/compose*.y*ml",
 }
 
 type pattern struct {
