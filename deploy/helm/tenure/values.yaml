@@ -10,13 +10,21 @@ repo:
   # Secret with key "token" for private repos (optional)
   tokenSecret: ""
 
-# Model gateway. For on-prem / air-gapped installs, point baseURL at an
-# internal Anthropic-compatible gateway and leave the public API unreachable.
+# Model gateway. provider "anthropic" calls the Anthropic Messages API (or an
+# internal Anthropic-compatible gateway at baseURL). provider "openai" calls any
+# OpenAI-compatible server, such as a self-hosted vLLM, SGLang or Emmy endpoint
+# inside the cluster, so no code leaves the network.
 model:
+  provider: anthropic
   name: claude-sonnet-5-5
   baseURL: https://api.anthropic.com
-  # Secret with key "api-key" holding ANTHROPIC_API_KEY
+  # Secret with key "api-key". Optional for provider "openai" if the server needs no key.
   apiKeySecret: tenure-anthropic
+  # Optional, provider "openai": pin temperature (e.g. 0) and seed for repeatable
+  # runs; cap output tokens to fit the served model's context window.
+  temperature: ""
+  seed: ""
+  maxOutputTokens: ""
 
 factory:
   testCommand: "bazel test //..."

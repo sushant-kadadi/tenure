@@ -1,6 +1,8 @@
-// Package llm is a small, dependency-free model gateway. v1 talks to the
-// Anthropic Messages API; BaseURL can point at any compatible gateway
-// (for example an on-prem proxy) so the same binary runs behind a firewall.
+// Package llm is a small, dependency-free model gateway. It talks to the
+// Anthropic Messages API or to any OpenAI-compatible chat completions endpoint
+// (vLLM, SGLang, Emmy, llama.cpp server ...), so the same binary can run
+// against a hosted model or a self-hosted one behind a firewall. NewFromEnv
+// picks the provider.
 package llm
 
 import (
@@ -105,26 +107,59 @@ func (a *Anthropic) Complete(ctx context.Context, req Request) (Response, error)
 		req.MaxTokens = 8192
 	}
 	body, _ := json.Marshal(apiReq{Model: a.Model, MaxTokens: req.MaxTokens, System: req.System, Messages: req.Messages})
+	headers := map[string]string{"x-api-key": a.APIKey, "anthropic-version": "2023-06-01"}
+	if a.WorkspaceID != "" {
+		headers["anthropic-workspace-id"] = a.WorkspaceID
+	}
+	status, raw, err := postJSON(ctx, a.HTTP, a.BaseURL+"/v1/messages", headers, body)
+	if err != nil {
+		return Response{}, err
+	}
+	var ar apiResp
+	if err := json.Unmarshal(raw, &ar); err != nil {
+		return Response{}, fmt.Errorf("llm: decode: %w", err)
+	}
+	if status != 200 {
+		msg := string(raw)
+		if ar.Error != nil {
+			msg = ar.Error.Message
+		}
+		return Response{}, fmt.Errorf("llm: HTTP %d: %s", status, msg)
+	}
+	var sb strings.Builder
+	for _, c := range ar.Content {
+		if c.Type == "text" {
+			sb.WriteString(c.Text)
+		}
+	}
+	return Response{Text: sb.String(), InputTokens: ar.Usage.InputTokens, OutputTokens: ar.Usage.OutputTokens, Model: ar.Model}, nil
+}
+
+// retryBase is the first retry delay; later retries double it. Tests shrink it.
+var retryBase = time.Second
+
+// postJSON POSTs body to url, retrying transport errors, 429 and 5xx up to
+// four attempts with exponential backoff. It returns the last status and body;
+// err is set only when no attempt produced a non-retryable response.
+func postJSON(ctx context.Context, hc *http.Client, url string, headers map[string]string, body []byte) (int, []byte, error) {
 	var lastErr error
 	for attempt := 0; attempt < 4; attempt++ {
 		if attempt > 0 {
 			select {
 			case <-ctx.Done():
-				return Response{}, ctx.Err()
-			case <-time.After(time.Duration(1<<attempt) * time.Second):
+				return 0, nil, ctx.Err()
+			case <-time.After(retryBase << attempt):
 			}
 		}
-		hreq, err := http.NewRequestWithContext(ctx, http.MethodPost, a.BaseURL+"/v1/messages", bytes.NewReader(body))
+		hreq, err := http.NewRequestWithContext(ctx, http.MethodPost, url, bytes.NewReader(body))
 		if err != nil {
-			return Response{}, err
+			return 0, nil, err
 		}
 		hreq.Header.Set("content-type", "application/json")
-		hreq.Header.Set("x-api-key", a.APIKey)
-		hreq.Header.Set("anthropic-version", "2023-06-01")
-		if a.WorkspaceID != "" {
-			hreq.Header.Set("anthropic-workspace-id", a.WorkspaceID)
+		for k, v := range headers {
+			hreq.Header.Set(k, v)
 		}
-		res, err := a.HTTP.Do(hreq)
+		res, err := hc.Do(hreq)
 		if err != nil {
 			lastErr = err
 			continue
@@ -135,26 +170,9 @@ func (a *Anthropic) Complete(ctx context.Context, req Request) (Response, error)
 			lastErr = fmt.Errorf("llm: HTTP %d: %s", res.StatusCode, truncate(string(raw), 300))
 			continue
 		}
-		var ar apiResp
-		if err := json.Unmarshal(raw, &ar); err != nil {
-			return Response{}, fmt.Errorf("llm: decode: %w", err)
-		}
-		if res.StatusCode != 200 {
-			msg := string(raw)
-			if ar.Error != nil {
-				msg = ar.Error.Message
-			}
-			return Response{}, fmt.Errorf("llm: HTTP %d: %s", res.StatusCode, msg)
-		}
-		var sb strings.Builder
-		for _, c := range ar.Content {
-			if c.Type == "text" {
-				sb.WriteString(c.Text)
-			}
-		}
-		return Response{Text: sb.String(), InputTokens: ar.Usage.InputTokens, OutputTokens: ar.Usage.OutputTokens, Model: ar.Model}, nil
+		return res.StatusCode, raw, nil
 	}
-	return Response{}, lastErr
+	return 0, nil, lastErr
 }
 
 func truncate(s string, n int) string {

@@ -44,7 +44,8 @@ Usage:
   tenure version
 
 Common flags (all commands): --repo DIR --events FILE --policy FILE --exemplars DIR
-Environment: ANTHROPIC_API_KEY, FACTORY_MODEL, ANTHROPIC_BASE_URL, GITHUB_TOKEN
+Environment: FACTORY_PROVIDER (anthropic|openai), FACTORY_MODEL, ANTHROPIC_API_KEY, ANTHROPIC_BASE_URL,
+  OPENAI_BASE_URL, OPENAI_API_KEY, FACTORY_TEMPERATURE, FACTORY_SEED, FACTORY_MAX_OUTPUT_TOKENS, GITHUB_TOKEN
 `
 
 type common struct {
@@ -153,7 +154,7 @@ func (lf *lineFlags) register(fs *flag.FlagSet) {
 
 func (lf *lineFlags) build(progress func(string)) (*pipeline.Pipeline, *events.Log, error) {
 	lf.resolve()
-	model, err := llm.NewAnthropicFromEnv()
+	model, err := llm.NewFromEnv()
 	if err != nil {
 		return nil, nil, err
 	}
@@ -536,7 +537,7 @@ func cmdMine(ctx context.Context, args []string) error {
 	if *repo == "" {
 		return errors.New("--github OWNER/REPO is required")
 	}
-	model, err := llm.NewAnthropicFromEnv()
+	model, err := llm.NewFromEnv()
 	if err != nil {
 		return err
 	}

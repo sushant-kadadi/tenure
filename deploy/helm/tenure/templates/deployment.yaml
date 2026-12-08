@@ -48,12 +48,35 @@ spec:
             - --policy=/etc/tenure/autonomy.json
             {{- end }}
           env:
+            - name: FACTORY_PROVIDER
+              value: {{ .Values.model.provider | default "anthropic" | quote }}
             - name: FACTORY_MODEL
               value: {{ .Values.model.name | quote }}
+            {{- if eq (.Values.model.provider | default "anthropic") "openai" }}
+            - name: OPENAI_BASE_URL
+              value: {{ .Values.model.baseURL | quote }}
+            {{- if .Values.model.apiKeySecret }}
+            - name: OPENAI_API_KEY
+              valueFrom: {secretKeyRef: {name: {{ .Values.model.apiKeySecret }}, key: api-key}}
+            {{- end }}
+            {{- if and (not (kindIs "invalid" .Values.model.temperature)) (ne (toString .Values.model.temperature) "") }}
+            - name: FACTORY_TEMPERATURE
+              value: {{ .Values.model.temperature | toString | quote }}
+            {{- end }}
+            {{- if and (not (kindIs "invalid" .Values.model.seed)) (ne (toString .Values.model.seed) "") }}
+            - name: FACTORY_SEED
+              value: {{ .Values.model.seed | toString | quote }}
+            {{- end }}
+            {{- with .Values.model.maxOutputTokens }}
+            - name: FACTORY_MAX_OUTPUT_TOKENS
+              value: {{ . | quote }}
+            {{- end }}
+            {{- else }}
             - name: ANTHROPIC_BASE_URL
               value: {{ .Values.model.baseURL | quote }}
             - name: ANTHROPIC_API_KEY
               valueFrom: {secretKeyRef: {name: {{ .Values.model.apiKeySecret }}, key: api-key}}
+            {{- end }}
           ports: [{name: http, containerPort: {{ .Values.service.port }}}]
           readinessProbe: {httpGet: {path: /healthz, port: http}}
           livenessProbe: {httpGet: {path: /healthz, port: http}, periodSeconds: 30}
