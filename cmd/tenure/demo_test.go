@@ -18,6 +18,7 @@ func TestDemoTellsTheWholeStory(t *testing.T) {
 			t.Skipf("%s not on PATH (e.g. inside the Bazel sandbox)", tool)
 		}
 	}
+	goTestEnv(t)
 	dir := filepath.Join(t.TempDir(), "demo")
 	stdout := os.Stdout
 	devnull, _ := os.Open(os.DevNull)
@@ -58,5 +59,18 @@ func TestDemoTellsTheWholeStory(t *testing.T) {
 	reports, _ := filepath.Glob(filepath.Join(dir, ".tenure", "changes", "*.md"))
 	if len(reports) != 3 {
 		t.Errorf("want 3 change reports, got %d", len(reports))
+	}
+}
+
+// goTestEnv gives the nested `go test` somewhere to keep its build cache.
+// Bazel's test sandbox runs without HOME, and without HOME (or GOCACHE) the
+// go command refuses to build, which looks like the agent's code not compiling.
+func goTestEnv(t *testing.T) {
+	t.Helper()
+	if os.Getenv("HOME") == "" {
+		t.Setenv("HOME", t.TempDir())
+	}
+	if os.Getenv("GOCACHE") == "" {
+		t.Setenv("GOCACHE", filepath.Join(os.Getenv("HOME"), ".cache", "go-build"))
 	}
 }
