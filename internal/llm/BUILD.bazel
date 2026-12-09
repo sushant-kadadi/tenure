@@ -1,8 +1,17 @@
-load("@rules_go//go:def.bzl", "go_library")
+load("@rules_go//go:def.bzl", "go_library", "go_test")
 
 go_library(
     name = "llm",
-    srcs = ["llm.go"],
+    srcs = [
+        "llm.go",
+        "openai.go",
+    ],
     importpath = "github.com/sushant-kadadi/tenure/internal/llm",
     visibility = ["//:__subpackages__"],
+)
+
+go_test(
+    name = "llm_test",
+    srcs = ["openai_test.go"],
+    embed = [":llm"],
 )

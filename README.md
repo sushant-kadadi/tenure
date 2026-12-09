@@ -23,7 +23,7 @@ ticket ─▶ plan ─▶ code ⇄ build/test ─▶ review ⇄ fix ─▶ gates
 | **Risk decides who looks** | Medium/high-risk changes always get a human, whatever the level. Risk combines size, sensitive paths, missing tests, gate warnings and the **exact Bazel reverse-dependency blast radius** (`bazel query rdeps`). |
 | **Gates nobody skips** | Build+test, secrets, a **post-quantum crypto gate** that flags new RSA/ECDSA/ECDH/Ed25519 and weak primitives in Go, Rust, C++ and Python (warn or block), and an optional **onboarding gate** ([first-day](https://github.com/sushant-kadadi/first-day)) for docs and build changes. |
 | **Measured, agent vs human** | Every stage writes to one event log. `tenure report` gives DORA Core 4 plus trust metrics (review acceptance, rework, abandon rate, tokens and $ per merged change), split by agent and human. |
-| **Runs anywhere** | One Go binary, no third-party Go dependencies. CLI for laptops, `serve` + Helm chart for Kubernetes, model gateway URL configurable for on-prem / air-gapped installs, Docker sandbox with no network by default. |
+| **Runs anywhere** | One Go binary, no third-party Go dependencies. CLI for laptops, `serve` + Helm chart for Kubernetes, Anthropic API or any OpenAI-compatible server (vLLM, SGLang, Emmy), so on-prem / air-gapped installs can run their own open-weight model, Docker sandbox with no network by default. |
 
 The trust-ladder and exemplar ideas are inspired by Andrew Swerdlow's public talks on how
 Roblox scaled AI code review and autonomous merges ("Trust Is How Autonomy Scales", ELC 2026;
@@ -70,6 +70,29 @@ cat .tenure/changes/*.md
 ```
 
 No Bazel locally? Use `--test "go test ./..."` and `--bazel-rdeps=false`.
+
+### Self-hosted models
+
+Any server with an OpenAI-compatible `/v1/chat/completions` endpoint works: vLLM, SGLang,
+Emmy, llama.cpp's server. Code then never leaves your network.
+
+```bash
+# on the GPU box, for example:
+vllm serve Qwen/Qwen3-Coder-30B-A3B-Instruct --max-model-len 65536
+
+export FACTORY_PROVIDER=openai
+export OPENAI_BASE_URL=http://gpu-box:8000/v1
+export FACTORY_MODEL=Qwen/Qwen3-Coder-30B-A3B-Instruct   # the name the server serves
+# export OPENAI_API_KEY=...                  # only if the server requires one
+export FACTORY_TEMPERATURE=0 FACTORY_SEED=1  # repeatable runs
+export FACTORY_MAX_OUTPUT_TOKENS=8192        # keep prompt + output inside the context window
+export FACTORY_PRICE_IN=0 FACTORY_PRICE_OUT=0  # per-million-token prices for the cost metric;
+                                               # set from your GPU cost per token, or 0
+./tenure run --ticket tickets/001-ratelimit-wait.md
+```
+
+`<think>` blocks from reasoning models are stripped before the pipeline parses the answer.
+In the Helm chart, set `model.provider: openai` and `model.baseURL` to the in-cluster service.
 
 ### Onboarding gate (first-day)
 
@@ -120,7 +143,7 @@ internal/risk       risk scoring + Bazel rdeps blast radius
 internal/gates      build/test, secrets, PQC crypto gates
 internal/metrics    DORA Core 4 + trust metrics, agent vs human
 internal/sandbox    local and Docker (no-network) runners
-internal/llm        model gateway (Anthropic Messages API, configurable base URL)
+internal/llm        model gateway (Anthropic Messages API or OpenAI-compatible, configurable base URL)
 targets/            demo Bazel monorepo: Go ratelimit, Rust checksum, C++ LRU
 tickets/            sample tickets for the agents
 deploy/helm/tenure  Kubernetes / on-prem install
@@ -135,4 +158,21 @@ fix, gates, risk, decision, event log) runs end to end with scripted agents in
 `go test ./...` and `tenure demo`. Live runs against the Claude API on the demo tickets, and results on real
 tickets, will be published here as they're collected. Built by [Sushant Kadadi](https://github.com/sushant-kadadi).
 
-License: Apache-2.0
+### Next experiment: what can a self-hosted model be trusted with?
+
+Air-gapped teams can't send code to a hosted API, so the question is which work a model they
+run themselves can safely take on. The plan:
+
+- Serve an open coding model on a single GPU and point tenure's gateway at it (see
+  [Self-hosted models](#self-hosted-models)).
+- Run it and a hosted frontier model through the same pipeline, on real issues from open-source
+  Go, Rust and C++ projects, scored by the tests from their actual fixes.
+- Report change-fail rate, rework, review acceptance, autonomy level and cost per merged change,
+  broken down by language and change type, across a range of promotion thresholds.
+- Compare serving engines inside the agent loop (end-to-end time and cost per merged change,
+  not just tokens per second).
+
+The result is meant to be a routing policy: which changes can go to the self-hosted model, at
+what autonomy level, and which should stay with a stronger model or a human.
+
+License: [Apache-2.0](LICENSE)

@@ -35,9 +35,16 @@ func j(v any) string { b, _ := json.Marshal(v); return string(b) }
 func goTestEnv(t *testing.T) {
 	t.Helper()
 	if os.Getenv("HOME") == "" {
+		// Inside the Bazel sandbox: no HOME, no cache and no network. Keep the
+		// nested go command local and offline so a failure means the code failed.
 		t.Setenv("HOME", t.TempDir())
+		if os.Getenv("GOPATH") == "" {
+			t.Setenv("GOPATH", filepath.Join(os.Getenv("HOME"), "go"))
+		}
+		t.Setenv("GOTOOLCHAIN", "local")
+		t.Setenv("GOPROXY", "off")
 	}
-	if os.Getenv("GOCACHE") == "" {
+	if os.Getenv("GOCACHE") == "" && os.Getenv("XDG_CACHE_HOME") == "" {
 		t.Setenv("GOCACHE", filepath.Join(os.Getenv("HOME"), ".cache", "go-build"))
 	}
 }

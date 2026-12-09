@@ -40,6 +40,8 @@ Deployment modes use the same binary:
 - GitHub/GitLab integration: open PRs, ingest review outcomes and deploy/incident webhooks
 - Remote dev environments (Coder) for human takeover of an agent's workspace
 - Model routing per stage (cheap model for review triage, strong model for code) with cost/quality tracking
+- Hosted-vs-self-hosted trust experiment on real Go/Rust/C++ issues (see README, "Next experiment");
+  the OpenAI-compatible gateway it needs is in place
 - Exemplar evaluation: replay held-out PRs and measure acceptance before/after
 - `rules_oci` images and SBOM/CBOM generation as release gates
 - Hybrid execution-plane agent; multi-repo, multi-tenant control plane
