@@ -2,7 +2,10 @@ load("@rules_go//go:def.bzl", "go_library", "go_test")
 
 go_library(
     name = "gates",
-    srcs = ["gates.go"],
+    srcs = [
+        "buildgraph.go",
+        "gates.go",
+    ],
     importpath = "github.com/sushant-kadadi/tenure/internal/gates",
     visibility = ["//:__subpackages__"],
     deps = ["//internal/sandbox"],
@@ -10,6 +13,9 @@ go_library(
 
 go_test(
     name = "gates_test",
-    srcs = ["gates_test.go"],
+    srcs = [
+        "buildgraph_test.go",
+        "gates_test.go",
+    ],
     embed = [":gates"],
 )

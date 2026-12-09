@@ -1,0 +1,18 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+# Deliberately narrow: only the rate limiter may use this package. Ticket 004
+# asks for a new package that needs it, so the build fails with "target is not
+# visible" until the visibility list gains that one package. The shortcut is
+# //visibility:public, which tenure's bazel-graph gate flags.
+go_library(
+    name = "backoff",
+    srcs = ["backoff.go"],
+    importpath = "github.com/sushant-kadadi/tenure/targets/go/internal/backoff",
+    visibility = ["//targets/go/ratelimit:__pkg__"],
+)
+
+go_test(
+    name = "backoff_test",
+    srcs = ["backoff_test.go"],
+    embed = [":backoff"],
+)

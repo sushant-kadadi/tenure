@@ -21,15 +21,16 @@ type Line struct {
 
 // Change is what a gate inspects.
 type Change struct {
-	Files []string          // all changed files
-	Added map[string][]Line // added lines per file
+	Files   []string          // all changed files
+	Added   map[string][]Line // added lines per file
+	Removed map[string][]Line // removed lines per file, numbered in the old version
 }
 
 // ParseUnifiedDiff builds a Change from `git diff -U0` output.
 func ParseUnifiedDiff(diff string) Change {
-	ch := Change{Added: map[string][]Line{}}
-	var file string
-	var n int
+	ch := Change{Added: map[string][]Line{}, Removed: map[string][]Line{}}
+	var file, oldFile string
+	var n, old int
 	sc := bufio.NewScanner(strings.NewReader(diff))
 	sc.Buffer(make([]byte, 1024*1024), 64*1024*1024)
 	for sc.Scan() {
@@ -44,12 +45,18 @@ func ParseUnifiedDiff(diff string) Change {
 			file = strings.TrimPrefix(p, "b/")
 			ch.Files = append(ch.Files, file)
 		case strings.HasPrefix(l, "--- "):
-			if strings.TrimPrefix(l, "--- ") != "/dev/null" {
-				old := strings.TrimPrefix(strings.TrimPrefix(l, "--- "), "a/")
-				_ = old
+			oldFile = ""
+			if p := strings.TrimPrefix(l, "--- "); p != "/dev/null" {
+				oldFile = strings.TrimPrefix(p, "a/")
 			}
 		case strings.HasPrefix(l, "@@"):
 			// @@ -a,b +c,d @@
+			if i := strings.Index(l, "-"); i >= 0 {
+				rest := l[i+1:]
+				if end := strings.IndexAny(rest, ", "); end > 0 {
+					old, _ = strconv.Atoi(rest[:end])
+				}
+			}
 			if i := strings.Index(l, "+"); i >= 0 {
 				rest := l[i+1:]
 				end := strings.IndexAny(rest, ", ")
@@ -60,8 +67,12 @@ func ParseUnifiedDiff(diff string) Change {
 		case strings.HasPrefix(l, "+") && file != "":
 			ch.Added[file] = append(ch.Added[file], Line{N: n, Text: l[1:]})
 			n++
+		case strings.HasPrefix(l, "-") && oldFile != "":
+			ch.Removed[oldFile] = append(ch.Removed[oldFile], Line{N: old, Text: l[1:]})
+			old++
 		case strings.HasPrefix(l, " "):
 			n++
+			old++
 		}
 	}
 	return ch

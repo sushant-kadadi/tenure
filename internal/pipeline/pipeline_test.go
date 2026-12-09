@@ -88,7 +88,7 @@ func TestEndToEndWithScriptedAgents(t *testing.T) {
 		Model:     model,
 		Exemplars: []exemplar.Exemplar{{ID: "go-table-tests", Paths: []string{"**/*.go"}, Rule: "table tests"}},
 		Runner:    sandbox.Local{Timeout: 2 * time.Minute, Env: []string{"GOFLAGS=-mod=mod", "GOTOOLCHAIN=local"}},
-		Gates:     []gates.Gate{gates.Secrets{}, gates.Crypto{}},
+		Gates:     []gates.Gate{gates.Secrets{}, gates.Crypto{}, gates.BuildGraph{}},
 		Policy:    pol,
 		RiskCfg:   risk.DefaultConfig(),
 		Log:       log,
@@ -115,7 +115,7 @@ func TestEndToEndWithScriptedAgents(t *testing.T) {
 	for _, e := range evs {
 		kinds[e.Kind]++
 	}
-	if kinds[events.ChangeStarted] != 1 || kinds[events.ReviewComment] != 2 || kinds[events.Decision] != 1 || kinds[events.GateResult] != 2 {
+	if kinds[events.ChangeStarted] != 1 || kinds[events.ReviewComment] != 2 || kinds[events.Decision] != 1 || kinds[events.GateResult] != 3 {
 		t.Fatalf("events: %v", kinds)
 	}
 }

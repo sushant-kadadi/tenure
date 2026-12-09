@@ -38,3 +38,19 @@ func TestBazelRdeps(t *testing.T) {
 		t.Fatalf("n=%d err=%v", n, err)
 	}
 }
+
+func TestBuildGraphFindingsForceHighRisk(t *testing.T) {
+	cfg := DefaultConfig()
+	small := Input{Files: []string{"targets/go/ratelimit/BUILD.bazel"}, Additions: 1, RdepsKnown: true}
+	if r := Score(cfg, small); r.Level != "low" {
+		t.Fatalf("baseline should be low, got %+v", r)
+	}
+	small.BuildGraphFindings = 1
+	r := Score(cfg, small)
+	if r.Level != "high" {
+		t.Fatalf("one build-graph shortcut must make the change high risk, got %+v", r)
+	}
+	if r.Factors[len(r.Factors)-1].Name != "build-graph" {
+		t.Fatalf("missing build-graph factor: %+v", r.Factors)
+	}
+}
