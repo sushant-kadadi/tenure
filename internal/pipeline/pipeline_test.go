@@ -6,6 +6,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -123,7 +124,7 @@ func TestEndToEndWithScriptedAgents(t *testing.T) {
 	for _, e := range evs {
 		kinds[e.Kind]++
 	}
-	if kinds[events.ChangeStarted] != 1 || kinds[events.ReviewComment] != 2 || kinds[events.Decision] != 1 || kinds[events.GateResult] != 3 {
+	if kinds[events.ChangeStarted] != 1 || kinds[events.ReviewComment] != 2 || kinds[events.Decision] != 1 || kinds[events.GateResult] != 3 || kinds[events.TestFeedback] != 1 {
 		t.Fatalf("events: %v", kinds)
 	}
 }
@@ -136,5 +137,20 @@ func TestSafePath(t *testing.T) {
 	}
 	if p, err := safePath("/w", "a/b.go"); err != nil || p != "/w/a/b.go" {
 		t.Fatalf("%s %v", p, err)
+	}
+}
+
+func TestWithBazelDiagnostics(t *testing.T) {
+	for _, c := range []struct{ in, want string }{
+		{"bazel test //...", "bazel test --build_event_json_file=.tenure-bep.json --test_output=errors //..."},
+		{"bazel --bazelrc=ci.rc build //x:y", "bazel --bazelrc=ci.rc build --build_event_json_file=.tenure-bep.json //x:y"},
+		{"bazelisk test --test_output=all //...", "bazelisk test --build_event_json_file=.tenure-bep.json --test_output=all //..."},
+		{"bazel test --build_event_json_file=x.json //...", "bazel test --test_output=errors --build_event_json_file=x.json //..."},
+		{"bazel query //...", "bazel query //..."},
+		{"go test ./...", "go test ./..."},
+	} {
+		if got := strings.Join(withBazelDiagnostics(strings.Fields(c.in)), " "); got != c.want {
+			t.Errorf("%s:\n got  %s\n want %s", c.in, got, c.want)
+		}
 	}
 }

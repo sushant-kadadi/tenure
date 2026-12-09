@@ -1,0 +1,43 @@
+   Compiling rs v0.1.0 (/work/rs)
+error[E0308]: mismatched types
+ --> src/lib.rs:3:44
+  |
+3 |     for b in data { sum = sum.wrapping_add(b); }
+  |                               ------------ ^ expected `u32`, found `&u8`
+  |                               |
+  |                               arguments to this method are incorrect
+  |
+note: method defined here
+ --> /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/num/uint_macros.rs:2583:21
+ --> /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/num/mod.rs:1286:4
+ ::: /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/num/mod.rs:1310:5
+  |
+  = note: in this macro invocation
+  = note: this error originates in the macro `uint_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+ --> src/lib.rs:4:21
+  |
+4 |     let s: String = sum;
+  |            ------   ^^^ expected `String`, found `u32`
+  |            |
+  |            expected due to this
+  |
+help: try using a conversion method
+  |
+4 |     let s: String = sum.to_string();
+  |                        ++++++++++++
+
+error[E0308]: mismatched types
+ --> src/lib.rs:5:5
+  |
+1 | pub fn checksum(data: &[u8]) -> u32 {
+  |                                 --- expected `u32` because of return type
+...
+5 |     s
+  |     ^ expected `u32`, found `String`
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rs` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `rs` (lib test) due to 3 previous errors

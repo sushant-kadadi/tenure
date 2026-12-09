@@ -1,0 +1,51 @@
+lru.cc: In lambda function:
+lru.cc:10:61: error: request for member 'id' in 'a', which is of non-class type 'int'
+   10 |   std::sort(v.begin(), v.end(), [](int a, int b) { return a.id < b; });
+      |                                                             ^~
+In file included from /usr/include/c++/13/bits/stl_tree.h:65,
+                 from /usr/include/c++/13/map:62,
+                 from lru.cc:1:
+/usr/include/c++/13/bits/stl_function.h: In instantiation of 'constexpr bool std::less<_Tp>::operator()(const _Tp&, const _Tp&) const [with _Tp = Key]':
+/usr/include/c++/13/bits/stl_map.h:531:32:   required from 'std::map<_Key, _Tp, _Compare, _Alloc>::mapped_type& std::map<_Key, _Tp, _Compare, _Alloc>::operator[](key_type&&) [with _Key = Key; _Tp = std::__cxx11::basic_string<char>; _Compare = std::less<Key>; _Alloc = std::allocator<std::pair<const Key, std::__cxx11::basic_string<char> > >; mapped_type = std::__cxx11::basic_string<char>; key_type = Key]'
+lru.cc:8:11:   required from here
+/usr/include/c++/13/bits/stl_function.h:408:20: error: no match for 'operator<' (operand types are 'const Key' and 'const Key')
+  408 |       { return __x < __y; }
+      |                ~~~~^~~~~
+In file included from /usr/include/c++/13/bits/stl_algobase.h:64,
+                 from /usr/include/c++/13/bits/stl_tree.h:63:
+/usr/include/c++/13/bits/stl_pair.h:835:5: note: candidate: 'template<class _T1, class _T2> constexpr bool std::operator<(const pair<_T1, _T2>&, const pair<_T1, _T2>&)'
+  835 |     operator<(const pair<_T1, _T2>& __x, const pair<_T1, _T2>& __y)
+      |     ^~~~~~~~
+/usr/include/c++/13/bits/stl_pair.h:835:5: note:   template argument deduction/substitution failed:
+/usr/include/c++/13/bits/stl_function.h:408:20: note:   'const Key' is not derived from 'const std::pair<_T1, _T2>'
+  408 |       { return __x < __y; }
+      |                ~~~~^~~~~
+In file included from /usr/include/c++/13/bits/stl_algobase.h:67:
+/usr/include/c++/13/bits/stl_iterator.h:455:5: note: candidate: 'template<class _Iterator> constexpr bool std::operator<(const reverse_iterator<_Iterator>&, const reverse_iterator<_Iterator>&)'
+  455 |     operator<(const reverse_iterator<_Iterator>& __x,
+      |     ^~~~~~~~
+/usr/include/c++/13/bits/stl_iterator.h:455:5: note:   template argument deduction/substitution failed:
+/usr/include/c++/13/bits/stl_function.h:408:20: note:   'const Key' is not derived from 'const std::reverse_iterator<_Iterator>'
+  408 |       { return __x < __y; }
+      |                ~~~~^~~~~
+/usr/include/c++/13/bits/stl_iterator.h:500:5: note: candidate: 'template<class _IteratorL, class _IteratorR> constexpr bool std::operator<(const reverse_iterator<_Iterator>&, const reverse_iterator<_IteratorR>&)'
+  500 |     operator<(const reverse_iterator<_IteratorL>& __x,
+      |     ^~~~~~~~
+/usr/include/c++/13/bits/stl_iterator.h:500:5: note:   template argument deduction/substitution failed:
+/usr/include/c++/13/bits/stl_function.h:408:20: note:   'const Key' is not derived from 'const std::reverse_iterator<_Iterator>'
+  408 |       { return __x < __y; }
+      |                ~~~~^~~~~
+/usr/include/c++/13/bits/stl_iterator.h:1705:5: note: candidate: 'template<class _IteratorL, class _IteratorR> constexpr bool std::operator<(const move_iterator<_IteratorL>&, const move_iterator<_IteratorR>&)'
+ 1705 |     operator<(const move_iterator<_IteratorL>& __x,
+      |     ^~~~~~~~
+/usr/include/c++/13/bits/stl_iterator.h:1705:5: note:   template argument deduction/substitution failed:
+/usr/include/c++/13/bits/stl_function.h:408:20: note:   'const Key' is not derived from 'const std::move_iterator<_IteratorL>'
+  408 |       { return __x < __y; }
+      |                ~~~~^~~~~
+/usr/include/c++/13/bits/stl_iterator.h:1770:5: note: candidate: 'template<class _Iterator> constexpr bool std::operator<(const move_iterator<_IteratorL>&, const move_iterator<_IteratorL>&)'
+ 1770 |     operator<(const move_iterator<_Iterator>& __x,
+      |     ^~~~~~~~
+/usr/include/c++/13/bits/stl_iterator.h:1770:5: note:   template argument deduction/substitution failed:
+/usr/include/c++/13/bits/stl_function.h:408:20: note:   'const Key' is not derived from 'const std::move_iterator<_IteratorL>'
+  408 |       { return __x < __y; }
+      |                ~~~~^~~~~

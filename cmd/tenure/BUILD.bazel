@@ -10,6 +10,7 @@ go_library(
     visibility = ["//visibility:private"],
     deps = [
         "//internal/autonomy",
+        "//internal/diagnose",
         "//internal/events",
         "//internal/exemplar",
         "//internal/gates",

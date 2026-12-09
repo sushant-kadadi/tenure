@@ -1,0 +1,3637 @@
+# example.com/big/aaa
+aaa/aaa.go:6:48: c.Now undefined (type clock.Clock has no field or method Now)
+FAIL	example.com/big/aaa [build failed]
+?   	example.com/big/clock	[no test files]
+=== RUN   TestDouble
+=== RUN   TestDouble/case_000
+    svc1_test.go:157: input=0
+=== RUN   TestDouble/case_001
+    svc1_test.go:157: input=1
+=== RUN   TestDouble/case_002
+    svc1_test.go:157: input=2
+=== RUN   TestDouble/case_003
+    svc1_test.go:157: input=3
+=== RUN   TestDouble/case_004
+    svc1_test.go:157: input=4
+=== RUN   TestDouble/case_005
+    svc1_test.go:157: input=5
+=== RUN   TestDouble/case_006
+    svc1_test.go:157: input=6
+=== RUN   TestDouble/case_007
+    svc1_test.go:157: input=7
+=== RUN   TestDouble/case_008
+    svc1_test.go:157: input=8
+=== RUN   TestDouble/case_009
+    svc1_test.go:157: input=9
+=== RUN   TestDouble/case_010
+    svc1_test.go:157: input=10
+=== RUN   TestDouble/case_011
+    svc1_test.go:157: input=11
+=== RUN   TestDouble/case_012
+    svc1_test.go:157: input=12
+=== RUN   TestDouble/case_013
+    svc1_test.go:157: input=13
+=== RUN   TestDouble/case_014
+    svc1_test.go:157: input=14
+=== RUN   TestDouble/case_015
+    svc1_test.go:157: input=15
+=== RUN   TestDouble/case_016
+    svc1_test.go:157: input=16
+=== RUN   TestDouble/case_017
+    svc1_test.go:157: input=17
+=== RUN   TestDouble/case_018
+    svc1_test.go:157: input=18
+=== RUN   TestDouble/case_019
+    svc1_test.go:157: input=19
+=== RUN   TestDouble/case_020
+    svc1_test.go:157: input=20
+=== RUN   TestDouble/case_021
+    svc1_test.go:157: input=21
+=== RUN   TestDouble/case_022
+    svc1_test.go:157: input=22
+=== RUN   TestDouble/case_023
+    svc1_test.go:157: input=23
+=== RUN   TestDouble/case_024
+    svc1_test.go:157: input=24
+=== RUN   TestDouble/case_025
+    svc1_test.go:157: input=25
+=== RUN   TestDouble/case_026
+    svc1_test.go:157: input=26
+=== RUN   TestDouble/case_027
+    svc1_test.go:157: input=27
+=== RUN   TestDouble/case_028
+    svc1_test.go:157: input=28
+=== RUN   TestDouble/case_029
+    svc1_test.go:157: input=29
+=== RUN   TestDouble/case_030
+    svc1_test.go:157: input=30
+=== RUN   TestDouble/case_031
+    svc1_test.go:157: input=31
+=== RUN   TestDouble/case_032
+    svc1_test.go:157: input=32
+=== RUN   TestDouble/case_033
+    svc1_test.go:157: input=33
+=== RUN   TestDouble/case_034
+    svc1_test.go:157: input=34
+=== RUN   TestDouble/case_035
+    svc1_test.go:157: input=35
+=== RUN   TestDouble/case_036
+    svc1_test.go:157: input=36
+=== RUN   TestDouble/case_037
+    svc1_test.go:157: input=37
+=== RUN   TestDouble/case_038
+    svc1_test.go:157: input=38
+=== RUN   TestDouble/case_039
+    svc1_test.go:157: input=39
+=== RUN   TestDouble/case_040
+    svc1_test.go:157: input=40
+=== RUN   TestDouble/case_041
+    svc1_test.go:157: input=41
+=== RUN   TestDouble/case_042
+    svc1_test.go:157: input=42
+=== RUN   TestDouble/case_043
+    svc1_test.go:157: input=43
+=== RUN   TestDouble/case_044
+    svc1_test.go:157: input=44
+=== RUN   TestDouble/case_045
+    svc1_test.go:157: input=45
+=== RUN   TestDouble/case_046
+    svc1_test.go:157: input=46
+=== RUN   TestDouble/case_047
+    svc1_test.go:157: input=47
+=== RUN   TestDouble/case_048
+    svc1_test.go:157: input=48
+=== RUN   TestDouble/case_049
+    svc1_test.go:157: input=49
+=== RUN   TestDouble/case_050
+    svc1_test.go:157: input=50
+=== RUN   TestDouble/case_051
+    svc1_test.go:157: input=51
+=== RUN   TestDouble/case_052
+    svc1_test.go:157: input=52
+=== RUN   TestDouble/case_053
+    svc1_test.go:157: input=53
+=== RUN   TestDouble/case_054
+    svc1_test.go:157: input=54
+=== RUN   TestDouble/case_055
+    svc1_test.go:157: input=55
+=== RUN   TestDouble/case_056
+    svc1_test.go:157: input=56
+=== RUN   TestDouble/case_057
+    svc1_test.go:157: input=57
+=== RUN   TestDouble/case_058
+    svc1_test.go:157: input=58
+=== RUN   TestDouble/case_059
+    svc1_test.go:157: input=59
+=== RUN   TestDouble/case_060
+    svc1_test.go:157: input=60
+=== RUN   TestDouble/case_061
+    svc1_test.go:157: input=61
+=== RUN   TestDouble/case_062
+    svc1_test.go:157: input=62
+=== RUN   TestDouble/case_063
+    svc1_test.go:157: input=63
+=== RUN   TestDouble/case_064
+    svc1_test.go:157: input=64
+=== RUN   TestDouble/case_065
+    svc1_test.go:157: input=65
+=== RUN   TestDouble/case_066
+    svc1_test.go:157: input=66
+=== RUN   TestDouble/case_067
+    svc1_test.go:157: input=67
+=== RUN   TestDouble/case_068
+    svc1_test.go:157: input=68
+=== RUN   TestDouble/case_069
+    svc1_test.go:157: input=69
+=== RUN   TestDouble/case_070
+    svc1_test.go:157: input=70
+=== RUN   TestDouble/case_071
+    svc1_test.go:157: input=71
+=== RUN   TestDouble/case_072
+    svc1_test.go:157: input=72
+=== RUN   TestDouble/case_073
+    svc1_test.go:157: input=73
+=== RUN   TestDouble/case_074
+    svc1_test.go:157: input=74
+=== RUN   TestDouble/case_075
+    svc1_test.go:157: input=75
+=== RUN   TestDouble/case_076
+    svc1_test.go:157: input=76
+=== RUN   TestDouble/case_077
+    svc1_test.go:157: input=77
+=== RUN   TestDouble/case_078
+    svc1_test.go:157: input=78
+=== RUN   TestDouble/case_079
+    svc1_test.go:157: input=79
+=== RUN   TestDouble/case_080
+    svc1_test.go:157: input=80
+=== RUN   TestDouble/case_081
+    svc1_test.go:157: input=81
+=== RUN   TestDouble/case_082
+    svc1_test.go:157: input=82
+=== RUN   TestDouble/case_083
+    svc1_test.go:157: input=83
+=== RUN   TestDouble/case_084
+    svc1_test.go:157: input=84
+=== RUN   TestDouble/case_085
+    svc1_test.go:157: input=85
+=== RUN   TestDouble/case_086
+    svc1_test.go:157: input=86
+=== RUN   TestDouble/case_087
+    svc1_test.go:157: input=87
+=== RUN   TestDouble/case_088
+    svc1_test.go:157: input=88
+=== RUN   TestDouble/case_089
+    svc1_test.go:157: input=89
+=== RUN   TestDouble/case_090
+    svc1_test.go:157: input=90
+=== RUN   TestDouble/case_091
+    svc1_test.go:157: input=91
+=== RUN   TestDouble/case_092
+    svc1_test.go:157: input=92
+=== RUN   TestDouble/case_093
+    svc1_test.go:157: input=93
+=== RUN   TestDouble/case_094
+    svc1_test.go:157: input=94
+=== RUN   TestDouble/case_095
+    svc1_test.go:157: input=95
+=== RUN   TestDouble/case_096
+    svc1_test.go:157: input=96
+=== RUN   TestDouble/case_097
+    svc1_test.go:157: input=97
+=== RUN   TestDouble/case_098
+    svc1_test.go:157: input=98
+=== RUN   TestDouble/case_099
+    svc1_test.go:157: input=99
+=== RUN   TestDouble/case_100
+    svc1_test.go:157: input=100
+=== RUN   TestDouble/case_101
+    svc1_test.go:157: input=101
+=== RUN   TestDouble/case_102
+    svc1_test.go:157: input=102
+=== RUN   TestDouble/case_103
+    svc1_test.go:157: input=103
+=== RUN   TestDouble/case_104
+    svc1_test.go:157: input=104
+=== RUN   TestDouble/case_105
+    svc1_test.go:157: input=105
+=== RUN   TestDouble/case_106
+    svc1_test.go:157: input=106
+=== RUN   TestDouble/case_107
+    svc1_test.go:157: input=107
+=== RUN   TestDouble/case_108
+    svc1_test.go:157: input=108
+=== RUN   TestDouble/case_109
+    svc1_test.go:157: input=109
+=== RUN   TestDouble/case_110
+    svc1_test.go:157: input=110
+=== RUN   TestDouble/case_111
+    svc1_test.go:157: input=111
+=== RUN   TestDouble/case_112
+    svc1_test.go:157: input=112
+=== RUN   TestDouble/case_113
+    svc1_test.go:157: input=113
+=== RUN   TestDouble/case_114
+    svc1_test.go:157: input=114
+=== RUN   TestDouble/case_115
+    svc1_test.go:157: input=115
+=== RUN   TestDouble/case_116
+    svc1_test.go:157: input=116
+=== RUN   TestDouble/case_117
+    svc1_test.go:157: input=117
+=== RUN   TestDouble/case_118
+    svc1_test.go:157: input=118
+=== RUN   TestDouble/case_119
+    svc1_test.go:157: input=119
+=== RUN   TestDouble/case_120
+    svc1_test.go:157: input=120
+=== RUN   TestDouble/case_121
+    svc1_test.go:157: input=121
+=== RUN   TestDouble/case_122
+    svc1_test.go:157: input=122
+=== RUN   TestDouble/case_123
+    svc1_test.go:157: input=123
+=== RUN   TestDouble/case_124
+    svc1_test.go:157: input=124
+=== RUN   TestDouble/case_125
+    svc1_test.go:157: input=125
+=== RUN   TestDouble/case_126
+    svc1_test.go:157: input=126
+=== RUN   TestDouble/case_127
+    svc1_test.go:157: input=127
+=== RUN   TestDouble/case_128
+    svc1_test.go:157: input=128
+=== RUN   TestDouble/case_129
+    svc1_test.go:157: input=129
+=== RUN   TestDouble/case_130
+    svc1_test.go:157: input=130
+=== RUN   TestDouble/case_131
+    svc1_test.go:157: input=131
+=== RUN   TestDouble/case_132
+    svc1_test.go:157: input=132
+=== RUN   TestDouble/case_133
+    svc1_test.go:157: input=133
+=== RUN   TestDouble/case_134
+    svc1_test.go:157: input=134
+=== RUN   TestDouble/case_135
+    svc1_test.go:157: input=135
+=== RUN   TestDouble/case_136
+    svc1_test.go:157: input=136
+=== RUN   TestDouble/case_137
+    svc1_test.go:157: input=137
+=== RUN   TestDouble/case_138
+    svc1_test.go:157: input=138
+=== RUN   TestDouble/case_139
+    svc1_test.go:157: input=139
+=== RUN   TestDouble/case_140
+    svc1_test.go:157: input=140
+=== RUN   TestDouble/case_141
+    svc1_test.go:157: input=141
+=== RUN   TestDouble/case_142
+    svc1_test.go:157: input=142
+=== RUN   TestDouble/case_143
+    svc1_test.go:157: input=143
+=== RUN   TestDouble/case_144
+    svc1_test.go:157: input=144
+=== RUN   TestDouble/case_145
+    svc1_test.go:157: input=145
+=== RUN   TestDouble/case_146
+    svc1_test.go:157: input=146
+=== RUN   TestDouble/case_147
+    svc1_test.go:157: input=147
+=== RUN   TestDouble/case_148
+    svc1_test.go:157: input=148
+=== RUN   TestDouble/case_149
+    svc1_test.go:157: input=149
+--- PASS: TestDouble (0.00s)
+    --- PASS: TestDouble/case_000 (0.00s)
+    --- PASS: TestDouble/case_001 (0.00s)
+    --- PASS: TestDouble/case_002 (0.00s)
+    --- PASS: TestDouble/case_003 (0.00s)
+    --- PASS: TestDouble/case_004 (0.00s)
+    --- PASS: TestDouble/case_005 (0.00s)
+    --- PASS: TestDouble/case_006 (0.00s)
+    --- PASS: TestDouble/case_007 (0.00s)
+    --- PASS: TestDouble/case_008 (0.00s)
+    --- PASS: TestDouble/case_009 (0.00s)
+    --- PASS: TestDouble/case_010 (0.00s)
+    --- PASS: TestDouble/case_011 (0.00s)
+    --- PASS: TestDouble/case_012 (0.00s)
+    --- PASS: TestDouble/case_013 (0.00s)
+    --- PASS: TestDouble/case_014 (0.00s)
+    --- PASS: TestDouble/case_015 (0.00s)
+    --- PASS: TestDouble/case_016 (0.00s)
+    --- PASS: TestDouble/case_017 (0.00s)
+    --- PASS: TestDouble/case_018 (0.00s)
+    --- PASS: TestDouble/case_019 (0.00s)
+    --- PASS: TestDouble/case_020 (0.00s)
+    --- PASS: TestDouble/case_021 (0.00s)
+    --- PASS: TestDouble/case_022 (0.00s)
+    --- PASS: TestDouble/case_023 (0.00s)
+    --- PASS: TestDouble/case_024 (0.00s)
+    --- PASS: TestDouble/case_025 (0.00s)
+    --- PASS: TestDouble/case_026 (0.00s)
+    --- PASS: TestDouble/case_027 (0.00s)
+    --- PASS: TestDouble/case_028 (0.00s)
+    --- PASS: TestDouble/case_029 (0.00s)
+    --- PASS: TestDouble/case_030 (0.00s)
+    --- PASS: TestDouble/case_031 (0.00s)
+    --- PASS: TestDouble/case_032 (0.00s)
+    --- PASS: TestDouble/case_033 (0.00s)
+    --- PASS: TestDouble/case_034 (0.00s)
+    --- PASS: TestDouble/case_035 (0.00s)
+    --- PASS: TestDouble/case_036 (0.00s)
+    --- PASS: TestDouble/case_037 (0.00s)
+    --- PASS: TestDouble/case_038 (0.00s)
+    --- PASS: TestDouble/case_039 (0.00s)
+    --- PASS: TestDouble/case_040 (0.00s)
+    --- PASS: TestDouble/case_041 (0.00s)
+    --- PASS: TestDouble/case_042 (0.00s)
+    --- PASS: TestDouble/case_043 (0.00s)
+    --- PASS: TestDouble/case_044 (0.00s)
+    --- PASS: TestDouble/case_045 (0.00s)
+    --- PASS: TestDouble/case_046 (0.00s)
+    --- PASS: TestDouble/case_047 (0.00s)
+    --- PASS: TestDouble/case_048 (0.00s)
+    --- PASS: TestDouble/case_049 (0.00s)
+    --- PASS: TestDouble/case_050 (0.00s)
+    --- PASS: TestDouble/case_051 (0.00s)
+    --- PASS: TestDouble/case_052 (0.00s)
+    --- PASS: TestDouble/case_053 (0.00s)
+    --- PASS: TestDouble/case_054 (0.00s)
+    --- PASS: TestDouble/case_055 (0.00s)
+    --- PASS: TestDouble/case_056 (0.00s)
+    --- PASS: TestDouble/case_057 (0.00s)
+    --- PASS: TestDouble/case_058 (0.00s)
+    --- PASS: TestDouble/case_059 (0.00s)
+    --- PASS: TestDouble/case_060 (0.00s)
+    --- PASS: TestDouble/case_061 (0.00s)
+    --- PASS: TestDouble/case_062 (0.00s)
+    --- PASS: TestDouble/case_063 (0.00s)
+    --- PASS: TestDouble/case_064 (0.00s)
+    --- PASS: TestDouble/case_065 (0.00s)
+    --- PASS: TestDouble/case_066 (0.00s)
+    --- PASS: TestDouble/case_067 (0.00s)
+    --- PASS: TestDouble/case_068 (0.00s)
+    --- PASS: TestDouble/case_069 (0.00s)
+    --- PASS: TestDouble/case_070 (0.00s)
+    --- PASS: TestDouble/case_071 (0.00s)
+    --- PASS: TestDouble/case_072 (0.00s)
+    --- PASS: TestDouble/case_073 (0.00s)
+    --- PASS: TestDouble/case_074 (0.00s)
+    --- PASS: TestDouble/case_075 (0.00s)
+    --- PASS: TestDouble/case_076 (0.00s)
+    --- PASS: TestDouble/case_077 (0.00s)
+    --- PASS: TestDouble/case_078 (0.00s)
+    --- PASS: TestDouble/case_079 (0.00s)
+    --- PASS: TestDouble/case_080 (0.00s)
+    --- PASS: TestDouble/case_081 (0.00s)
+    --- PASS: TestDouble/case_082 (0.00s)
+    --- PASS: TestDouble/case_083 (0.00s)
+    --- PASS: TestDouble/case_084 (0.00s)
+    --- PASS: TestDouble/case_085 (0.00s)
+    --- PASS: TestDouble/case_086 (0.00s)
+    --- PASS: TestDouble/case_087 (0.00s)
+    --- PASS: TestDouble/case_088 (0.00s)
+    --- PASS: TestDouble/case_089 (0.00s)
+    --- PASS: TestDouble/case_090 (0.00s)
+    --- PASS: TestDouble/case_091 (0.00s)
+    --- PASS: TestDouble/case_092 (0.00s)
+    --- PASS: TestDouble/case_093 (0.00s)
+    --- PASS: TestDouble/case_094 (0.00s)
+    --- PASS: TestDouble/case_095 (0.00s)
+    --- PASS: TestDouble/case_096 (0.00s)
+    --- PASS: TestDouble/case_097 (0.00s)
+    --- PASS: TestDouble/case_098 (0.00s)
+    --- PASS: TestDouble/case_099 (0.00s)
+    --- PASS: TestDouble/case_100 (0.00s)
+    --- PASS: TestDouble/case_101 (0.00s)
+    --- PASS: TestDouble/case_102 (0.00s)
+    --- PASS: TestDouble/case_103 (0.00s)
+    --- PASS: TestDouble/case_104 (0.00s)
+    --- PASS: TestDouble/case_105 (0.00s)
+    --- PASS: TestDouble/case_106 (0.00s)
+    --- PASS: TestDouble/case_107 (0.00s)
+    --- PASS: TestDouble/case_108 (0.00s)
+    --- PASS: TestDouble/case_109 (0.00s)
+    --- PASS: TestDouble/case_110 (0.00s)
+    --- PASS: TestDouble/case_111 (0.00s)
+    --- PASS: TestDouble/case_112 (0.00s)
+    --- PASS: TestDouble/case_113 (0.00s)
+    --- PASS: TestDouble/case_114 (0.00s)
+    --- PASS: TestDouble/case_115 (0.00s)
+    --- PASS: TestDouble/case_116 (0.00s)
+    --- PASS: TestDouble/case_117 (0.00s)
+    --- PASS: TestDouble/case_118 (0.00s)
+    --- PASS: TestDouble/case_119 (0.00s)
+    --- PASS: TestDouble/case_120 (0.00s)
+    --- PASS: TestDouble/case_121 (0.00s)
+    --- PASS: TestDouble/case_122 (0.00s)
+    --- PASS: TestDouble/case_123 (0.00s)
+    --- PASS: TestDouble/case_124 (0.00s)
+    --- PASS: TestDouble/case_125 (0.00s)
+    --- PASS: TestDouble/case_126 (0.00s)
+    --- PASS: TestDouble/case_127 (0.00s)
+    --- PASS: TestDouble/case_128 (0.00s)
+    --- PASS: TestDouble/case_129 (0.00s)
+    --- PASS: TestDouble/case_130 (0.00s)
+    --- PASS: TestDouble/case_131 (0.00s)
+    --- PASS: TestDouble/case_132 (0.00s)
+    --- PASS: TestDouble/case_133 (0.00s)
+    --- PASS: TestDouble/case_134 (0.00s)
+    --- PASS: TestDouble/case_135 (0.00s)
+    --- PASS: TestDouble/case_136 (0.00s)
+    --- PASS: TestDouble/case_137 (0.00s)
+    --- PASS: TestDouble/case_138 (0.00s)
+    --- PASS: TestDouble/case_139 (0.00s)
+    --- PASS: TestDouble/case_140 (0.00s)
+    --- PASS: TestDouble/case_141 (0.00s)
+    --- PASS: TestDouble/case_142 (0.00s)
+    --- PASS: TestDouble/case_143 (0.00s)
+    --- PASS: TestDouble/case_144 (0.00s)
+    --- PASS: TestDouble/case_145 (0.00s)
+    --- PASS: TestDouble/case_146 (0.00s)
+    --- PASS: TestDouble/case_147 (0.00s)
+    --- PASS: TestDouble/case_148 (0.00s)
+    --- PASS: TestDouble/case_149 (0.00s)
+PASS
+ok  	example.com/big/svc1	0.004s
+=== RUN   TestDouble
+=== RUN   TestDouble/case_000
+    svc2_test.go:157: input=0
+=== RUN   TestDouble/case_001
+    svc2_test.go:157: input=1
+=== RUN   TestDouble/case_002
+    svc2_test.go:157: input=2
+=== RUN   TestDouble/case_003
+    svc2_test.go:157: input=3
+=== RUN   TestDouble/case_004
+    svc2_test.go:157: input=4
+=== RUN   TestDouble/case_005
+    svc2_test.go:157: input=5
+=== RUN   TestDouble/case_006
+    svc2_test.go:157: input=6
+=== RUN   TestDouble/case_007
+    svc2_test.go:157: input=7
+=== RUN   TestDouble/case_008
+    svc2_test.go:157: input=8
+=== RUN   TestDouble/case_009
+    svc2_test.go:157: input=9
+=== RUN   TestDouble/case_010
+    svc2_test.go:157: input=10
+=== RUN   TestDouble/case_011
+    svc2_test.go:157: input=11
+=== RUN   TestDouble/case_012
+    svc2_test.go:157: input=12
+=== RUN   TestDouble/case_013
+    svc2_test.go:157: input=13
+=== RUN   TestDouble/case_014
+    svc2_test.go:157: input=14
+=== RUN   TestDouble/case_015
+    svc2_test.go:157: input=15
+=== RUN   TestDouble/case_016
+    svc2_test.go:157: input=16
+=== RUN   TestDouble/case_017
+    svc2_test.go:157: input=17
+=== RUN   TestDouble/case_018
+    svc2_test.go:157: input=18
+=== RUN   TestDouble/case_019
+    svc2_test.go:157: input=19
+=== RUN   TestDouble/case_020
+    svc2_test.go:157: input=20
+=== RUN   TestDouble/case_021
+    svc2_test.go:157: input=21
+=== RUN   TestDouble/case_022
+    svc2_test.go:157: input=22
+=== RUN   TestDouble/case_023
+    svc2_test.go:157: input=23
+=== RUN   TestDouble/case_024
+    svc2_test.go:157: input=24
+=== RUN   TestDouble/case_025
+    svc2_test.go:157: input=25
+=== RUN   TestDouble/case_026
+    svc2_test.go:157: input=26
+=== RUN   TestDouble/case_027
+    svc2_test.go:157: input=27
+=== RUN   TestDouble/case_028
+    svc2_test.go:157: input=28
+=== RUN   TestDouble/case_029
+    svc2_test.go:157: input=29
+=== RUN   TestDouble/case_030
+    svc2_test.go:157: input=30
+=== RUN   TestDouble/case_031
+    svc2_test.go:157: input=31
+=== RUN   TestDouble/case_032
+    svc2_test.go:157: input=32
+=== RUN   TestDouble/case_033
+    svc2_test.go:157: input=33
+=== RUN   TestDouble/case_034
+    svc2_test.go:157: input=34
+=== RUN   TestDouble/case_035
+    svc2_test.go:157: input=35
+=== RUN   TestDouble/case_036
+    svc2_test.go:157: input=36
+=== RUN   TestDouble/case_037
+    svc2_test.go:157: input=37
+=== RUN   TestDouble/case_038
+    svc2_test.go:157: input=38
+=== RUN   TestDouble/case_039
+    svc2_test.go:157: input=39
+=== RUN   TestDouble/case_040
+    svc2_test.go:157: input=40
+=== RUN   TestDouble/case_041
+    svc2_test.go:157: input=41
+=== RUN   TestDouble/case_042
+    svc2_test.go:157: input=42
+=== RUN   TestDouble/case_043
+    svc2_test.go:157: input=43
+=== RUN   TestDouble/case_044
+    svc2_test.go:157: input=44
+=== RUN   TestDouble/case_045
+    svc2_test.go:157: input=45
+=== RUN   TestDouble/case_046
+    svc2_test.go:157: input=46
+=== RUN   TestDouble/case_047
+    svc2_test.go:157: input=47
+=== RUN   TestDouble/case_048
+    svc2_test.go:157: input=48
+=== RUN   TestDouble/case_049
+    svc2_test.go:157: input=49
+=== RUN   TestDouble/case_050
+    svc2_test.go:157: input=50
+=== RUN   TestDouble/case_051
+    svc2_test.go:157: input=51
+=== RUN   TestDouble/case_052
+    svc2_test.go:157: input=52
+=== RUN   TestDouble/case_053
+    svc2_test.go:157: input=53
+=== RUN   TestDouble/case_054
+    svc2_test.go:157: input=54
+=== RUN   TestDouble/case_055
+    svc2_test.go:157: input=55
+=== RUN   TestDouble/case_056
+    svc2_test.go:157: input=56
+=== RUN   TestDouble/case_057
+    svc2_test.go:157: input=57
+=== RUN   TestDouble/case_058
+    svc2_test.go:157: input=58
+=== RUN   TestDouble/case_059
+    svc2_test.go:157: input=59
+=== RUN   TestDouble/case_060
+    svc2_test.go:157: input=60
+=== RUN   TestDouble/case_061
+    svc2_test.go:157: input=61
+=== RUN   TestDouble/case_062
+    svc2_test.go:157: input=62
+=== RUN   TestDouble/case_063
+    svc2_test.go:157: input=63
+=== RUN   TestDouble/case_064
+    svc2_test.go:157: input=64
+=== RUN   TestDouble/case_065
+    svc2_test.go:157: input=65
+=== RUN   TestDouble/case_066
+    svc2_test.go:157: input=66
+=== RUN   TestDouble/case_067
+    svc2_test.go:157: input=67
+=== RUN   TestDouble/case_068
+    svc2_test.go:157: input=68
+=== RUN   TestDouble/case_069
+    svc2_test.go:157: input=69
+=== RUN   TestDouble/case_070
+    svc2_test.go:157: input=70
+=== RUN   TestDouble/case_071
+    svc2_test.go:157: input=71
+=== RUN   TestDouble/case_072
+    svc2_test.go:157: input=72
+=== RUN   TestDouble/case_073
+    svc2_test.go:157: input=73
+=== RUN   TestDouble/case_074
+    svc2_test.go:157: input=74
+=== RUN   TestDouble/case_075
+    svc2_test.go:157: input=75
+=== RUN   TestDouble/case_076
+    svc2_test.go:157: input=76
+=== RUN   TestDouble/case_077
+    svc2_test.go:157: input=77
+=== RUN   TestDouble/case_078
+    svc2_test.go:157: input=78
+=== RUN   TestDouble/case_079
+    svc2_test.go:157: input=79
+=== RUN   TestDouble/case_080
+    svc2_test.go:157: input=80
+=== RUN   TestDouble/case_081
+    svc2_test.go:157: input=81
+=== RUN   TestDouble/case_082
+    svc2_test.go:157: input=82
+=== RUN   TestDouble/case_083
+    svc2_test.go:157: input=83
+=== RUN   TestDouble/case_084
+    svc2_test.go:157: input=84
+=== RUN   TestDouble/case_085
+    svc2_test.go:157: input=85
+=== RUN   TestDouble/case_086
+    svc2_test.go:157: input=86
+=== RUN   TestDouble/case_087
+    svc2_test.go:157: input=87
+=== RUN   TestDouble/case_088
+    svc2_test.go:157: input=88
+=== RUN   TestDouble/case_089
+    svc2_test.go:157: input=89
+=== RUN   TestDouble/case_090
+    svc2_test.go:157: input=90
+=== RUN   TestDouble/case_091
+    svc2_test.go:157: input=91
+=== RUN   TestDouble/case_092
+    svc2_test.go:157: input=92
+=== RUN   TestDouble/case_093
+    svc2_test.go:157: input=93
+=== RUN   TestDouble/case_094
+    svc2_test.go:157: input=94
+=== RUN   TestDouble/case_095
+    svc2_test.go:157: input=95
+=== RUN   TestDouble/case_096
+    svc2_test.go:157: input=96
+=== RUN   TestDouble/case_097
+    svc2_test.go:157: input=97
+=== RUN   TestDouble/case_098
+    svc2_test.go:157: input=98
+=== RUN   TestDouble/case_099
+    svc2_test.go:157: input=99
+=== RUN   TestDouble/case_100
+    svc2_test.go:157: input=100
+=== RUN   TestDouble/case_101
+    svc2_test.go:157: input=101
+=== RUN   TestDouble/case_102
+    svc2_test.go:157: input=102
+=== RUN   TestDouble/case_103
+    svc2_test.go:157: input=103
+=== RUN   TestDouble/case_104
+    svc2_test.go:157: input=104
+=== RUN   TestDouble/case_105
+    svc2_test.go:157: input=105
+=== RUN   TestDouble/case_106
+    svc2_test.go:157: input=106
+=== RUN   TestDouble/case_107
+    svc2_test.go:157: input=107
+=== RUN   TestDouble/case_108
+    svc2_test.go:157: input=108
+=== RUN   TestDouble/case_109
+    svc2_test.go:157: input=109
+=== RUN   TestDouble/case_110
+    svc2_test.go:157: input=110
+=== RUN   TestDouble/case_111
+    svc2_test.go:157: input=111
+=== RUN   TestDouble/case_112
+    svc2_test.go:157: input=112
+=== RUN   TestDouble/case_113
+    svc2_test.go:157: input=113
+=== RUN   TestDouble/case_114
+    svc2_test.go:157: input=114
+=== RUN   TestDouble/case_115
+    svc2_test.go:157: input=115
+=== RUN   TestDouble/case_116
+    svc2_test.go:157: input=116
+=== RUN   TestDouble/case_117
+    svc2_test.go:157: input=117
+=== RUN   TestDouble/case_118
+    svc2_test.go:157: input=118
+=== RUN   TestDouble/case_119
+    svc2_test.go:157: input=119
+=== RUN   TestDouble/case_120
+    svc2_test.go:157: input=120
+=== RUN   TestDouble/case_121
+    svc2_test.go:157: input=121
+=== RUN   TestDouble/case_122
+    svc2_test.go:157: input=122
+=== RUN   TestDouble/case_123
+    svc2_test.go:157: input=123
+=== RUN   TestDouble/case_124
+    svc2_test.go:157: input=124
+=== RUN   TestDouble/case_125
+    svc2_test.go:157: input=125
+=== RUN   TestDouble/case_126
+    svc2_test.go:157: input=126
+=== RUN   TestDouble/case_127
+    svc2_test.go:157: input=127
+=== RUN   TestDouble/case_128
+    svc2_test.go:157: input=128
+=== RUN   TestDouble/case_129
+    svc2_test.go:157: input=129
+=== RUN   TestDouble/case_130
+    svc2_test.go:157: input=130
+=== RUN   TestDouble/case_131
+    svc2_test.go:157: input=131
+=== RUN   TestDouble/case_132
+    svc2_test.go:157: input=132
+=== RUN   TestDouble/case_133
+    svc2_test.go:157: input=133
+=== RUN   TestDouble/case_134
+    svc2_test.go:157: input=134
+=== RUN   TestDouble/case_135
+    svc2_test.go:157: input=135
+=== RUN   TestDouble/case_136
+    svc2_test.go:157: input=136
+=== RUN   TestDouble/case_137
+    svc2_test.go:157: input=137
+=== RUN   TestDouble/case_138
+    svc2_test.go:157: input=138
+=== RUN   TestDouble/case_139
+    svc2_test.go:157: input=139
+=== RUN   TestDouble/case_140
+    svc2_test.go:157: input=140
+=== RUN   TestDouble/case_141
+    svc2_test.go:157: input=141
+=== RUN   TestDouble/case_142
+    svc2_test.go:157: input=142
+=== RUN   TestDouble/case_143
+    svc2_test.go:157: input=143
+=== RUN   TestDouble/case_144
+    svc2_test.go:157: input=144
+=== RUN   TestDouble/case_145
+    svc2_test.go:157: input=145
+=== RUN   TestDouble/case_146
+    svc2_test.go:157: input=146
+=== RUN   TestDouble/case_147
+    svc2_test.go:157: input=147
+=== RUN   TestDouble/case_148
+    svc2_test.go:157: input=148
+=== RUN   TestDouble/case_149
+    svc2_test.go:157: input=149
+--- PASS: TestDouble (0.00s)
+    --- PASS: TestDouble/case_000 (0.00s)
+    --- PASS: TestDouble/case_001 (0.00s)
+    --- PASS: TestDouble/case_002 (0.00s)
+    --- PASS: TestDouble/case_003 (0.00s)
+    --- PASS: TestDouble/case_004 (0.00s)
+    --- PASS: TestDouble/case_005 (0.00s)
+    --- PASS: TestDouble/case_006 (0.00s)
+    --- PASS: TestDouble/case_007 (0.00s)
+    --- PASS: TestDouble/case_008 (0.00s)
+    --- PASS: TestDouble/case_009 (0.00s)
+    --- PASS: TestDouble/case_010 (0.00s)
+    --- PASS: TestDouble/case_011 (0.00s)
+    --- PASS: TestDouble/case_012 (0.00s)
+    --- PASS: TestDouble/case_013 (0.00s)
+    --- PASS: TestDouble/case_014 (0.00s)
+    --- PASS: TestDouble/case_015 (0.00s)
+    --- PASS: TestDouble/case_016 (0.00s)
+    --- PASS: TestDouble/case_017 (0.00s)
+    --- PASS: TestDouble/case_018 (0.00s)
+    --- PASS: TestDouble/case_019 (0.00s)
+    --- PASS: TestDouble/case_020 (0.00s)
+    --- PASS: TestDouble/case_021 (0.00s)
+    --- PASS: TestDouble/case_022 (0.00s)
+    --- PASS: TestDouble/case_023 (0.00s)
+    --- PASS: TestDouble/case_024 (0.00s)
+    --- PASS: TestDouble/case_025 (0.00s)
+    --- PASS: TestDouble/case_026 (0.00s)
+    --- PASS: TestDouble/case_027 (0.00s)
+    --- PASS: TestDouble/case_028 (0.00s)
+    --- PASS: TestDouble/case_029 (0.00s)
+    --- PASS: TestDouble/case_030 (0.00s)
+    --- PASS: TestDouble/case_031 (0.00s)
+    --- PASS: TestDouble/case_032 (0.00s)
+    --- PASS: TestDouble/case_033 (0.00s)
+    --- PASS: TestDouble/case_034 (0.00s)
+    --- PASS: TestDouble/case_035 (0.00s)
+    --- PASS: TestDouble/case_036 (0.00s)
+    --- PASS: TestDouble/case_037 (0.00s)
+    --- PASS: TestDouble/case_038 (0.00s)
+    --- PASS: TestDouble/case_039 (0.00s)
+    --- PASS: TestDouble/case_040 (0.00s)
+    --- PASS: TestDouble/case_041 (0.00s)
+    --- PASS: TestDouble/case_042 (0.00s)
+    --- PASS: TestDouble/case_043 (0.00s)
+    --- PASS: TestDouble/case_044 (0.00s)
+    --- PASS: TestDouble/case_045 (0.00s)
+    --- PASS: TestDouble/case_046 (0.00s)
+    --- PASS: TestDouble/case_047 (0.00s)
+    --- PASS: TestDouble/case_048 (0.00s)
+    --- PASS: TestDouble/case_049 (0.00s)
+    --- PASS: TestDouble/case_050 (0.00s)
+    --- PASS: TestDouble/case_051 (0.00s)
+    --- PASS: TestDouble/case_052 (0.00s)
+    --- PASS: TestDouble/case_053 (0.00s)
+    --- PASS: TestDouble/case_054 (0.00s)
+    --- PASS: TestDouble/case_055 (0.00s)
+    --- PASS: TestDouble/case_056 (0.00s)
+    --- PASS: TestDouble/case_057 (0.00s)
+    --- PASS: TestDouble/case_058 (0.00s)
+    --- PASS: TestDouble/case_059 (0.00s)
+    --- PASS: TestDouble/case_060 (0.00s)
+    --- PASS: TestDouble/case_061 (0.00s)
+    --- PASS: TestDouble/case_062 (0.00s)
+    --- PASS: TestDouble/case_063 (0.00s)
+    --- PASS: TestDouble/case_064 (0.00s)
+    --- PASS: TestDouble/case_065 (0.00s)
+    --- PASS: TestDouble/case_066 (0.00s)
+    --- PASS: TestDouble/case_067 (0.00s)
+    --- PASS: TestDouble/case_068 (0.00s)
+    --- PASS: TestDouble/case_069 (0.00s)
+    --- PASS: TestDouble/case_070 (0.00s)
+    --- PASS: TestDouble/case_071 (0.00s)
+    --- PASS: TestDouble/case_072 (0.00s)
+    --- PASS: TestDouble/case_073 (0.00s)
+    --- PASS: TestDouble/case_074 (0.00s)
+    --- PASS: TestDouble/case_075 (0.00s)
+    --- PASS: TestDouble/case_076 (0.00s)
+    --- PASS: TestDouble/case_077 (0.00s)
+    --- PASS: TestDouble/case_078 (0.00s)
+    --- PASS: TestDouble/case_079 (0.00s)
+    --- PASS: TestDouble/case_080 (0.00s)
+    --- PASS: TestDouble/case_081 (0.00s)
+    --- PASS: TestDouble/case_082 (0.00s)
+    --- PASS: TestDouble/case_083 (0.00s)
+    --- PASS: TestDouble/case_084 (0.00s)
+    --- PASS: TestDouble/case_085 (0.00s)
+    --- PASS: TestDouble/case_086 (0.00s)
+    --- PASS: TestDouble/case_087 (0.00s)
+    --- PASS: TestDouble/case_088 (0.00s)
+    --- PASS: TestDouble/case_089 (0.00s)
+    --- PASS: TestDouble/case_090 (0.00s)
+    --- PASS: TestDouble/case_091 (0.00s)
+    --- PASS: TestDouble/case_092 (0.00s)
+    --- PASS: TestDouble/case_093 (0.00s)
+    --- PASS: TestDouble/case_094 (0.00s)
+    --- PASS: TestDouble/case_095 (0.00s)
+    --- PASS: TestDouble/case_096 (0.00s)
+    --- PASS: TestDouble/case_097 (0.00s)
+    --- PASS: TestDouble/case_098 (0.00s)
+    --- PASS: TestDouble/case_099 (0.00s)
+    --- PASS: TestDouble/case_100 (0.00s)
+    --- PASS: TestDouble/case_101 (0.00s)
+    --- PASS: TestDouble/case_102 (0.00s)
+    --- PASS: TestDouble/case_103 (0.00s)
+    --- PASS: TestDouble/case_104 (0.00s)
+    --- PASS: TestDouble/case_105 (0.00s)
+    --- PASS: TestDouble/case_106 (0.00s)
+    --- PASS: TestDouble/case_107 (0.00s)
+    --- PASS: TestDouble/case_108 (0.00s)
+    --- PASS: TestDouble/case_109 (0.00s)
+    --- PASS: TestDouble/case_110 (0.00s)
+    --- PASS: TestDouble/case_111 (0.00s)
+    --- PASS: TestDouble/case_112 (0.00s)
+    --- PASS: TestDouble/case_113 (0.00s)
+    --- PASS: TestDouble/case_114 (0.00s)
+    --- PASS: TestDouble/case_115 (0.00s)
+    --- PASS: TestDouble/case_116 (0.00s)
+    --- PASS: TestDouble/case_117 (0.00s)
+    --- PASS: TestDouble/case_118 (0.00s)
+    --- PASS: TestDouble/case_119 (0.00s)
+    --- PASS: TestDouble/case_120 (0.00s)
+    --- PASS: TestDouble/case_121 (0.00s)
+    --- PASS: TestDouble/case_122 (0.00s)
+    --- PASS: TestDouble/case_123 (0.00s)
+    --- PASS: TestDouble/case_124 (0.00s)
+    --- PASS: TestDouble/case_125 (0.00s)
+    --- PASS: TestDouble/case_126 (0.00s)
+    --- PASS: TestDouble/case_127 (0.00s)
+    --- PASS: TestDouble/case_128 (0.00s)
+    --- PASS: TestDouble/case_129 (0.00s)
+    --- PASS: TestDouble/case_130 (0.00s)
+    --- PASS: TestDouble/case_131 (0.00s)
+    --- PASS: TestDouble/case_132 (0.00s)
+    --- PASS: TestDouble/case_133 (0.00s)
+    --- PASS: TestDouble/case_134 (0.00s)
+    --- PASS: TestDouble/case_135 (0.00s)
+    --- PASS: TestDouble/case_136 (0.00s)
+    --- PASS: TestDouble/case_137 (0.00s)
+    --- PASS: TestDouble/case_138 (0.00s)
+    --- PASS: TestDouble/case_139 (0.00s)
+    --- PASS: TestDouble/case_140 (0.00s)
+    --- PASS: TestDouble/case_141 (0.00s)
+    --- PASS: TestDouble/case_142 (0.00s)
+    --- PASS: TestDouble/case_143 (0.00s)
+    --- PASS: TestDouble/case_144 (0.00s)
+    --- PASS: TestDouble/case_145 (0.00s)
+    --- PASS: TestDouble/case_146 (0.00s)
+    --- PASS: TestDouble/case_147 (0.00s)
+    --- PASS: TestDouble/case_148 (0.00s)
+    --- PASS: TestDouble/case_149 (0.00s)
+PASS
+ok  	example.com/big/svc2	0.005s
+=== RUN   TestDouble
+=== RUN   TestDouble/case_000
+    svc3_test.go:157: input=0
+=== RUN   TestDouble/case_001
+    svc3_test.go:157: input=1
+=== RUN   TestDouble/case_002
+    svc3_test.go:157: input=2
+=== RUN   TestDouble/case_003
+    svc3_test.go:157: input=3
+=== RUN   TestDouble/case_004
+    svc3_test.go:157: input=4
+=== RUN   TestDouble/case_005
+    svc3_test.go:157: input=5
+=== RUN   TestDouble/case_006
+    svc3_test.go:157: input=6
+=== RUN   TestDouble/case_007
+    svc3_test.go:157: input=7
+=== RUN   TestDouble/case_008
+    svc3_test.go:157: input=8
+=== RUN   TestDouble/case_009
+    svc3_test.go:157: input=9
+=== RUN   TestDouble/case_010
+    svc3_test.go:157: input=10
+=== RUN   TestDouble/case_011
+    svc3_test.go:157: input=11
+=== RUN   TestDouble/case_012
+    svc3_test.go:157: input=12
+=== RUN   TestDouble/case_013
+    svc3_test.go:157: input=13
+=== RUN   TestDouble/case_014
+    svc3_test.go:157: input=14
+=== RUN   TestDouble/case_015
+    svc3_test.go:157: input=15
+=== RUN   TestDouble/case_016
+    svc3_test.go:157: input=16
+=== RUN   TestDouble/case_017
+    svc3_test.go:157: input=17
+=== RUN   TestDouble/case_018
+    svc3_test.go:157: input=18
+=== RUN   TestDouble/case_019
+    svc3_test.go:157: input=19
+=== RUN   TestDouble/case_020
+    svc3_test.go:157: input=20
+=== RUN   TestDouble/case_021
+    svc3_test.go:157: input=21
+=== RUN   TestDouble/case_022
+    svc3_test.go:157: input=22
+=== RUN   TestDouble/case_023
+    svc3_test.go:157: input=23
+=== RUN   TestDouble/case_024
+    svc3_test.go:157: input=24
+=== RUN   TestDouble/case_025
+    svc3_test.go:157: input=25
+=== RUN   TestDouble/case_026
+    svc3_test.go:157: input=26
+=== RUN   TestDouble/case_027
+    svc3_test.go:157: input=27
+=== RUN   TestDouble/case_028
+    svc3_test.go:157: input=28
+=== RUN   TestDouble/case_029
+    svc3_test.go:157: input=29
+=== RUN   TestDouble/case_030
+    svc3_test.go:157: input=30
+=== RUN   TestDouble/case_031
+    svc3_test.go:157: input=31
+=== RUN   TestDouble/case_032
+    svc3_test.go:157: input=32
+=== RUN   TestDouble/case_033
+    svc3_test.go:157: input=33
+=== RUN   TestDouble/case_034
+    svc3_test.go:157: input=34
+=== RUN   TestDouble/case_035
+    svc3_test.go:157: input=35
+=== RUN   TestDouble/case_036
+    svc3_test.go:157: input=36
+=== RUN   TestDouble/case_037
+    svc3_test.go:157: input=37
+=== RUN   TestDouble/case_038
+    svc3_test.go:157: input=38
+=== RUN   TestDouble/case_039
+    svc3_test.go:157: input=39
+=== RUN   TestDouble/case_040
+    svc3_test.go:157: input=40
+=== RUN   TestDouble/case_041
+    svc3_test.go:157: input=41
+=== RUN   TestDouble/case_042
+    svc3_test.go:157: input=42
+=== RUN   TestDouble/case_043
+    svc3_test.go:157: input=43
+=== RUN   TestDouble/case_044
+    svc3_test.go:157: input=44
+=== RUN   TestDouble/case_045
+    svc3_test.go:157: input=45
+=== RUN   TestDouble/case_046
+    svc3_test.go:157: input=46
+=== RUN   TestDouble/case_047
+    svc3_test.go:157: input=47
+=== RUN   TestDouble/case_048
+    svc3_test.go:157: input=48
+=== RUN   TestDouble/case_049
+    svc3_test.go:157: input=49
+=== RUN   TestDouble/case_050
+    svc3_test.go:157: input=50
+=== RUN   TestDouble/case_051
+    svc3_test.go:157: input=51
+=== RUN   TestDouble/case_052
+    svc3_test.go:157: input=52
+=== RUN   TestDouble/case_053
+    svc3_test.go:157: input=53
+=== RUN   TestDouble/case_054
+    svc3_test.go:157: input=54
+=== RUN   TestDouble/case_055
+    svc3_test.go:157: input=55
+=== RUN   TestDouble/case_056
+    svc3_test.go:157: input=56
+=== RUN   TestDouble/case_057
+    svc3_test.go:157: input=57
+=== RUN   TestDouble/case_058
+    svc3_test.go:157: input=58
+=== RUN   TestDouble/case_059
+    svc3_test.go:157: input=59
+=== RUN   TestDouble/case_060
+    svc3_test.go:157: input=60
+=== RUN   TestDouble/case_061
+    svc3_test.go:157: input=61
+=== RUN   TestDouble/case_062
+    svc3_test.go:157: input=62
+=== RUN   TestDouble/case_063
+    svc3_test.go:157: input=63
+=== RUN   TestDouble/case_064
+    svc3_test.go:157: input=64
+=== RUN   TestDouble/case_065
+    svc3_test.go:157: input=65
+=== RUN   TestDouble/case_066
+    svc3_test.go:157: input=66
+=== RUN   TestDouble/case_067
+    svc3_test.go:157: input=67
+=== RUN   TestDouble/case_068
+    svc3_test.go:157: input=68
+=== RUN   TestDouble/case_069
+    svc3_test.go:157: input=69
+=== RUN   TestDouble/case_070
+    svc3_test.go:157: input=70
+=== RUN   TestDouble/case_071
+    svc3_test.go:157: input=71
+=== RUN   TestDouble/case_072
+    svc3_test.go:157: input=72
+=== RUN   TestDouble/case_073
+    svc3_test.go:157: input=73
+=== RUN   TestDouble/case_074
+    svc3_test.go:157: input=74
+=== RUN   TestDouble/case_075
+    svc3_test.go:157: input=75
+=== RUN   TestDouble/case_076
+    svc3_test.go:157: input=76
+=== RUN   TestDouble/case_077
+    svc3_test.go:157: input=77
+=== RUN   TestDouble/case_078
+    svc3_test.go:157: input=78
+=== RUN   TestDouble/case_079
+    svc3_test.go:157: input=79
+=== RUN   TestDouble/case_080
+    svc3_test.go:157: input=80
+=== RUN   TestDouble/case_081
+    svc3_test.go:157: input=81
+=== RUN   TestDouble/case_082
+    svc3_test.go:157: input=82
+=== RUN   TestDouble/case_083
+    svc3_test.go:157: input=83
+=== RUN   TestDouble/case_084
+    svc3_test.go:157: input=84
+=== RUN   TestDouble/case_085
+    svc3_test.go:157: input=85
+=== RUN   TestDouble/case_086
+    svc3_test.go:157: input=86
+=== RUN   TestDouble/case_087
+    svc3_test.go:157: input=87
+=== RUN   TestDouble/case_088
+    svc3_test.go:157: input=88
+=== RUN   TestDouble/case_089
+    svc3_test.go:157: input=89
+=== RUN   TestDouble/case_090
+    svc3_test.go:157: input=90
+=== RUN   TestDouble/case_091
+    svc3_test.go:157: input=91
+=== RUN   TestDouble/case_092
+    svc3_test.go:157: input=92
+=== RUN   TestDouble/case_093
+    svc3_test.go:157: input=93
+=== RUN   TestDouble/case_094
+    svc3_test.go:157: input=94
+=== RUN   TestDouble/case_095
+    svc3_test.go:157: input=95
+=== RUN   TestDouble/case_096
+    svc3_test.go:157: input=96
+=== RUN   TestDouble/case_097
+    svc3_test.go:157: input=97
+=== RUN   TestDouble/case_098
+    svc3_test.go:157: input=98
+=== RUN   TestDouble/case_099
+    svc3_test.go:157: input=99
+=== RUN   TestDouble/case_100
+    svc3_test.go:157: input=100
+=== RUN   TestDouble/case_101
+    svc3_test.go:157: input=101
+=== RUN   TestDouble/case_102
+    svc3_test.go:157: input=102
+=== RUN   TestDouble/case_103
+    svc3_test.go:157: input=103
+=== RUN   TestDouble/case_104
+    svc3_test.go:157: input=104
+=== RUN   TestDouble/case_105
+    svc3_test.go:157: input=105
+=== RUN   TestDouble/case_106
+    svc3_test.go:157: input=106
+=== RUN   TestDouble/case_107
+    svc3_test.go:157: input=107
+=== RUN   TestDouble/case_108
+    svc3_test.go:157: input=108
+=== RUN   TestDouble/case_109
+    svc3_test.go:157: input=109
+=== RUN   TestDouble/case_110
+    svc3_test.go:157: input=110
+=== RUN   TestDouble/case_111
+    svc3_test.go:157: input=111
+=== RUN   TestDouble/case_112
+    svc3_test.go:157: input=112
+=== RUN   TestDouble/case_113
+    svc3_test.go:157: input=113
+=== RUN   TestDouble/case_114
+    svc3_test.go:157: input=114
+=== RUN   TestDouble/case_115
+    svc3_test.go:157: input=115
+=== RUN   TestDouble/case_116
+    svc3_test.go:157: input=116
+=== RUN   TestDouble/case_117
+    svc3_test.go:157: input=117
+=== RUN   TestDouble/case_118
+    svc3_test.go:157: input=118
+=== RUN   TestDouble/case_119
+    svc3_test.go:157: input=119
+=== RUN   TestDouble/case_120
+    svc3_test.go:157: input=120
+=== RUN   TestDouble/case_121
+    svc3_test.go:157: input=121
+=== RUN   TestDouble/case_122
+    svc3_test.go:157: input=122
+=== RUN   TestDouble/case_123
+    svc3_test.go:157: input=123
+=== RUN   TestDouble/case_124
+    svc3_test.go:157: input=124
+=== RUN   TestDouble/case_125
+    svc3_test.go:157: input=125
+=== RUN   TestDouble/case_126
+    svc3_test.go:157: input=126
+=== RUN   TestDouble/case_127
+    svc3_test.go:157: input=127
+=== RUN   TestDouble/case_128
+    svc3_test.go:157: input=128
+=== RUN   TestDouble/case_129
+    svc3_test.go:157: input=129
+=== RUN   TestDouble/case_130
+    svc3_test.go:157: input=130
+=== RUN   TestDouble/case_131
+    svc3_test.go:157: input=131
+=== RUN   TestDouble/case_132
+    svc3_test.go:157: input=132
+=== RUN   TestDouble/case_133
+    svc3_test.go:157: input=133
+=== RUN   TestDouble/case_134
+    svc3_test.go:157: input=134
+=== RUN   TestDouble/case_135
+    svc3_test.go:157: input=135
+=== RUN   TestDouble/case_136
+    svc3_test.go:157: input=136
+=== RUN   TestDouble/case_137
+    svc3_test.go:157: input=137
+=== RUN   TestDouble/case_138
+    svc3_test.go:157: input=138
+=== RUN   TestDouble/case_139
+    svc3_test.go:157: input=139
+=== RUN   TestDouble/case_140
+    svc3_test.go:157: input=140
+=== RUN   TestDouble/case_141
+    svc3_test.go:157: input=141
+=== RUN   TestDouble/case_142
+    svc3_test.go:157: input=142
+=== RUN   TestDouble/case_143
+    svc3_test.go:157: input=143
+=== RUN   TestDouble/case_144
+    svc3_test.go:157: input=144
+=== RUN   TestDouble/case_145
+    svc3_test.go:157: input=145
+=== RUN   TestDouble/case_146
+    svc3_test.go:157: input=146
+=== RUN   TestDouble/case_147
+    svc3_test.go:157: input=147
+=== RUN   TestDouble/case_148
+    svc3_test.go:157: input=148
+=== RUN   TestDouble/case_149
+    svc3_test.go:157: input=149
+--- PASS: TestDouble (0.00s)
+    --- PASS: TestDouble/case_000 (0.00s)
+    --- PASS: TestDouble/case_001 (0.00s)
+    --- PASS: TestDouble/case_002 (0.00s)
+    --- PASS: TestDouble/case_003 (0.00s)
+    --- PASS: TestDouble/case_004 (0.00s)
+    --- PASS: TestDouble/case_005 (0.00s)
+    --- PASS: TestDouble/case_006 (0.00s)
+    --- PASS: TestDouble/case_007 (0.00s)
+    --- PASS: TestDouble/case_008 (0.00s)
+    --- PASS: TestDouble/case_009 (0.00s)
+    --- PASS: TestDouble/case_010 (0.00s)
+    --- PASS: TestDouble/case_011 (0.00s)
+    --- PASS: TestDouble/case_012 (0.00s)
+    --- PASS: TestDouble/case_013 (0.00s)
+    --- PASS: TestDouble/case_014 (0.00s)
+    --- PASS: TestDouble/case_015 (0.00s)
+    --- PASS: TestDouble/case_016 (0.00s)
+    --- PASS: TestDouble/case_017 (0.00s)
+    --- PASS: TestDouble/case_018 (0.00s)
+    --- PASS: TestDouble/case_019 (0.00s)
+    --- PASS: TestDouble/case_020 (0.00s)
+    --- PASS: TestDouble/case_021 (0.00s)
+    --- PASS: TestDouble/case_022 (0.00s)
+    --- PASS: TestDouble/case_023 (0.00s)
+    --- PASS: TestDouble/case_024 (0.00s)
+    --- PASS: TestDouble/case_025 (0.00s)
+    --- PASS: TestDouble/case_026 (0.00s)
+    --- PASS: TestDouble/case_027 (0.00s)
+    --- PASS: TestDouble/case_028 (0.00s)
+    --- PASS: TestDouble/case_029 (0.00s)
+    --- PASS: TestDouble/case_030 (0.00s)
+    --- PASS: TestDouble/case_031 (0.00s)
+    --- PASS: TestDouble/case_032 (0.00s)
+    --- PASS: TestDouble/case_033 (0.00s)
+    --- PASS: TestDouble/case_034 (0.00s)
+    --- PASS: TestDouble/case_035 (0.00s)
+    --- PASS: TestDouble/case_036 (0.00s)
+    --- PASS: TestDouble/case_037 (0.00s)
+    --- PASS: TestDouble/case_038 (0.00s)
+    --- PASS: TestDouble/case_039 (0.00s)
+    --- PASS: TestDouble/case_040 (0.00s)
+    --- PASS: TestDouble/case_041 (0.00s)
+    --- PASS: TestDouble/case_042 (0.00s)
+    --- PASS: TestDouble/case_043 (0.00s)
+    --- PASS: TestDouble/case_044 (0.00s)
+    --- PASS: TestDouble/case_045 (0.00s)
+    --- PASS: TestDouble/case_046 (0.00s)
+    --- PASS: TestDouble/case_047 (0.00s)
+    --- PASS: TestDouble/case_048 (0.00s)
+    --- PASS: TestDouble/case_049 (0.00s)
+    --- PASS: TestDouble/case_050 (0.00s)
+    --- PASS: TestDouble/case_051 (0.00s)
+    --- PASS: TestDouble/case_052 (0.00s)
+    --- PASS: TestDouble/case_053 (0.00s)
+    --- PASS: TestDouble/case_054 (0.00s)
+    --- PASS: TestDouble/case_055 (0.00s)
+    --- PASS: TestDouble/case_056 (0.00s)
+    --- PASS: TestDouble/case_057 (0.00s)
+    --- PASS: TestDouble/case_058 (0.00s)
+    --- PASS: TestDouble/case_059 (0.00s)
+    --- PASS: TestDouble/case_060 (0.00s)
+    --- PASS: TestDouble/case_061 (0.00s)
+    --- PASS: TestDouble/case_062 (0.00s)
+    --- PASS: TestDouble/case_063 (0.00s)
+    --- PASS: TestDouble/case_064 (0.00s)
+    --- PASS: TestDouble/case_065 (0.00s)
+    --- PASS: TestDouble/case_066 (0.00s)
+    --- PASS: TestDouble/case_067 (0.00s)
+    --- PASS: TestDouble/case_068 (0.00s)
+    --- PASS: TestDouble/case_069 (0.00s)
+    --- PASS: TestDouble/case_070 (0.00s)
+    --- PASS: TestDouble/case_071 (0.00s)
+    --- PASS: TestDouble/case_072 (0.00s)
+    --- PASS: TestDouble/case_073 (0.00s)
+    --- PASS: TestDouble/case_074 (0.00s)
+    --- PASS: TestDouble/case_075 (0.00s)
+    --- PASS: TestDouble/case_076 (0.00s)
+    --- PASS: TestDouble/case_077 (0.00s)
+    --- PASS: TestDouble/case_078 (0.00s)
+    --- PASS: TestDouble/case_079 (0.00s)
+    --- PASS: TestDouble/case_080 (0.00s)
+    --- PASS: TestDouble/case_081 (0.00s)
+    --- PASS: TestDouble/case_082 (0.00s)
+    --- PASS: TestDouble/case_083 (0.00s)
+    --- PASS: TestDouble/case_084 (0.00s)
+    --- PASS: TestDouble/case_085 (0.00s)
+    --- PASS: TestDouble/case_086 (0.00s)
+    --- PASS: TestDouble/case_087 (0.00s)
+    --- PASS: TestDouble/case_088 (0.00s)
+    --- PASS: TestDouble/case_089 (0.00s)
+    --- PASS: TestDouble/case_090 (0.00s)
+    --- PASS: TestDouble/case_091 (0.00s)
+    --- PASS: TestDouble/case_092 (0.00s)
+    --- PASS: TestDouble/case_093 (0.00s)
+    --- PASS: TestDouble/case_094 (0.00s)
+    --- PASS: TestDouble/case_095 (0.00s)
+    --- PASS: TestDouble/case_096 (0.00s)
+    --- PASS: TestDouble/case_097 (0.00s)
+    --- PASS: TestDouble/case_098 (0.00s)
+    --- PASS: TestDouble/case_099 (0.00s)
+    --- PASS: TestDouble/case_100 (0.00s)
+    --- PASS: TestDouble/case_101 (0.00s)
+    --- PASS: TestDouble/case_102 (0.00s)
+    --- PASS: TestDouble/case_103 (0.00s)
+    --- PASS: TestDouble/case_104 (0.00s)
+    --- PASS: TestDouble/case_105 (0.00s)
+    --- PASS: TestDouble/case_106 (0.00s)
+    --- PASS: TestDouble/case_107 (0.00s)
+    --- PASS: TestDouble/case_108 (0.00s)
+    --- PASS: TestDouble/case_109 (0.00s)
+    --- PASS: TestDouble/case_110 (0.00s)
+    --- PASS: TestDouble/case_111 (0.00s)
+    --- PASS: TestDouble/case_112 (0.00s)
+    --- PASS: TestDouble/case_113 (0.00s)
+    --- PASS: TestDouble/case_114 (0.00s)
+    --- PASS: TestDouble/case_115 (0.00s)
+    --- PASS: TestDouble/case_116 (0.00s)
+    --- PASS: TestDouble/case_117 (0.00s)
+    --- PASS: TestDouble/case_118 (0.00s)
+    --- PASS: TestDouble/case_119 (0.00s)
+    --- PASS: TestDouble/case_120 (0.00s)
+    --- PASS: TestDouble/case_121 (0.00s)
+    --- PASS: TestDouble/case_122 (0.00s)
+    --- PASS: TestDouble/case_123 (0.00s)
+    --- PASS: TestDouble/case_124 (0.00s)
+    --- PASS: TestDouble/case_125 (0.00s)
+    --- PASS: TestDouble/case_126 (0.00s)
+    --- PASS: TestDouble/case_127 (0.00s)
+    --- PASS: TestDouble/case_128 (0.00s)
+    --- PASS: TestDouble/case_129 (0.00s)
+    --- PASS: TestDouble/case_130 (0.00s)
+    --- PASS: TestDouble/case_131 (0.00s)
+    --- PASS: TestDouble/case_132 (0.00s)
+    --- PASS: TestDouble/case_133 (0.00s)
+    --- PASS: TestDouble/case_134 (0.00s)
+    --- PASS: TestDouble/case_135 (0.00s)
+    --- PASS: TestDouble/case_136 (0.00s)
+    --- PASS: TestDouble/case_137 (0.00s)
+    --- PASS: TestDouble/case_138 (0.00s)
+    --- PASS: TestDouble/case_139 (0.00s)
+    --- PASS: TestDouble/case_140 (0.00s)
+    --- PASS: TestDouble/case_141 (0.00s)
+    --- PASS: TestDouble/case_142 (0.00s)
+    --- PASS: TestDouble/case_143 (0.00s)
+    --- PASS: TestDouble/case_144 (0.00s)
+    --- PASS: TestDouble/case_145 (0.00s)
+    --- PASS: TestDouble/case_146 (0.00s)
+    --- PASS: TestDouble/case_147 (0.00s)
+    --- PASS: TestDouble/case_148 (0.00s)
+    --- PASS: TestDouble/case_149 (0.00s)
+PASS
+ok  	example.com/big/svc3	0.004s
+=== RUN   TestDouble
+=== RUN   TestDouble/case_000
+    svc4_test.go:157: input=0
+=== RUN   TestDouble/case_001
+    svc4_test.go:157: input=1
+=== RUN   TestDouble/case_002
+    svc4_test.go:157: input=2
+=== RUN   TestDouble/case_003
+    svc4_test.go:157: input=3
+=== RUN   TestDouble/case_004
+    svc4_test.go:157: input=4
+=== RUN   TestDouble/case_005
+    svc4_test.go:157: input=5
+=== RUN   TestDouble/case_006
+    svc4_test.go:157: input=6
+=== RUN   TestDouble/case_007
+    svc4_test.go:157: input=7
+=== RUN   TestDouble/case_008
+    svc4_test.go:157: input=8
+=== RUN   TestDouble/case_009
+    svc4_test.go:157: input=9
+=== RUN   TestDouble/case_010
+    svc4_test.go:157: input=10
+=== RUN   TestDouble/case_011
+    svc4_test.go:157: input=11
+=== RUN   TestDouble/case_012
+    svc4_test.go:157: input=12
+=== RUN   TestDouble/case_013
+    svc4_test.go:157: input=13
+=== RUN   TestDouble/case_014
+    svc4_test.go:157: input=14
+=== RUN   TestDouble/case_015
+    svc4_test.go:157: input=15
+=== RUN   TestDouble/case_016
+    svc4_test.go:157: input=16
+=== RUN   TestDouble/case_017
+    svc4_test.go:157: input=17
+=== RUN   TestDouble/case_018
+    svc4_test.go:157: input=18
+=== RUN   TestDouble/case_019
+    svc4_test.go:157: input=19
+=== RUN   TestDouble/case_020
+    svc4_test.go:157: input=20
+=== RUN   TestDouble/case_021
+    svc4_test.go:157: input=21
+=== RUN   TestDouble/case_022
+    svc4_test.go:157: input=22
+=== RUN   TestDouble/case_023
+    svc4_test.go:157: input=23
+=== RUN   TestDouble/case_024
+    svc4_test.go:157: input=24
+=== RUN   TestDouble/case_025
+    svc4_test.go:157: input=25
+=== RUN   TestDouble/case_026
+    svc4_test.go:157: input=26
+=== RUN   TestDouble/case_027
+    svc4_test.go:157: input=27
+=== RUN   TestDouble/case_028
+    svc4_test.go:157: input=28
+=== RUN   TestDouble/case_029
+    svc4_test.go:157: input=29
+=== RUN   TestDouble/case_030
+    svc4_test.go:157: input=30
+=== RUN   TestDouble/case_031
+    svc4_test.go:157: input=31
+=== RUN   TestDouble/case_032
+    svc4_test.go:157: input=32
+=== RUN   TestDouble/case_033
+    svc4_test.go:157: input=33
+=== RUN   TestDouble/case_034
+    svc4_test.go:157: input=34
+=== RUN   TestDouble/case_035
+    svc4_test.go:157: input=35
+=== RUN   TestDouble/case_036
+    svc4_test.go:157: input=36
+=== RUN   TestDouble/case_037
+    svc4_test.go:157: input=37
+=== RUN   TestDouble/case_038
+    svc4_test.go:157: input=38
+=== RUN   TestDouble/case_039
+    svc4_test.go:157: input=39
+=== RUN   TestDouble/case_040
+    svc4_test.go:157: input=40
+=== RUN   TestDouble/case_041
+    svc4_test.go:157: input=41
+=== RUN   TestDouble/case_042
+    svc4_test.go:157: input=42
+=== RUN   TestDouble/case_043
+    svc4_test.go:157: input=43
+=== RUN   TestDouble/case_044
+    svc4_test.go:157: input=44
+=== RUN   TestDouble/case_045
+    svc4_test.go:157: input=45
+=== RUN   TestDouble/case_046
+    svc4_test.go:157: input=46
+=== RUN   TestDouble/case_047
+    svc4_test.go:157: input=47
+=== RUN   TestDouble/case_048
+    svc4_test.go:157: input=48
+=== RUN   TestDouble/case_049
+    svc4_test.go:157: input=49
+=== RUN   TestDouble/case_050
+    svc4_test.go:157: input=50
+=== RUN   TestDouble/case_051
+    svc4_test.go:157: input=51
+=== RUN   TestDouble/case_052
+    svc4_test.go:157: input=52
+=== RUN   TestDouble/case_053
+    svc4_test.go:157: input=53
+=== RUN   TestDouble/case_054
+    svc4_test.go:157: input=54
+=== RUN   TestDouble/case_055
+    svc4_test.go:157: input=55
+=== RUN   TestDouble/case_056
+    svc4_test.go:157: input=56
+=== RUN   TestDouble/case_057
+    svc4_test.go:157: input=57
+=== RUN   TestDouble/case_058
+    svc4_test.go:157: input=58
+=== RUN   TestDouble/case_059
+    svc4_test.go:157: input=59
+=== RUN   TestDouble/case_060
+    svc4_test.go:157: input=60
+=== RUN   TestDouble/case_061
+    svc4_test.go:157: input=61
+=== RUN   TestDouble/case_062
+    svc4_test.go:157: input=62
+=== RUN   TestDouble/case_063
+    svc4_test.go:157: input=63
+=== RUN   TestDouble/case_064
+    svc4_test.go:157: input=64
+=== RUN   TestDouble/case_065
+    svc4_test.go:157: input=65
+=== RUN   TestDouble/case_066
+    svc4_test.go:157: input=66
+=== RUN   TestDouble/case_067
+    svc4_test.go:157: input=67
+=== RUN   TestDouble/case_068
+    svc4_test.go:157: input=68
+=== RUN   TestDouble/case_069
+    svc4_test.go:157: input=69
+=== RUN   TestDouble/case_070
+    svc4_test.go:157: input=70
+=== RUN   TestDouble/case_071
+    svc4_test.go:157: input=71
+=== RUN   TestDouble/case_072
+    svc4_test.go:157: input=72
+=== RUN   TestDouble/case_073
+    svc4_test.go:157: input=73
+=== RUN   TestDouble/case_074
+    svc4_test.go:157: input=74
+=== RUN   TestDouble/case_075
+    svc4_test.go:157: input=75
+=== RUN   TestDouble/case_076
+    svc4_test.go:157: input=76
+=== RUN   TestDouble/case_077
+    svc4_test.go:157: input=77
+=== RUN   TestDouble/case_078
+    svc4_test.go:157: input=78
+=== RUN   TestDouble/case_079
+    svc4_test.go:157: input=79
+=== RUN   TestDouble/case_080
+    svc4_test.go:157: input=80
+=== RUN   TestDouble/case_081
+    svc4_test.go:157: input=81
+=== RUN   TestDouble/case_082
+    svc4_test.go:157: input=82
+=== RUN   TestDouble/case_083
+    svc4_test.go:157: input=83
+=== RUN   TestDouble/case_084
+    svc4_test.go:157: input=84
+=== RUN   TestDouble/case_085
+    svc4_test.go:157: input=85
+=== RUN   TestDouble/case_086
+    svc4_test.go:157: input=86
+=== RUN   TestDouble/case_087
+    svc4_test.go:157: input=87
+=== RUN   TestDouble/case_088
+    svc4_test.go:157: input=88
+=== RUN   TestDouble/case_089
+    svc4_test.go:157: input=89
+=== RUN   TestDouble/case_090
+    svc4_test.go:157: input=90
+=== RUN   TestDouble/case_091
+    svc4_test.go:157: input=91
+=== RUN   TestDouble/case_092
+    svc4_test.go:157: input=92
+=== RUN   TestDouble/case_093
+    svc4_test.go:157: input=93
+=== RUN   TestDouble/case_094
+    svc4_test.go:157: input=94
+=== RUN   TestDouble/case_095
+    svc4_test.go:157: input=95
+=== RUN   TestDouble/case_096
+    svc4_test.go:157: input=96
+=== RUN   TestDouble/case_097
+    svc4_test.go:157: input=97
+=== RUN   TestDouble/case_098
+    svc4_test.go:157: input=98
+=== RUN   TestDouble/case_099
+    svc4_test.go:157: input=99
+=== RUN   TestDouble/case_100
+    svc4_test.go:157: input=100
+=== RUN   TestDouble/case_101
+    svc4_test.go:157: input=101
+=== RUN   TestDouble/case_102
+    svc4_test.go:157: input=102
+=== RUN   TestDouble/case_103
+    svc4_test.go:157: input=103
+=== RUN   TestDouble/case_104
+    svc4_test.go:157: input=104
+=== RUN   TestDouble/case_105
+    svc4_test.go:157: input=105
+=== RUN   TestDouble/case_106
+    svc4_test.go:157: input=106
+=== RUN   TestDouble/case_107
+    svc4_test.go:157: input=107
+=== RUN   TestDouble/case_108
+    svc4_test.go:157: input=108
+=== RUN   TestDouble/case_109
+    svc4_test.go:157: input=109
+=== RUN   TestDouble/case_110
+    svc4_test.go:157: input=110
+=== RUN   TestDouble/case_111
+    svc4_test.go:157: input=111
+=== RUN   TestDouble/case_112
+    svc4_test.go:157: input=112
+=== RUN   TestDouble/case_113
+    svc4_test.go:157: input=113
+=== RUN   TestDouble/case_114
+    svc4_test.go:157: input=114
+=== RUN   TestDouble/case_115
+    svc4_test.go:157: input=115
+=== RUN   TestDouble/case_116
+    svc4_test.go:157: input=116
+=== RUN   TestDouble/case_117
+    svc4_test.go:157: input=117
+=== RUN   TestDouble/case_118
+    svc4_test.go:157: input=118
+=== RUN   TestDouble/case_119
+    svc4_test.go:157: input=119
+=== RUN   TestDouble/case_120
+    svc4_test.go:157: input=120
+=== RUN   TestDouble/case_121
+    svc4_test.go:157: input=121
+=== RUN   TestDouble/case_122
+    svc4_test.go:157: input=122
+=== RUN   TestDouble/case_123
+    svc4_test.go:157: input=123
+=== RUN   TestDouble/case_124
+    svc4_test.go:157: input=124
+=== RUN   TestDouble/case_125
+    svc4_test.go:157: input=125
+=== RUN   TestDouble/case_126
+    svc4_test.go:157: input=126
+=== RUN   TestDouble/case_127
+    svc4_test.go:157: input=127
+=== RUN   TestDouble/case_128
+    svc4_test.go:157: input=128
+=== RUN   TestDouble/case_129
+    svc4_test.go:157: input=129
+=== RUN   TestDouble/case_130
+    svc4_test.go:157: input=130
+=== RUN   TestDouble/case_131
+    svc4_test.go:157: input=131
+=== RUN   TestDouble/case_132
+    svc4_test.go:157: input=132
+=== RUN   TestDouble/case_133
+    svc4_test.go:157: input=133
+=== RUN   TestDouble/case_134
+    svc4_test.go:157: input=134
+=== RUN   TestDouble/case_135
+    svc4_test.go:157: input=135
+=== RUN   TestDouble/case_136
+    svc4_test.go:157: input=136
+=== RUN   TestDouble/case_137
+    svc4_test.go:157: input=137
+=== RUN   TestDouble/case_138
+    svc4_test.go:157: input=138
+=== RUN   TestDouble/case_139
+    svc4_test.go:157: input=139
+=== RUN   TestDouble/case_140
+    svc4_test.go:157: input=140
+=== RUN   TestDouble/case_141
+    svc4_test.go:157: input=141
+=== RUN   TestDouble/case_142
+    svc4_test.go:157: input=142
+=== RUN   TestDouble/case_143
+    svc4_test.go:157: input=143
+=== RUN   TestDouble/case_144
+    svc4_test.go:157: input=144
+=== RUN   TestDouble/case_145
+    svc4_test.go:157: input=145
+=== RUN   TestDouble/case_146
+    svc4_test.go:157: input=146
+=== RUN   TestDouble/case_147
+    svc4_test.go:157: input=147
+=== RUN   TestDouble/case_148
+    svc4_test.go:157: input=148
+=== RUN   TestDouble/case_149
+    svc4_test.go:157: input=149
+--- PASS: TestDouble (0.00s)
+    --- PASS: TestDouble/case_000 (0.00s)
+    --- PASS: TestDouble/case_001 (0.00s)
+    --- PASS: TestDouble/case_002 (0.00s)
+    --- PASS: TestDouble/case_003 (0.00s)
+    --- PASS: TestDouble/case_004 (0.00s)
+    --- PASS: TestDouble/case_005 (0.00s)
+    --- PASS: TestDouble/case_006 (0.00s)
+    --- PASS: TestDouble/case_007 (0.00s)
+    --- PASS: TestDouble/case_008 (0.00s)
+    --- PASS: TestDouble/case_009 (0.00s)
+    --- PASS: TestDouble/case_010 (0.00s)
+    --- PASS: TestDouble/case_011 (0.00s)
+    --- PASS: TestDouble/case_012 (0.00s)
+    --- PASS: TestDouble/case_013 (0.00s)
+    --- PASS: TestDouble/case_014 (0.00s)
+    --- PASS: TestDouble/case_015 (0.00s)
+    --- PASS: TestDouble/case_016 (0.00s)
+    --- PASS: TestDouble/case_017 (0.00s)
+    --- PASS: TestDouble/case_018 (0.00s)
+    --- PASS: TestDouble/case_019 (0.00s)
+    --- PASS: TestDouble/case_020 (0.00s)
+    --- PASS: TestDouble/case_021 (0.00s)
+    --- PASS: TestDouble/case_022 (0.00s)
+    --- PASS: TestDouble/case_023 (0.00s)
+    --- PASS: TestDouble/case_024 (0.00s)
+    --- PASS: TestDouble/case_025 (0.00s)
+    --- PASS: TestDouble/case_026 (0.00s)
+    --- PASS: TestDouble/case_027 (0.00s)
+    --- PASS: TestDouble/case_028 (0.00s)
+    --- PASS: TestDouble/case_029 (0.00s)
+    --- PASS: TestDouble/case_030 (0.00s)
+    --- PASS: TestDouble/case_031 (0.00s)
+    --- PASS: TestDouble/case_032 (0.00s)
+    --- PASS: TestDouble/case_033 (0.00s)
+    --- PASS: TestDouble/case_034 (0.00s)
+    --- PASS: TestDouble/case_035 (0.00s)
+    --- PASS: TestDouble/case_036 (0.00s)
+    --- PASS: TestDouble/case_037 (0.00s)
+    --- PASS: TestDouble/case_038 (0.00s)
+    --- PASS: TestDouble/case_039 (0.00s)
+    --- PASS: TestDouble/case_040 (0.00s)
+    --- PASS: TestDouble/case_041 (0.00s)
+    --- PASS: TestDouble/case_042 (0.00s)
+    --- PASS: TestDouble/case_043 (0.00s)
+    --- PASS: TestDouble/case_044 (0.00s)
+    --- PASS: TestDouble/case_045 (0.00s)
+    --- PASS: TestDouble/case_046 (0.00s)
+    --- PASS: TestDouble/case_047 (0.00s)
+    --- PASS: TestDouble/case_048 (0.00s)
+    --- PASS: TestDouble/case_049 (0.00s)
+    --- PASS: TestDouble/case_050 (0.00s)
+    --- PASS: TestDouble/case_051 (0.00s)
+    --- PASS: TestDouble/case_052 (0.00s)
+    --- PASS: TestDouble/case_053 (0.00s)
+    --- PASS: TestDouble/case_054 (0.00s)
+    --- PASS: TestDouble/case_055 (0.00s)
+    --- PASS: TestDouble/case_056 (0.00s)
+    --- PASS: TestDouble/case_057 (0.00s)
+    --- PASS: TestDouble/case_058 (0.00s)
+    --- PASS: TestDouble/case_059 (0.00s)
+    --- PASS: TestDouble/case_060 (0.00s)
+    --- PASS: TestDouble/case_061 (0.00s)
+    --- PASS: TestDouble/case_062 (0.00s)
+    --- PASS: TestDouble/case_063 (0.00s)
+    --- PASS: TestDouble/case_064 (0.00s)
+    --- PASS: TestDouble/case_065 (0.00s)
+    --- PASS: TestDouble/case_066 (0.00s)
+    --- PASS: TestDouble/case_067 (0.00s)
+    --- PASS: TestDouble/case_068 (0.00s)
+    --- PASS: TestDouble/case_069 (0.00s)
+    --- PASS: TestDouble/case_070 (0.00s)
+    --- PASS: TestDouble/case_071 (0.00s)
+    --- PASS: TestDouble/case_072 (0.00s)
+    --- PASS: TestDouble/case_073 (0.00s)
+    --- PASS: TestDouble/case_074 (0.00s)
+    --- PASS: TestDouble/case_075 (0.00s)
+    --- PASS: TestDouble/case_076 (0.00s)
+    --- PASS: TestDouble/case_077 (0.00s)
+    --- PASS: TestDouble/case_078 (0.00s)
+    --- PASS: TestDouble/case_079 (0.00s)
+    --- PASS: TestDouble/case_080 (0.00s)
+    --- PASS: TestDouble/case_081 (0.00s)
+    --- PASS: TestDouble/case_082 (0.00s)
+    --- PASS: TestDouble/case_083 (0.00s)
+    --- PASS: TestDouble/case_084 (0.00s)
+    --- PASS: TestDouble/case_085 (0.00s)
+    --- PASS: TestDouble/case_086 (0.00s)
+    --- PASS: TestDouble/case_087 (0.00s)
+    --- PASS: TestDouble/case_088 (0.00s)
+    --- PASS: TestDouble/case_089 (0.00s)
+    --- PASS: TestDouble/case_090 (0.00s)
+    --- PASS: TestDouble/case_091 (0.00s)
+    --- PASS: TestDouble/case_092 (0.00s)
+    --- PASS: TestDouble/case_093 (0.00s)
+    --- PASS: TestDouble/case_094 (0.00s)
+    --- PASS: TestDouble/case_095 (0.00s)
+    --- PASS: TestDouble/case_096 (0.00s)
+    --- PASS: TestDouble/case_097 (0.00s)
+    --- PASS: TestDouble/case_098 (0.00s)
+    --- PASS: TestDouble/case_099 (0.00s)
+    --- PASS: TestDouble/case_100 (0.00s)
+    --- PASS: TestDouble/case_101 (0.00s)
+    --- PASS: TestDouble/case_102 (0.00s)
+    --- PASS: TestDouble/case_103 (0.00s)
+    --- PASS: TestDouble/case_104 (0.00s)
+    --- PASS: TestDouble/case_105 (0.00s)
+    --- PASS: TestDouble/case_106 (0.00s)
+    --- PASS: TestDouble/case_107 (0.00s)
+    --- PASS: TestDouble/case_108 (0.00s)
+    --- PASS: TestDouble/case_109 (0.00s)
+    --- PASS: TestDouble/case_110 (0.00s)
+    --- PASS: TestDouble/case_111 (0.00s)
+    --- PASS: TestDouble/case_112 (0.00s)
+    --- PASS: TestDouble/case_113 (0.00s)
+    --- PASS: TestDouble/case_114 (0.00s)
+    --- PASS: TestDouble/case_115 (0.00s)
+    --- PASS: TestDouble/case_116 (0.00s)
+    --- PASS: TestDouble/case_117 (0.00s)
+    --- PASS: TestDouble/case_118 (0.00s)
+    --- PASS: TestDouble/case_119 (0.00s)
+    --- PASS: TestDouble/case_120 (0.00s)
+    --- PASS: TestDouble/case_121 (0.00s)
+    --- PASS: TestDouble/case_122 (0.00s)
+    --- PASS: TestDouble/case_123 (0.00s)
+    --- PASS: TestDouble/case_124 (0.00s)
+    --- PASS: TestDouble/case_125 (0.00s)
+    --- PASS: TestDouble/case_126 (0.00s)
+    --- PASS: TestDouble/case_127 (0.00s)
+    --- PASS: TestDouble/case_128 (0.00s)
+    --- PASS: TestDouble/case_129 (0.00s)
+    --- PASS: TestDouble/case_130 (0.00s)
+    --- PASS: TestDouble/case_131 (0.00s)
+    --- PASS: TestDouble/case_132 (0.00s)
+    --- PASS: TestDouble/case_133 (0.00s)
+    --- PASS: TestDouble/case_134 (0.00s)
+    --- PASS: TestDouble/case_135 (0.00s)
+    --- PASS: TestDouble/case_136 (0.00s)
+    --- PASS: TestDouble/case_137 (0.00s)
+    --- PASS: TestDouble/case_138 (0.00s)
+    --- PASS: TestDouble/case_139 (0.00s)
+    --- PASS: TestDouble/case_140 (0.00s)
+    --- PASS: TestDouble/case_141 (0.00s)
+    --- PASS: TestDouble/case_142 (0.00s)
+    --- PASS: TestDouble/case_143 (0.00s)
+    --- PASS: TestDouble/case_144 (0.00s)
+    --- PASS: TestDouble/case_145 (0.00s)
+    --- PASS: TestDouble/case_146 (0.00s)
+    --- PASS: TestDouble/case_147 (0.00s)
+    --- PASS: TestDouble/case_148 (0.00s)
+    --- PASS: TestDouble/case_149 (0.00s)
+PASS
+ok  	example.com/big/svc4	0.006s
+=== RUN   TestDouble
+=== RUN   TestDouble/case_000
+    svc5_test.go:157: input=0
+=== RUN   TestDouble/case_001
+    svc5_test.go:157: input=1
+=== RUN   TestDouble/case_002
+    svc5_test.go:157: input=2
+=== RUN   TestDouble/case_003
+    svc5_test.go:157: input=3
+=== RUN   TestDouble/case_004
+    svc5_test.go:157: input=4
+=== RUN   TestDouble/case_005
+    svc5_test.go:157: input=5
+=== RUN   TestDouble/case_006
+    svc5_test.go:157: input=6
+=== RUN   TestDouble/case_007
+    svc5_test.go:157: input=7
+=== RUN   TestDouble/case_008
+    svc5_test.go:157: input=8
+=== RUN   TestDouble/case_009
+    svc5_test.go:157: input=9
+=== RUN   TestDouble/case_010
+    svc5_test.go:157: input=10
+=== RUN   TestDouble/case_011
+    svc5_test.go:157: input=11
+=== RUN   TestDouble/case_012
+    svc5_test.go:157: input=12
+=== RUN   TestDouble/case_013
+    svc5_test.go:157: input=13
+=== RUN   TestDouble/case_014
+    svc5_test.go:157: input=14
+=== RUN   TestDouble/case_015
+    svc5_test.go:157: input=15
+=== RUN   TestDouble/case_016
+    svc5_test.go:157: input=16
+=== RUN   TestDouble/case_017
+    svc5_test.go:157: input=17
+=== RUN   TestDouble/case_018
+    svc5_test.go:157: input=18
+=== RUN   TestDouble/case_019
+    svc5_test.go:157: input=19
+=== RUN   TestDouble/case_020
+    svc5_test.go:157: input=20
+=== RUN   TestDouble/case_021
+    svc5_test.go:157: input=21
+=== RUN   TestDouble/case_022
+    svc5_test.go:157: input=22
+=== RUN   TestDouble/case_023
+    svc5_test.go:157: input=23
+=== RUN   TestDouble/case_024
+    svc5_test.go:157: input=24
+=== RUN   TestDouble/case_025
+    svc5_test.go:157: input=25
+=== RUN   TestDouble/case_026
+    svc5_test.go:157: input=26
+=== RUN   TestDouble/case_027
+    svc5_test.go:157: input=27
+=== RUN   TestDouble/case_028
+    svc5_test.go:157: input=28
+=== RUN   TestDouble/case_029
+    svc5_test.go:157: input=29
+=== RUN   TestDouble/case_030
+    svc5_test.go:157: input=30
+=== RUN   TestDouble/case_031
+    svc5_test.go:157: input=31
+=== RUN   TestDouble/case_032
+    svc5_test.go:157: input=32
+=== RUN   TestDouble/case_033
+    svc5_test.go:157: input=33
+=== RUN   TestDouble/case_034
+    svc5_test.go:157: input=34
+=== RUN   TestDouble/case_035
+    svc5_test.go:157: input=35
+=== RUN   TestDouble/case_036
+    svc5_test.go:157: input=36
+=== RUN   TestDouble/case_037
+    svc5_test.go:157: input=37
+=== RUN   TestDouble/case_038
+    svc5_test.go:157: input=38
+=== RUN   TestDouble/case_039
+    svc5_test.go:157: input=39
+=== RUN   TestDouble/case_040
+    svc5_test.go:157: input=40
+=== RUN   TestDouble/case_041
+    svc5_test.go:157: input=41
+=== RUN   TestDouble/case_042
+    svc5_test.go:157: input=42
+=== RUN   TestDouble/case_043
+    svc5_test.go:157: input=43
+=== RUN   TestDouble/case_044
+    svc5_test.go:157: input=44
+=== RUN   TestDouble/case_045
+    svc5_test.go:157: input=45
+=== RUN   TestDouble/case_046
+    svc5_test.go:157: input=46
+=== RUN   TestDouble/case_047
+    svc5_test.go:157: input=47
+=== RUN   TestDouble/case_048
+    svc5_test.go:157: input=48
+=== RUN   TestDouble/case_049
+    svc5_test.go:157: input=49
+=== RUN   TestDouble/case_050
+    svc5_test.go:157: input=50
+=== RUN   TestDouble/case_051
+    svc5_test.go:157: input=51
+=== RUN   TestDouble/case_052
+    svc5_test.go:157: input=52
+=== RUN   TestDouble/case_053
+    svc5_test.go:157: input=53
+=== RUN   TestDouble/case_054
+    svc5_test.go:157: input=54
+=== RUN   TestDouble/case_055
+    svc5_test.go:157: input=55
+=== RUN   TestDouble/case_056
+    svc5_test.go:157: input=56
+=== RUN   TestDouble/case_057
+    svc5_test.go:157: input=57
+=== RUN   TestDouble/case_058
+    svc5_test.go:157: input=58
+=== RUN   TestDouble/case_059
+    svc5_test.go:157: input=59
+=== RUN   TestDouble/case_060
+    svc5_test.go:157: input=60
+=== RUN   TestDouble/case_061
+    svc5_test.go:157: input=61
+=== RUN   TestDouble/case_062
+    svc5_test.go:157: input=62
+=== RUN   TestDouble/case_063
+    svc5_test.go:157: input=63
+=== RUN   TestDouble/case_064
+    svc5_test.go:157: input=64
+=== RUN   TestDouble/case_065
+    svc5_test.go:157: input=65
+=== RUN   TestDouble/case_066
+    svc5_test.go:157: input=66
+=== RUN   TestDouble/case_067
+    svc5_test.go:157: input=67
+=== RUN   TestDouble/case_068
+    svc5_test.go:157: input=68
+=== RUN   TestDouble/case_069
+    svc5_test.go:157: input=69
+=== RUN   TestDouble/case_070
+    svc5_test.go:157: input=70
+=== RUN   TestDouble/case_071
+    svc5_test.go:157: input=71
+=== RUN   TestDouble/case_072
+    svc5_test.go:157: input=72
+=== RUN   TestDouble/case_073
+    svc5_test.go:157: input=73
+=== RUN   TestDouble/case_074
+    svc5_test.go:157: input=74
+=== RUN   TestDouble/case_075
+    svc5_test.go:157: input=75
+=== RUN   TestDouble/case_076
+    svc5_test.go:157: input=76
+=== RUN   TestDouble/case_077
+    svc5_test.go:157: input=77
+=== RUN   TestDouble/case_078
+    svc5_test.go:157: input=78
+=== RUN   TestDouble/case_079
+    svc5_test.go:157: input=79
+=== RUN   TestDouble/case_080
+    svc5_test.go:157: input=80
+=== RUN   TestDouble/case_081
+    svc5_test.go:157: input=81
+=== RUN   TestDouble/case_082
+    svc5_test.go:157: input=82
+=== RUN   TestDouble/case_083
+    svc5_test.go:157: input=83
+=== RUN   TestDouble/case_084
+    svc5_test.go:157: input=84
+=== RUN   TestDouble/case_085
+    svc5_test.go:157: input=85
+=== RUN   TestDouble/case_086
+    svc5_test.go:157: input=86
+=== RUN   TestDouble/case_087
+    svc5_test.go:157: input=87
+=== RUN   TestDouble/case_088
+    svc5_test.go:157: input=88
+=== RUN   TestDouble/case_089
+    svc5_test.go:157: input=89
+=== RUN   TestDouble/case_090
+    svc5_test.go:157: input=90
+=== RUN   TestDouble/case_091
+    svc5_test.go:157: input=91
+=== RUN   TestDouble/case_092
+    svc5_test.go:157: input=92
+=== RUN   TestDouble/case_093
+    svc5_test.go:157: input=93
+=== RUN   TestDouble/case_094
+    svc5_test.go:157: input=94
+=== RUN   TestDouble/case_095
+    svc5_test.go:157: input=95
+=== RUN   TestDouble/case_096
+    svc5_test.go:157: input=96
+=== RUN   TestDouble/case_097
+    svc5_test.go:157: input=97
+=== RUN   TestDouble/case_098
+    svc5_test.go:157: input=98
+=== RUN   TestDouble/case_099
+    svc5_test.go:157: input=99
+=== RUN   TestDouble/case_100
+    svc5_test.go:157: input=100
+=== RUN   TestDouble/case_101
+    svc5_test.go:157: input=101
+=== RUN   TestDouble/case_102
+    svc5_test.go:157: input=102
+=== RUN   TestDouble/case_103
+    svc5_test.go:157: input=103
+=== RUN   TestDouble/case_104
+    svc5_test.go:157: input=104
+=== RUN   TestDouble/case_105
+    svc5_test.go:157: input=105
+=== RUN   TestDouble/case_106
+    svc5_test.go:157: input=106
+=== RUN   TestDouble/case_107
+    svc5_test.go:157: input=107
+=== RUN   TestDouble/case_108
+    svc5_test.go:157: input=108
+=== RUN   TestDouble/case_109
+    svc5_test.go:157: input=109
+=== RUN   TestDouble/case_110
+    svc5_test.go:157: input=110
+=== RUN   TestDouble/case_111
+    svc5_test.go:157: input=111
+=== RUN   TestDouble/case_112
+    svc5_test.go:157: input=112
+=== RUN   TestDouble/case_113
+    svc5_test.go:157: input=113
+=== RUN   TestDouble/case_114
+    svc5_test.go:157: input=114
+=== RUN   TestDouble/case_115
+    svc5_test.go:157: input=115
+=== RUN   TestDouble/case_116
+    svc5_test.go:157: input=116
+=== RUN   TestDouble/case_117
+    svc5_test.go:157: input=117
+=== RUN   TestDouble/case_118
+    svc5_test.go:157: input=118
+=== RUN   TestDouble/case_119
+    svc5_test.go:157: input=119
+=== RUN   TestDouble/case_120
+    svc5_test.go:157: input=120
+=== RUN   TestDouble/case_121
+    svc5_test.go:157: input=121
+=== RUN   TestDouble/case_122
+    svc5_test.go:157: input=122
+=== RUN   TestDouble/case_123
+    svc5_test.go:157: input=123
+=== RUN   TestDouble/case_124
+    svc5_test.go:157: input=124
+=== RUN   TestDouble/case_125
+    svc5_test.go:157: input=125
+=== RUN   TestDouble/case_126
+    svc5_test.go:157: input=126
+=== RUN   TestDouble/case_127
+    svc5_test.go:157: input=127
+=== RUN   TestDouble/case_128
+    svc5_test.go:157: input=128
+=== RUN   TestDouble/case_129
+    svc5_test.go:157: input=129
+=== RUN   TestDouble/case_130
+    svc5_test.go:157: input=130
+=== RUN   TestDouble/case_131
+    svc5_test.go:157: input=131
+=== RUN   TestDouble/case_132
+    svc5_test.go:157: input=132
+=== RUN   TestDouble/case_133
+    svc5_test.go:157: input=133
+=== RUN   TestDouble/case_134
+    svc5_test.go:157: input=134
+=== RUN   TestDouble/case_135
+    svc5_test.go:157: input=135
+=== RUN   TestDouble/case_136
+    svc5_test.go:157: input=136
+=== RUN   TestDouble/case_137
+    svc5_test.go:157: input=137
+=== RUN   TestDouble/case_138
+    svc5_test.go:157: input=138
+=== RUN   TestDouble/case_139
+    svc5_test.go:157: input=139
+=== RUN   TestDouble/case_140
+    svc5_test.go:157: input=140
+=== RUN   TestDouble/case_141
+    svc5_test.go:157: input=141
+=== RUN   TestDouble/case_142
+    svc5_test.go:157: input=142
+=== RUN   TestDouble/case_143
+    svc5_test.go:157: input=143
+=== RUN   TestDouble/case_144
+    svc5_test.go:157: input=144
+=== RUN   TestDouble/case_145
+    svc5_test.go:157: input=145
+=== RUN   TestDouble/case_146
+    svc5_test.go:157: input=146
+=== RUN   TestDouble/case_147
+    svc5_test.go:157: input=147
+=== RUN   TestDouble/case_148
+    svc5_test.go:157: input=148
+=== RUN   TestDouble/case_149
+    svc5_test.go:157: input=149
+--- PASS: TestDouble (0.00s)
+    --- PASS: TestDouble/case_000 (0.00s)
+    --- PASS: TestDouble/case_001 (0.00s)
+    --- PASS: TestDouble/case_002 (0.00s)
+    --- PASS: TestDouble/case_003 (0.00s)
+    --- PASS: TestDouble/case_004 (0.00s)
+    --- PASS: TestDouble/case_005 (0.00s)
+    --- PASS: TestDouble/case_006 (0.00s)
+    --- PASS: TestDouble/case_007 (0.00s)
+    --- PASS: TestDouble/case_008 (0.00s)
+    --- PASS: TestDouble/case_009 (0.00s)
+    --- PASS: TestDouble/case_010 (0.00s)
+    --- PASS: TestDouble/case_011 (0.00s)
+    --- PASS: TestDouble/case_012 (0.00s)
+    --- PASS: TestDouble/case_013 (0.00s)
+    --- PASS: TestDouble/case_014 (0.00s)
+    --- PASS: TestDouble/case_015 (0.00s)
+    --- PASS: TestDouble/case_016 (0.00s)
+    --- PASS: TestDouble/case_017 (0.00s)
+    --- PASS: TestDouble/case_018 (0.00s)
+    --- PASS: TestDouble/case_019 (0.00s)
+    --- PASS: TestDouble/case_020 (0.00s)
+    --- PASS: TestDouble/case_021 (0.00s)
+    --- PASS: TestDouble/case_022 (0.00s)
+    --- PASS: TestDouble/case_023 (0.00s)
+    --- PASS: TestDouble/case_024 (0.00s)
+    --- PASS: TestDouble/case_025 (0.00s)
+    --- PASS: TestDouble/case_026 (0.00s)
+    --- PASS: TestDouble/case_027 (0.00s)
+    --- PASS: TestDouble/case_028 (0.00s)
+    --- PASS: TestDouble/case_029 (0.00s)
+    --- PASS: TestDouble/case_030 (0.00s)
+    --- PASS: TestDouble/case_031 (0.00s)
+    --- PASS: TestDouble/case_032 (0.00s)
+    --- PASS: TestDouble/case_033 (0.00s)
+    --- PASS: TestDouble/case_034 (0.00s)
+    --- PASS: TestDouble/case_035 (0.00s)
+    --- PASS: TestDouble/case_036 (0.00s)
+    --- PASS: TestDouble/case_037 (0.00s)
+    --- PASS: TestDouble/case_038 (0.00s)
+    --- PASS: TestDouble/case_039 (0.00s)
+    --- PASS: TestDouble/case_040 (0.00s)
+    --- PASS: TestDouble/case_041 (0.00s)
+    --- PASS: TestDouble/case_042 (0.00s)
+    --- PASS: TestDouble/case_043 (0.00s)
+    --- PASS: TestDouble/case_044 (0.00s)
+    --- PASS: TestDouble/case_045 (0.00s)
+    --- PASS: TestDouble/case_046 (0.00s)
+    --- PASS: TestDouble/case_047 (0.00s)
+    --- PASS: TestDouble/case_048 (0.00s)
+    --- PASS: TestDouble/case_049 (0.00s)
+    --- PASS: TestDouble/case_050 (0.00s)
+    --- PASS: TestDouble/case_051 (0.00s)
+    --- PASS: TestDouble/case_052 (0.00s)
+    --- PASS: TestDouble/case_053 (0.00s)
+    --- PASS: TestDouble/case_054 (0.00s)
+    --- PASS: TestDouble/case_055 (0.00s)
+    --- PASS: TestDouble/case_056 (0.00s)
+    --- PASS: TestDouble/case_057 (0.00s)
+    --- PASS: TestDouble/case_058 (0.00s)
+    --- PASS: TestDouble/case_059 (0.00s)
+    --- PASS: TestDouble/case_060 (0.00s)
+    --- PASS: TestDouble/case_061 (0.00s)
+    --- PASS: TestDouble/case_062 (0.00s)
+    --- PASS: TestDouble/case_063 (0.00s)
+    --- PASS: TestDouble/case_064 (0.00s)
+    --- PASS: TestDouble/case_065 (0.00s)
+    --- PASS: TestDouble/case_066 (0.00s)
+    --- PASS: TestDouble/case_067 (0.00s)
+    --- PASS: TestDouble/case_068 (0.00s)
+    --- PASS: TestDouble/case_069 (0.00s)
+    --- PASS: TestDouble/case_070 (0.00s)
+    --- PASS: TestDouble/case_071 (0.00s)
+    --- PASS: TestDouble/case_072 (0.00s)
+    --- PASS: TestDouble/case_073 (0.00s)
+    --- PASS: TestDouble/case_074 (0.00s)
+    --- PASS: TestDouble/case_075 (0.00s)
+    --- PASS: TestDouble/case_076 (0.00s)
+    --- PASS: TestDouble/case_077 (0.00s)
+    --- PASS: TestDouble/case_078 (0.00s)
+    --- PASS: TestDouble/case_079 (0.00s)
+    --- PASS: TestDouble/case_080 (0.00s)
+    --- PASS: TestDouble/case_081 (0.00s)
+    --- PASS: TestDouble/case_082 (0.00s)
+    --- PASS: TestDouble/case_083 (0.00s)
+    --- PASS: TestDouble/case_084 (0.00s)
+    --- PASS: TestDouble/case_085 (0.00s)
+    --- PASS: TestDouble/case_086 (0.00s)
+    --- PASS: TestDouble/case_087 (0.00s)
+    --- PASS: TestDouble/case_088 (0.00s)
+    --- PASS: TestDouble/case_089 (0.00s)
+    --- PASS: TestDouble/case_090 (0.00s)
+    --- PASS: TestDouble/case_091 (0.00s)
+    --- PASS: TestDouble/case_092 (0.00s)
+    --- PASS: TestDouble/case_093 (0.00s)
+    --- PASS: TestDouble/case_094 (0.00s)
+    --- PASS: TestDouble/case_095 (0.00s)
+    --- PASS: TestDouble/case_096 (0.00s)
+    --- PASS: TestDouble/case_097 (0.00s)
+    --- PASS: TestDouble/case_098 (0.00s)
+    --- PASS: TestDouble/case_099 (0.00s)
+    --- PASS: TestDouble/case_100 (0.00s)
+    --- PASS: TestDouble/case_101 (0.00s)
+    --- PASS: TestDouble/case_102 (0.00s)
+    --- PASS: TestDouble/case_103 (0.00s)
+    --- PASS: TestDouble/case_104 (0.00s)
+    --- PASS: TestDouble/case_105 (0.00s)
+    --- PASS: TestDouble/case_106 (0.00s)
+    --- PASS: TestDouble/case_107 (0.00s)
+    --- PASS: TestDouble/case_108 (0.00s)
+    --- PASS: TestDouble/case_109 (0.00s)
+    --- PASS: TestDouble/case_110 (0.00s)
+    --- PASS: TestDouble/case_111 (0.00s)
+    --- PASS: TestDouble/case_112 (0.00s)
+    --- PASS: TestDouble/case_113 (0.00s)
+    --- PASS: TestDouble/case_114 (0.00s)
+    --- PASS: TestDouble/case_115 (0.00s)
+    --- PASS: TestDouble/case_116 (0.00s)
+    --- PASS: TestDouble/case_117 (0.00s)
+    --- PASS: TestDouble/case_118 (0.00s)
+    --- PASS: TestDouble/case_119 (0.00s)
+    --- PASS: TestDouble/case_120 (0.00s)
+    --- PASS: TestDouble/case_121 (0.00s)
+    --- PASS: TestDouble/case_122 (0.00s)
+    --- PASS: TestDouble/case_123 (0.00s)
+    --- PASS: TestDouble/case_124 (0.00s)
+    --- PASS: TestDouble/case_125 (0.00s)
+    --- PASS: TestDouble/case_126 (0.00s)
+    --- PASS: TestDouble/case_127 (0.00s)
+    --- PASS: TestDouble/case_128 (0.00s)
+    --- PASS: TestDouble/case_129 (0.00s)
+    --- PASS: TestDouble/case_130 (0.00s)
+    --- PASS: TestDouble/case_131 (0.00s)
+    --- PASS: TestDouble/case_132 (0.00s)
+    --- PASS: TestDouble/case_133 (0.00s)
+    --- PASS: TestDouble/case_134 (0.00s)
+    --- PASS: TestDouble/case_135 (0.00s)
+    --- PASS: TestDouble/case_136 (0.00s)
+    --- PASS: TestDouble/case_137 (0.00s)
+    --- PASS: TestDouble/case_138 (0.00s)
+    --- PASS: TestDouble/case_139 (0.00s)
+    --- PASS: TestDouble/case_140 (0.00s)
+    --- PASS: TestDouble/case_141 (0.00s)
+    --- PASS: TestDouble/case_142 (0.00s)
+    --- PASS: TestDouble/case_143 (0.00s)
+    --- PASS: TestDouble/case_144 (0.00s)
+    --- PASS: TestDouble/case_145 (0.00s)
+    --- PASS: TestDouble/case_146 (0.00s)
+    --- PASS: TestDouble/case_147 (0.00s)
+    --- PASS: TestDouble/case_148 (0.00s)
+    --- PASS: TestDouble/case_149 (0.00s)
+PASS
+ok  	example.com/big/svc5	0.003s
+=== RUN   TestDouble
+=== RUN   TestDouble/case_000
+    svc6_test.go:157: input=0
+=== RUN   TestDouble/case_001
+    svc6_test.go:157: input=1
+=== RUN   TestDouble/case_002
+    svc6_test.go:157: input=2
+=== RUN   TestDouble/case_003
+    svc6_test.go:157: input=3
+=== RUN   TestDouble/case_004
+    svc6_test.go:157: input=4
+=== RUN   TestDouble/case_005
+    svc6_test.go:157: input=5
+=== RUN   TestDouble/case_006
+    svc6_test.go:157: input=6
+=== RUN   TestDouble/case_007
+    svc6_test.go:157: input=7
+=== RUN   TestDouble/case_008
+    svc6_test.go:157: input=8
+=== RUN   TestDouble/case_009
+    svc6_test.go:157: input=9
+=== RUN   TestDouble/case_010
+    svc6_test.go:157: input=10
+=== RUN   TestDouble/case_011
+    svc6_test.go:157: input=11
+=== RUN   TestDouble/case_012
+    svc6_test.go:157: input=12
+=== RUN   TestDouble/case_013
+    svc6_test.go:157: input=13
+=== RUN   TestDouble/case_014
+    svc6_test.go:157: input=14
+=== RUN   TestDouble/case_015
+    svc6_test.go:157: input=15
+=== RUN   TestDouble/case_016
+    svc6_test.go:157: input=16
+=== RUN   TestDouble/case_017
+    svc6_test.go:157: input=17
+=== RUN   TestDouble/case_018
+    svc6_test.go:157: input=18
+=== RUN   TestDouble/case_019
+    svc6_test.go:157: input=19
+=== RUN   TestDouble/case_020
+    svc6_test.go:157: input=20
+=== RUN   TestDouble/case_021
+    svc6_test.go:157: input=21
+=== RUN   TestDouble/case_022
+    svc6_test.go:157: input=22
+=== RUN   TestDouble/case_023
+    svc6_test.go:157: input=23
+=== RUN   TestDouble/case_024
+    svc6_test.go:157: input=24
+=== RUN   TestDouble/case_025
+    svc6_test.go:157: input=25
+=== RUN   TestDouble/case_026
+    svc6_test.go:157: input=26
+=== RUN   TestDouble/case_027
+    svc6_test.go:157: input=27
+=== RUN   TestDouble/case_028
+    svc6_test.go:157: input=28
+=== RUN   TestDouble/case_029
+    svc6_test.go:157: input=29
+=== RUN   TestDouble/case_030
+    svc6_test.go:157: input=30
+=== RUN   TestDouble/case_031
+    svc6_test.go:157: input=31
+=== RUN   TestDouble/case_032
+    svc6_test.go:157: input=32
+=== RUN   TestDouble/case_033
+    svc6_test.go:157: input=33
+=== RUN   TestDouble/case_034
+    svc6_test.go:157: input=34
+=== RUN   TestDouble/case_035
+    svc6_test.go:157: input=35
+=== RUN   TestDouble/case_036
+    svc6_test.go:157: input=36
+=== RUN   TestDouble/case_037
+    svc6_test.go:157: input=37
+=== RUN   TestDouble/case_038
+    svc6_test.go:157: input=38
+=== RUN   TestDouble/case_039
+    svc6_test.go:157: input=39
+=== RUN   TestDouble/case_040
+    svc6_test.go:157: input=40
+=== RUN   TestDouble/case_041
+    svc6_test.go:157: input=41
+=== RUN   TestDouble/case_042
+    svc6_test.go:157: input=42
+=== RUN   TestDouble/case_043
+    svc6_test.go:157: input=43
+=== RUN   TestDouble/case_044
+    svc6_test.go:157: input=44
+=== RUN   TestDouble/case_045
+    svc6_test.go:157: input=45
+=== RUN   TestDouble/case_046
+    svc6_test.go:157: input=46
+=== RUN   TestDouble/case_047
+    svc6_test.go:157: input=47
+=== RUN   TestDouble/case_048
+    svc6_test.go:157: input=48
+=== RUN   TestDouble/case_049
+    svc6_test.go:157: input=49
+=== RUN   TestDouble/case_050
+    svc6_test.go:157: input=50
+=== RUN   TestDouble/case_051
+    svc6_test.go:157: input=51
+=== RUN   TestDouble/case_052
+    svc6_test.go:157: input=52
+=== RUN   TestDouble/case_053
+    svc6_test.go:157: input=53
+=== RUN   TestDouble/case_054
+    svc6_test.go:157: input=54
+=== RUN   TestDouble/case_055
+    svc6_test.go:157: input=55
+=== RUN   TestDouble/case_056
+    svc6_test.go:157: input=56
+=== RUN   TestDouble/case_057
+    svc6_test.go:157: input=57
+=== RUN   TestDouble/case_058
+    svc6_test.go:157: input=58
+=== RUN   TestDouble/case_059
+    svc6_test.go:157: input=59
+=== RUN   TestDouble/case_060
+    svc6_test.go:157: input=60
+=== RUN   TestDouble/case_061
+    svc6_test.go:157: input=61
+=== RUN   TestDouble/case_062
+    svc6_test.go:157: input=62
+=== RUN   TestDouble/case_063
+    svc6_test.go:157: input=63
+=== RUN   TestDouble/case_064
+    svc6_test.go:157: input=64
+=== RUN   TestDouble/case_065
+    svc6_test.go:157: input=65
+=== RUN   TestDouble/case_066
+    svc6_test.go:157: input=66
+=== RUN   TestDouble/case_067
+    svc6_test.go:157: input=67
+=== RUN   TestDouble/case_068
+    svc6_test.go:157: input=68
+=== RUN   TestDouble/case_069
+    svc6_test.go:157: input=69
+=== RUN   TestDouble/case_070
+    svc6_test.go:157: input=70
+=== RUN   TestDouble/case_071
+    svc6_test.go:157: input=71
+=== RUN   TestDouble/case_072
+    svc6_test.go:157: input=72
+=== RUN   TestDouble/case_073
+    svc6_test.go:157: input=73
+=== RUN   TestDouble/case_074
+    svc6_test.go:157: input=74
+=== RUN   TestDouble/case_075
+    svc6_test.go:157: input=75
+=== RUN   TestDouble/case_076
+    svc6_test.go:157: input=76
+=== RUN   TestDouble/case_077
+    svc6_test.go:157: input=77
+=== RUN   TestDouble/case_078
+    svc6_test.go:157: input=78
+=== RUN   TestDouble/case_079
+    svc6_test.go:157: input=79
+=== RUN   TestDouble/case_080
+    svc6_test.go:157: input=80
+=== RUN   TestDouble/case_081
+    svc6_test.go:157: input=81
+=== RUN   TestDouble/case_082
+    svc6_test.go:157: input=82
+=== RUN   TestDouble/case_083
+    svc6_test.go:157: input=83
+=== RUN   TestDouble/case_084
+    svc6_test.go:157: input=84
+=== RUN   TestDouble/case_085
+    svc6_test.go:157: input=85
+=== RUN   TestDouble/case_086
+    svc6_test.go:157: input=86
+=== RUN   TestDouble/case_087
+    svc6_test.go:157: input=87
+=== RUN   TestDouble/case_088
+    svc6_test.go:157: input=88
+=== RUN   TestDouble/case_089
+    svc6_test.go:157: input=89
+=== RUN   TestDouble/case_090
+    svc6_test.go:157: input=90
+=== RUN   TestDouble/case_091
+    svc6_test.go:157: input=91
+=== RUN   TestDouble/case_092
+    svc6_test.go:157: input=92
+=== RUN   TestDouble/case_093
+    svc6_test.go:157: input=93
+=== RUN   TestDouble/case_094
+    svc6_test.go:157: input=94
+=== RUN   TestDouble/case_095
+    svc6_test.go:157: input=95
+=== RUN   TestDouble/case_096
+    svc6_test.go:157: input=96
+=== RUN   TestDouble/case_097
+    svc6_test.go:157: input=97
+=== RUN   TestDouble/case_098
+    svc6_test.go:157: input=98
+=== RUN   TestDouble/case_099
+    svc6_test.go:157: input=99
+=== RUN   TestDouble/case_100
+    svc6_test.go:157: input=100
+=== RUN   TestDouble/case_101
+    svc6_test.go:157: input=101
+=== RUN   TestDouble/case_102
+    svc6_test.go:157: input=102
+=== RUN   TestDouble/case_103
+    svc6_test.go:157: input=103
+=== RUN   TestDouble/case_104
+    svc6_test.go:157: input=104
+=== RUN   TestDouble/case_105
+    svc6_test.go:157: input=105
+=== RUN   TestDouble/case_106
+    svc6_test.go:157: input=106
+=== RUN   TestDouble/case_107
+    svc6_test.go:157: input=107
+=== RUN   TestDouble/case_108
+    svc6_test.go:157: input=108
+=== RUN   TestDouble/case_109
+    svc6_test.go:157: input=109
+=== RUN   TestDouble/case_110
+    svc6_test.go:157: input=110
+=== RUN   TestDouble/case_111
+    svc6_test.go:157: input=111
+=== RUN   TestDouble/case_112
+    svc6_test.go:157: input=112
+=== RUN   TestDouble/case_113
+    svc6_test.go:157: input=113
+=== RUN   TestDouble/case_114
+    svc6_test.go:157: input=114
+=== RUN   TestDouble/case_115
+    svc6_test.go:157: input=115
+=== RUN   TestDouble/case_116
+    svc6_test.go:157: input=116
+=== RUN   TestDouble/case_117
+    svc6_test.go:157: input=117
+=== RUN   TestDouble/case_118
+    svc6_test.go:157: input=118
+=== RUN   TestDouble/case_119
+    svc6_test.go:157: input=119
+=== RUN   TestDouble/case_120
+    svc6_test.go:157: input=120
+=== RUN   TestDouble/case_121
+    svc6_test.go:157: input=121
+=== RUN   TestDouble/case_122
+    svc6_test.go:157: input=122
+=== RUN   TestDouble/case_123
+    svc6_test.go:157: input=123
+=== RUN   TestDouble/case_124
+    svc6_test.go:157: input=124
+=== RUN   TestDouble/case_125
+    svc6_test.go:157: input=125
+=== RUN   TestDouble/case_126
+    svc6_test.go:157: input=126
+=== RUN   TestDouble/case_127
+    svc6_test.go:157: input=127
+=== RUN   TestDouble/case_128
+    svc6_test.go:157: input=128
+=== RUN   TestDouble/case_129
+    svc6_test.go:157: input=129
+=== RUN   TestDouble/case_130
+    svc6_test.go:157: input=130
+=== RUN   TestDouble/case_131
+    svc6_test.go:157: input=131
+=== RUN   TestDouble/case_132
+    svc6_test.go:157: input=132
+=== RUN   TestDouble/case_133
+    svc6_test.go:157: input=133
+=== RUN   TestDouble/case_134
+    svc6_test.go:157: input=134
+=== RUN   TestDouble/case_135
+    svc6_test.go:157: input=135
+=== RUN   TestDouble/case_136
+    svc6_test.go:157: input=136
+=== RUN   TestDouble/case_137
+    svc6_test.go:157: input=137
+=== RUN   TestDouble/case_138
+    svc6_test.go:157: input=138
+=== RUN   TestDouble/case_139
+    svc6_test.go:157: input=139
+=== RUN   TestDouble/case_140
+    svc6_test.go:157: input=140
+=== RUN   TestDouble/case_141
+    svc6_test.go:157: input=141
+=== RUN   TestDouble/case_142
+    svc6_test.go:157: input=142
+=== RUN   TestDouble/case_143
+    svc6_test.go:157: input=143
+=== RUN   TestDouble/case_144
+    svc6_test.go:157: input=144
+=== RUN   TestDouble/case_145
+    svc6_test.go:157: input=145
+=== RUN   TestDouble/case_146
+    svc6_test.go:157: input=146
+=== RUN   TestDouble/case_147
+    svc6_test.go:157: input=147
+=== RUN   TestDouble/case_148
+    svc6_test.go:157: input=148
+=== RUN   TestDouble/case_149
+    svc6_test.go:157: input=149
+--- PASS: TestDouble (0.00s)
+    --- PASS: TestDouble/case_000 (0.00s)
+    --- PASS: TestDouble/case_001 (0.00s)
+    --- PASS: TestDouble/case_002 (0.00s)
+    --- PASS: TestDouble/case_003 (0.00s)
+    --- PASS: TestDouble/case_004 (0.00s)
+    --- PASS: TestDouble/case_005 (0.00s)
+    --- PASS: TestDouble/case_006 (0.00s)
+    --- PASS: TestDouble/case_007 (0.00s)
+    --- PASS: TestDouble/case_008 (0.00s)
+    --- PASS: TestDouble/case_009 (0.00s)
+    --- PASS: TestDouble/case_010 (0.00s)
+    --- PASS: TestDouble/case_011 (0.00s)
+    --- PASS: TestDouble/case_012 (0.00s)
+    --- PASS: TestDouble/case_013 (0.00s)
+    --- PASS: TestDouble/case_014 (0.00s)
+    --- PASS: TestDouble/case_015 (0.00s)
+    --- PASS: TestDouble/case_016 (0.00s)
+    --- PASS: TestDouble/case_017 (0.00s)
+    --- PASS: TestDouble/case_018 (0.00s)
+    --- PASS: TestDouble/case_019 (0.00s)
+    --- PASS: TestDouble/case_020 (0.00s)
+    --- PASS: TestDouble/case_021 (0.00s)
+    --- PASS: TestDouble/case_022 (0.00s)
+    --- PASS: TestDouble/case_023 (0.00s)
+    --- PASS: TestDouble/case_024 (0.00s)
+    --- PASS: TestDouble/case_025 (0.00s)
+    --- PASS: TestDouble/case_026 (0.00s)
+    --- PASS: TestDouble/case_027 (0.00s)
+    --- PASS: TestDouble/case_028 (0.00s)
+    --- PASS: TestDouble/case_029 (0.00s)
+    --- PASS: TestDouble/case_030 (0.00s)
+    --- PASS: TestDouble/case_031 (0.00s)
+    --- PASS: TestDouble/case_032 (0.00s)
+    --- PASS: TestDouble/case_033 (0.00s)
+    --- PASS: TestDouble/case_034 (0.00s)
+    --- PASS: TestDouble/case_035 (0.00s)
+    --- PASS: TestDouble/case_036 (0.00s)
+    --- PASS: TestDouble/case_037 (0.00s)
+    --- PASS: TestDouble/case_038 (0.00s)
+    --- PASS: TestDouble/case_039 (0.00s)
+    --- PASS: TestDouble/case_040 (0.00s)
+    --- PASS: TestDouble/case_041 (0.00s)
+    --- PASS: TestDouble/case_042 (0.00s)
+    --- PASS: TestDouble/case_043 (0.00s)
+    --- PASS: TestDouble/case_044 (0.00s)
+    --- PASS: TestDouble/case_045 (0.00s)
+    --- PASS: TestDouble/case_046 (0.00s)
+    --- PASS: TestDouble/case_047 (0.00s)
+    --- PASS: TestDouble/case_048 (0.00s)
+    --- PASS: TestDouble/case_049 (0.00s)
+    --- PASS: TestDouble/case_050 (0.00s)
+    --- PASS: TestDouble/case_051 (0.00s)
+    --- PASS: TestDouble/case_052 (0.00s)
+    --- PASS: TestDouble/case_053 (0.00s)
+    --- PASS: TestDouble/case_054 (0.00s)
+    --- PASS: TestDouble/case_055 (0.00s)
+    --- PASS: TestDouble/case_056 (0.00s)
+    --- PASS: TestDouble/case_057 (0.00s)
+    --- PASS: TestDouble/case_058 (0.00s)
+    --- PASS: TestDouble/case_059 (0.00s)
+    --- PASS: TestDouble/case_060 (0.00s)
+    --- PASS: TestDouble/case_061 (0.00s)
+    --- PASS: TestDouble/case_062 (0.00s)
+    --- PASS: TestDouble/case_063 (0.00s)
+    --- PASS: TestDouble/case_064 (0.00s)
+    --- PASS: TestDouble/case_065 (0.00s)
+    --- PASS: TestDouble/case_066 (0.00s)
+    --- PASS: TestDouble/case_067 (0.00s)
+    --- PASS: TestDouble/case_068 (0.00s)
+    --- PASS: TestDouble/case_069 (0.00s)
+    --- PASS: TestDouble/case_070 (0.00s)
+    --- PASS: TestDouble/case_071 (0.00s)
+    --- PASS: TestDouble/case_072 (0.00s)
+    --- PASS: TestDouble/case_073 (0.00s)
+    --- PASS: TestDouble/case_074 (0.00s)
+    --- PASS: TestDouble/case_075 (0.00s)
+    --- PASS: TestDouble/case_076 (0.00s)
+    --- PASS: TestDouble/case_077 (0.00s)
+    --- PASS: TestDouble/case_078 (0.00s)
+    --- PASS: TestDouble/case_079 (0.00s)
+    --- PASS: TestDouble/case_080 (0.00s)
+    --- PASS: TestDouble/case_081 (0.00s)
+    --- PASS: TestDouble/case_082 (0.00s)
+    --- PASS: TestDouble/case_083 (0.00s)
+    --- PASS: TestDouble/case_084 (0.00s)
+    --- PASS: TestDouble/case_085 (0.00s)
+    --- PASS: TestDouble/case_086 (0.00s)
+    --- PASS: TestDouble/case_087 (0.00s)
+    --- PASS: TestDouble/case_088 (0.00s)
+    --- PASS: TestDouble/case_089 (0.00s)
+    --- PASS: TestDouble/case_090 (0.00s)
+    --- PASS: TestDouble/case_091 (0.00s)
+    --- PASS: TestDouble/case_092 (0.00s)
+    --- PASS: TestDouble/case_093 (0.00s)
+    --- PASS: TestDouble/case_094 (0.00s)
+    --- PASS: TestDouble/case_095 (0.00s)
+    --- PASS: TestDouble/case_096 (0.00s)
+    --- PASS: TestDouble/case_097 (0.00s)
+    --- PASS: TestDouble/case_098 (0.00s)
+    --- PASS: TestDouble/case_099 (0.00s)
+    --- PASS: TestDouble/case_100 (0.00s)
+    --- PASS: TestDouble/case_101 (0.00s)
+    --- PASS: TestDouble/case_102 (0.00s)
+    --- PASS: TestDouble/case_103 (0.00s)
+    --- PASS: TestDouble/case_104 (0.00s)
+    --- PASS: TestDouble/case_105 (0.00s)
+    --- PASS: TestDouble/case_106 (0.00s)
+    --- PASS: TestDouble/case_107 (0.00s)
+    --- PASS: TestDouble/case_108 (0.00s)
+    --- PASS: TestDouble/case_109 (0.00s)
+    --- PASS: TestDouble/case_110 (0.00s)
+    --- PASS: TestDouble/case_111 (0.00s)
+    --- PASS: TestDouble/case_112 (0.00s)
+    --- PASS: TestDouble/case_113 (0.00s)
+    --- PASS: TestDouble/case_114 (0.00s)
+    --- PASS: TestDouble/case_115 (0.00s)
+    --- PASS: TestDouble/case_116 (0.00s)
+    --- PASS: TestDouble/case_117 (0.00s)
+    --- PASS: TestDouble/case_118 (0.00s)
+    --- PASS: TestDouble/case_119 (0.00s)
+    --- PASS: TestDouble/case_120 (0.00s)
+    --- PASS: TestDouble/case_121 (0.00s)
+    --- PASS: TestDouble/case_122 (0.00s)
+    --- PASS: TestDouble/case_123 (0.00s)
+    --- PASS: TestDouble/case_124 (0.00s)
+    --- PASS: TestDouble/case_125 (0.00s)
+    --- PASS: TestDouble/case_126 (0.00s)
+    --- PASS: TestDouble/case_127 (0.00s)
+    --- PASS: TestDouble/case_128 (0.00s)
+    --- PASS: TestDouble/case_129 (0.00s)
+    --- PASS: TestDouble/case_130 (0.00s)
+    --- PASS: TestDouble/case_131 (0.00s)
+    --- PASS: TestDouble/case_132 (0.00s)
+    --- PASS: TestDouble/case_133 (0.00s)
+    --- PASS: TestDouble/case_134 (0.00s)
+    --- PASS: TestDouble/case_135 (0.00s)
+    --- PASS: TestDouble/case_136 (0.00s)
+    --- PASS: TestDouble/case_137 (0.00s)
+    --- PASS: TestDouble/case_138 (0.00s)
+    --- PASS: TestDouble/case_139 (0.00s)
+    --- PASS: TestDouble/case_140 (0.00s)
+    --- PASS: TestDouble/case_141 (0.00s)
+    --- PASS: TestDouble/case_142 (0.00s)
+    --- PASS: TestDouble/case_143 (0.00s)
+    --- PASS: TestDouble/case_144 (0.00s)
+    --- PASS: TestDouble/case_145 (0.00s)
+    --- PASS: TestDouble/case_146 (0.00s)
+    --- PASS: TestDouble/case_147 (0.00s)
+    --- PASS: TestDouble/case_148 (0.00s)
+    --- PASS: TestDouble/case_149 (0.00s)
+PASS
+ok  	example.com/big/svc6	0.004s
+=== RUN   TestDouble
+=== RUN   TestDouble/case_000
+    svc7_test.go:157: input=0
+=== RUN   TestDouble/case_001
+    svc7_test.go:157: input=1
+=== RUN   TestDouble/case_002
+    svc7_test.go:157: input=2
+=== RUN   TestDouble/case_003
+    svc7_test.go:157: input=3
+=== RUN   TestDouble/case_004
+    svc7_test.go:157: input=4
+=== RUN   TestDouble/case_005
+    svc7_test.go:157: input=5
+=== RUN   TestDouble/case_006
+    svc7_test.go:157: input=6
+=== RUN   TestDouble/case_007
+    svc7_test.go:157: input=7
+=== RUN   TestDouble/case_008
+    svc7_test.go:157: input=8
+=== RUN   TestDouble/case_009
+    svc7_test.go:157: input=9
+=== RUN   TestDouble/case_010
+    svc7_test.go:157: input=10
+=== RUN   TestDouble/case_011
+    svc7_test.go:157: input=11
+=== RUN   TestDouble/case_012
+    svc7_test.go:157: input=12
+=== RUN   TestDouble/case_013
+    svc7_test.go:157: input=13
+=== RUN   TestDouble/case_014
+    svc7_test.go:157: input=14
+=== RUN   TestDouble/case_015
+    svc7_test.go:157: input=15
+=== RUN   TestDouble/case_016
+    svc7_test.go:157: input=16
+=== RUN   TestDouble/case_017
+    svc7_test.go:157: input=17
+=== RUN   TestDouble/case_018
+    svc7_test.go:157: input=18
+=== RUN   TestDouble/case_019
+    svc7_test.go:157: input=19
+=== RUN   TestDouble/case_020
+    svc7_test.go:157: input=20
+=== RUN   TestDouble/case_021
+    svc7_test.go:157: input=21
+=== RUN   TestDouble/case_022
+    svc7_test.go:157: input=22
+=== RUN   TestDouble/case_023
+    svc7_test.go:157: input=23
+=== RUN   TestDouble/case_024
+    svc7_test.go:157: input=24
+=== RUN   TestDouble/case_025
+    svc7_test.go:157: input=25
+=== RUN   TestDouble/case_026
+    svc7_test.go:157: input=26
+=== RUN   TestDouble/case_027
+    svc7_test.go:157: input=27
+=== RUN   TestDouble/case_028
+    svc7_test.go:157: input=28
+=== RUN   TestDouble/case_029
+    svc7_test.go:157: input=29
+=== RUN   TestDouble/case_030
+    svc7_test.go:157: input=30
+=== RUN   TestDouble/case_031
+    svc7_test.go:157: input=31
+=== RUN   TestDouble/case_032
+    svc7_test.go:157: input=32
+=== RUN   TestDouble/case_033
+    svc7_test.go:157: input=33
+=== RUN   TestDouble/case_034
+    svc7_test.go:157: input=34
+=== RUN   TestDouble/case_035
+    svc7_test.go:157: input=35
+=== RUN   TestDouble/case_036
+    svc7_test.go:157: input=36
+=== RUN   TestDouble/case_037
+    svc7_test.go:157: input=37
+=== RUN   TestDouble/case_038
+    svc7_test.go:157: input=38
+=== RUN   TestDouble/case_039
+    svc7_test.go:157: input=39
+=== RUN   TestDouble/case_040
+    svc7_test.go:157: input=40
+=== RUN   TestDouble/case_041
+    svc7_test.go:157: input=41
+=== RUN   TestDouble/case_042
+    svc7_test.go:157: input=42
+=== RUN   TestDouble/case_043
+    svc7_test.go:157: input=43
+=== RUN   TestDouble/case_044
+    svc7_test.go:157: input=44
+=== RUN   TestDouble/case_045
+    svc7_test.go:157: input=45
+=== RUN   TestDouble/case_046
+    svc7_test.go:157: input=46
+=== RUN   TestDouble/case_047
+    svc7_test.go:157: input=47
+=== RUN   TestDouble/case_048
+    svc7_test.go:157: input=48
+=== RUN   TestDouble/case_049
+    svc7_test.go:157: input=49
+=== RUN   TestDouble/case_050
+    svc7_test.go:157: input=50
+=== RUN   TestDouble/case_051
+    svc7_test.go:157: input=51
+=== RUN   TestDouble/case_052
+    svc7_test.go:157: input=52
+=== RUN   TestDouble/case_053
+    svc7_test.go:157: input=53
+=== RUN   TestDouble/case_054
+    svc7_test.go:157: input=54
+=== RUN   TestDouble/case_055
+    svc7_test.go:157: input=55
+=== RUN   TestDouble/case_056
+    svc7_test.go:157: input=56
+=== RUN   TestDouble/case_057
+    svc7_test.go:157: input=57
+=== RUN   TestDouble/case_058
+    svc7_test.go:157: input=58
+=== RUN   TestDouble/case_059
+    svc7_test.go:157: input=59
+=== RUN   TestDouble/case_060
+    svc7_test.go:157: input=60
+=== RUN   TestDouble/case_061
+    svc7_test.go:157: input=61
+=== RUN   TestDouble/case_062
+    svc7_test.go:157: input=62
+=== RUN   TestDouble/case_063
+    svc7_test.go:157: input=63
+=== RUN   TestDouble/case_064
+    svc7_test.go:157: input=64
+=== RUN   TestDouble/case_065
+    svc7_test.go:157: input=65
+=== RUN   TestDouble/case_066
+    svc7_test.go:157: input=66
+=== RUN   TestDouble/case_067
+    svc7_test.go:157: input=67
+=== RUN   TestDouble/case_068
+    svc7_test.go:157: input=68
+=== RUN   TestDouble/case_069
+    svc7_test.go:157: input=69
+=== RUN   TestDouble/case_070
+    svc7_test.go:157: input=70
+=== RUN   TestDouble/case_071
+    svc7_test.go:157: input=71
+=== RUN   TestDouble/case_072
+    svc7_test.go:157: input=72
+=== RUN   TestDouble/case_073
+    svc7_test.go:157: input=73
+=== RUN   TestDouble/case_074
+    svc7_test.go:157: input=74
+=== RUN   TestDouble/case_075
+    svc7_test.go:157: input=75
+=== RUN   TestDouble/case_076
+    svc7_test.go:157: input=76
+=== RUN   TestDouble/case_077
+    svc7_test.go:157: input=77
+=== RUN   TestDouble/case_078
+    svc7_test.go:157: input=78
+=== RUN   TestDouble/case_079
+    svc7_test.go:157: input=79
+=== RUN   TestDouble/case_080
+    svc7_test.go:157: input=80
+=== RUN   TestDouble/case_081
+    svc7_test.go:157: input=81
+=== RUN   TestDouble/case_082
+    svc7_test.go:157: input=82
+=== RUN   TestDouble/case_083
+    svc7_test.go:157: input=83
+=== RUN   TestDouble/case_084
+    svc7_test.go:157: input=84
+=== RUN   TestDouble/case_085
+    svc7_test.go:157: input=85
+=== RUN   TestDouble/case_086
+    svc7_test.go:157: input=86
+=== RUN   TestDouble/case_087
+    svc7_test.go:157: input=87
+=== RUN   TestDouble/case_088
+    svc7_test.go:157: input=88
+=== RUN   TestDouble/case_089
+    svc7_test.go:157: input=89
+=== RUN   TestDouble/case_090
+    svc7_test.go:157: input=90
+=== RUN   TestDouble/case_091
+    svc7_test.go:157: input=91
+=== RUN   TestDouble/case_092
+    svc7_test.go:157: input=92
+=== RUN   TestDouble/case_093
+    svc7_test.go:157: input=93
+=== RUN   TestDouble/case_094
+    svc7_test.go:157: input=94
+=== RUN   TestDouble/case_095
+    svc7_test.go:157: input=95
+=== RUN   TestDouble/case_096
+    svc7_test.go:157: input=96
+=== RUN   TestDouble/case_097
+    svc7_test.go:157: input=97
+=== RUN   TestDouble/case_098
+    svc7_test.go:157: input=98
+=== RUN   TestDouble/case_099
+    svc7_test.go:157: input=99
+=== RUN   TestDouble/case_100
+    svc7_test.go:157: input=100
+=== RUN   TestDouble/case_101
+    svc7_test.go:157: input=101
+=== RUN   TestDouble/case_102
+    svc7_test.go:157: input=102
+=== RUN   TestDouble/case_103
+    svc7_test.go:157: input=103
+=== RUN   TestDouble/case_104
+    svc7_test.go:157: input=104
+=== RUN   TestDouble/case_105
+    svc7_test.go:157: input=105
+=== RUN   TestDouble/case_106
+    svc7_test.go:157: input=106
+=== RUN   TestDouble/case_107
+    svc7_test.go:157: input=107
+=== RUN   TestDouble/case_108
+    svc7_test.go:157: input=108
+=== RUN   TestDouble/case_109
+    svc7_test.go:157: input=109
+=== RUN   TestDouble/case_110
+    svc7_test.go:157: input=110
+=== RUN   TestDouble/case_111
+    svc7_test.go:157: input=111
+=== RUN   TestDouble/case_112
+    svc7_test.go:157: input=112
+=== RUN   TestDouble/case_113
+    svc7_test.go:157: input=113
+=== RUN   TestDouble/case_114
+    svc7_test.go:157: input=114
+=== RUN   TestDouble/case_115
+    svc7_test.go:157: input=115
+=== RUN   TestDouble/case_116
+    svc7_test.go:157: input=116
+=== RUN   TestDouble/case_117
+    svc7_test.go:157: input=117
+=== RUN   TestDouble/case_118
+    svc7_test.go:157: input=118
+=== RUN   TestDouble/case_119
+    svc7_test.go:157: input=119
+=== RUN   TestDouble/case_120
+    svc7_test.go:157: input=120
+=== RUN   TestDouble/case_121
+    svc7_test.go:157: input=121
+=== RUN   TestDouble/case_122
+    svc7_test.go:157: input=122
+=== RUN   TestDouble/case_123
+    svc7_test.go:157: input=123
+=== RUN   TestDouble/case_124
+    svc7_test.go:157: input=124
+=== RUN   TestDouble/case_125
+    svc7_test.go:157: input=125
+=== RUN   TestDouble/case_126
+    svc7_test.go:157: input=126
+=== RUN   TestDouble/case_127
+    svc7_test.go:157: input=127
+=== RUN   TestDouble/case_128
+    svc7_test.go:157: input=128
+=== RUN   TestDouble/case_129
+    svc7_test.go:157: input=129
+=== RUN   TestDouble/case_130
+    svc7_test.go:157: input=130
+=== RUN   TestDouble/case_131
+    svc7_test.go:157: input=131
+=== RUN   TestDouble/case_132
+    svc7_test.go:157: input=132
+=== RUN   TestDouble/case_133
+    svc7_test.go:157: input=133
+=== RUN   TestDouble/case_134
+    svc7_test.go:157: input=134
+=== RUN   TestDouble/case_135
+    svc7_test.go:157: input=135
+=== RUN   TestDouble/case_136
+    svc7_test.go:157: input=136
+=== RUN   TestDouble/case_137
+    svc7_test.go:157: input=137
+=== RUN   TestDouble/case_138
+    svc7_test.go:157: input=138
+=== RUN   TestDouble/case_139
+    svc7_test.go:157: input=139
+=== RUN   TestDouble/case_140
+    svc7_test.go:157: input=140
+=== RUN   TestDouble/case_141
+    svc7_test.go:157: input=141
+=== RUN   TestDouble/case_142
+    svc7_test.go:157: input=142
+=== RUN   TestDouble/case_143
+    svc7_test.go:157: input=143
+=== RUN   TestDouble/case_144
+    svc7_test.go:157: input=144
+=== RUN   TestDouble/case_145
+    svc7_test.go:157: input=145
+=== RUN   TestDouble/case_146
+    svc7_test.go:157: input=146
+=== RUN   TestDouble/case_147
+    svc7_test.go:157: input=147
+=== RUN   TestDouble/case_148
+    svc7_test.go:157: input=148
+=== RUN   TestDouble/case_149
+    svc7_test.go:157: input=149
+--- PASS: TestDouble (0.00s)
+    --- PASS: TestDouble/case_000 (0.00s)
+    --- PASS: TestDouble/case_001 (0.00s)
+    --- PASS: TestDouble/case_002 (0.00s)
+    --- PASS: TestDouble/case_003 (0.00s)
+    --- PASS: TestDouble/case_004 (0.00s)
+    --- PASS: TestDouble/case_005 (0.00s)
+    --- PASS: TestDouble/case_006 (0.00s)
+    --- PASS: TestDouble/case_007 (0.00s)
+    --- PASS: TestDouble/case_008 (0.00s)
+    --- PASS: TestDouble/case_009 (0.00s)
+    --- PASS: TestDouble/case_010 (0.00s)
+    --- PASS: TestDouble/case_011 (0.00s)
+    --- PASS: TestDouble/case_012 (0.00s)
+    --- PASS: TestDouble/case_013 (0.00s)
+    --- PASS: TestDouble/case_014 (0.00s)
+    --- PASS: TestDouble/case_015 (0.00s)
+    --- PASS: TestDouble/case_016 (0.00s)
+    --- PASS: TestDouble/case_017 (0.00s)
+    --- PASS: TestDouble/case_018 (0.00s)
+    --- PASS: TestDouble/case_019 (0.00s)
+    --- PASS: TestDouble/case_020 (0.00s)
+    --- PASS: TestDouble/case_021 (0.00s)
+    --- PASS: TestDouble/case_022 (0.00s)
+    --- PASS: TestDouble/case_023 (0.00s)
+    --- PASS: TestDouble/case_024 (0.00s)
+    --- PASS: TestDouble/case_025 (0.00s)
+    --- PASS: TestDouble/case_026 (0.00s)
+    --- PASS: TestDouble/case_027 (0.00s)
+    --- PASS: TestDouble/case_028 (0.00s)
+    --- PASS: TestDouble/case_029 (0.00s)
+    --- PASS: TestDouble/case_030 (0.00s)
+    --- PASS: TestDouble/case_031 (0.00s)
+    --- PASS: TestDouble/case_032 (0.00s)
+    --- PASS: TestDouble/case_033 (0.00s)
+    --- PASS: TestDouble/case_034 (0.00s)
+    --- PASS: TestDouble/case_035 (0.00s)
+    --- PASS: TestDouble/case_036 (0.00s)
+    --- PASS: TestDouble/case_037 (0.00s)
+    --- PASS: TestDouble/case_038 (0.00s)
+    --- PASS: TestDouble/case_039 (0.00s)
+    --- PASS: TestDouble/case_040 (0.00s)
+    --- PASS: TestDouble/case_041 (0.00s)
+    --- PASS: TestDouble/case_042 (0.00s)
+    --- PASS: TestDouble/case_043 (0.00s)
+    --- PASS: TestDouble/case_044 (0.00s)
+    --- PASS: TestDouble/case_045 (0.00s)
+    --- PASS: TestDouble/case_046 (0.00s)
+    --- PASS: TestDouble/case_047 (0.00s)
+    --- PASS: TestDouble/case_048 (0.00s)
+    --- PASS: TestDouble/case_049 (0.00s)
+    --- PASS: TestDouble/case_050 (0.00s)
+    --- PASS: TestDouble/case_051 (0.00s)
+    --- PASS: TestDouble/case_052 (0.00s)
+    --- PASS: TestDouble/case_053 (0.00s)
+    --- PASS: TestDouble/case_054 (0.00s)
+    --- PASS: TestDouble/case_055 (0.00s)
+    --- PASS: TestDouble/case_056 (0.00s)
+    --- PASS: TestDouble/case_057 (0.00s)
+    --- PASS: TestDouble/case_058 (0.00s)
+    --- PASS: TestDouble/case_059 (0.00s)
+    --- PASS: TestDouble/case_060 (0.00s)
+    --- PASS: TestDouble/case_061 (0.00s)
+    --- PASS: TestDouble/case_062 (0.00s)
+    --- PASS: TestDouble/case_063 (0.00s)
+    --- PASS: TestDouble/case_064 (0.00s)
+    --- PASS: TestDouble/case_065 (0.00s)
+    --- PASS: TestDouble/case_066 (0.00s)
+    --- PASS: TestDouble/case_067 (0.00s)
+    --- PASS: TestDouble/case_068 (0.00s)
+    --- PASS: TestDouble/case_069 (0.00s)
+    --- PASS: TestDouble/case_070 (0.00s)
+    --- PASS: TestDouble/case_071 (0.00s)
+    --- PASS: TestDouble/case_072 (0.00s)
+    --- PASS: TestDouble/case_073 (0.00s)
+    --- PASS: TestDouble/case_074 (0.00s)
+    --- PASS: TestDouble/case_075 (0.00s)
+    --- PASS: TestDouble/case_076 (0.00s)
+    --- PASS: TestDouble/case_077 (0.00s)
+    --- PASS: TestDouble/case_078 (0.00s)
+    --- PASS: TestDouble/case_079 (0.00s)
+    --- PASS: TestDouble/case_080 (0.00s)
+    --- PASS: TestDouble/case_081 (0.00s)
+    --- PASS: TestDouble/case_082 (0.00s)
+    --- PASS: TestDouble/case_083 (0.00s)
+    --- PASS: TestDouble/case_084 (0.00s)
+    --- PASS: TestDouble/case_085 (0.00s)
+    --- PASS: TestDouble/case_086 (0.00s)
+    --- PASS: TestDouble/case_087 (0.00s)
+    --- PASS: TestDouble/case_088 (0.00s)
+    --- PASS: TestDouble/case_089 (0.00s)
+    --- PASS: TestDouble/case_090 (0.00s)
+    --- PASS: TestDouble/case_091 (0.00s)
+    --- PASS: TestDouble/case_092 (0.00s)
+    --- PASS: TestDouble/case_093 (0.00s)
+    --- PASS: TestDouble/case_094 (0.00s)
+    --- PASS: TestDouble/case_095 (0.00s)
+    --- PASS: TestDouble/case_096 (0.00s)
+    --- PASS: TestDouble/case_097 (0.00s)
+    --- PASS: TestDouble/case_098 (0.00s)
+    --- PASS: TestDouble/case_099 (0.00s)
+    --- PASS: TestDouble/case_100 (0.00s)
+    --- PASS: TestDouble/case_101 (0.00s)
+    --- PASS: TestDouble/case_102 (0.00s)
+    --- PASS: TestDouble/case_103 (0.00s)
+    --- PASS: TestDouble/case_104 (0.00s)
+    --- PASS: TestDouble/case_105 (0.00s)
+    --- PASS: TestDouble/case_106 (0.00s)
+    --- PASS: TestDouble/case_107 (0.00s)
+    --- PASS: TestDouble/case_108 (0.00s)
+    --- PASS: TestDouble/case_109 (0.00s)
+    --- PASS: TestDouble/case_110 (0.00s)
+    --- PASS: TestDouble/case_111 (0.00s)
+    --- PASS: TestDouble/case_112 (0.00s)
+    --- PASS: TestDouble/case_113 (0.00s)
+    --- PASS: TestDouble/case_114 (0.00s)
+    --- PASS: TestDouble/case_115 (0.00s)
+    --- PASS: TestDouble/case_116 (0.00s)
+    --- PASS: TestDouble/case_117 (0.00s)
+    --- PASS: TestDouble/case_118 (0.00s)
+    --- PASS: TestDouble/case_119 (0.00s)
+    --- PASS: TestDouble/case_120 (0.00s)
+    --- PASS: TestDouble/case_121 (0.00s)
+    --- PASS: TestDouble/case_122 (0.00s)
+    --- PASS: TestDouble/case_123 (0.00s)
+    --- PASS: TestDouble/case_124 (0.00s)
+    --- PASS: TestDouble/case_125 (0.00s)
+    --- PASS: TestDouble/case_126 (0.00s)
+    --- PASS: TestDouble/case_127 (0.00s)
+    --- PASS: TestDouble/case_128 (0.00s)
+    --- PASS: TestDouble/case_129 (0.00s)
+    --- PASS: TestDouble/case_130 (0.00s)
+    --- PASS: TestDouble/case_131 (0.00s)
+    --- PASS: TestDouble/case_132 (0.00s)
+    --- PASS: TestDouble/case_133 (0.00s)
+    --- PASS: TestDouble/case_134 (0.00s)
+    --- PASS: TestDouble/case_135 (0.00s)
+    --- PASS: TestDouble/case_136 (0.00s)
+    --- PASS: TestDouble/case_137 (0.00s)
+    --- PASS: TestDouble/case_138 (0.00s)
+    --- PASS: TestDouble/case_139 (0.00s)
+    --- PASS: TestDouble/case_140 (0.00s)
+    --- PASS: TestDouble/case_141 (0.00s)
+    --- PASS: TestDouble/case_142 (0.00s)
+    --- PASS: TestDouble/case_143 (0.00s)
+    --- PASS: TestDouble/case_144 (0.00s)
+    --- PASS: TestDouble/case_145 (0.00s)
+    --- PASS: TestDouble/case_146 (0.00s)
+    --- PASS: TestDouble/case_147 (0.00s)
+    --- PASS: TestDouble/case_148 (0.00s)
+    --- PASS: TestDouble/case_149 (0.00s)
+PASS
+ok  	example.com/big/svc7	0.007s
+=== RUN   TestDouble
+=== RUN   TestDouble/case_000
+    svc8_test.go:157: input=0
+=== RUN   TestDouble/case_001
+    svc8_test.go:157: input=1
+=== RUN   TestDouble/case_002
+    svc8_test.go:157: input=2
+=== RUN   TestDouble/case_003
+    svc8_test.go:157: input=3
+=== RUN   TestDouble/case_004
+    svc8_test.go:157: input=4
+=== RUN   TestDouble/case_005
+    svc8_test.go:157: input=5
+=== RUN   TestDouble/case_006
+    svc8_test.go:157: input=6
+=== RUN   TestDouble/case_007
+    svc8_test.go:157: input=7
+=== RUN   TestDouble/case_008
+    svc8_test.go:157: input=8
+=== RUN   TestDouble/case_009
+    svc8_test.go:157: input=9
+=== RUN   TestDouble/case_010
+    svc8_test.go:157: input=10
+=== RUN   TestDouble/case_011
+    svc8_test.go:157: input=11
+=== RUN   TestDouble/case_012
+    svc8_test.go:157: input=12
+=== RUN   TestDouble/case_013
+    svc8_test.go:157: input=13
+=== RUN   TestDouble/case_014
+    svc8_test.go:157: input=14
+=== RUN   TestDouble/case_015
+    svc8_test.go:157: input=15
+=== RUN   TestDouble/case_016
+    svc8_test.go:157: input=16
+=== RUN   TestDouble/case_017
+    svc8_test.go:157: input=17
+=== RUN   TestDouble/case_018
+    svc8_test.go:157: input=18
+=== RUN   TestDouble/case_019
+    svc8_test.go:157: input=19
+=== RUN   TestDouble/case_020
+    svc8_test.go:157: input=20
+=== RUN   TestDouble/case_021
+    svc8_test.go:157: input=21
+=== RUN   TestDouble/case_022
+    svc8_test.go:157: input=22
+=== RUN   TestDouble/case_023
+    svc8_test.go:157: input=23
+=== RUN   TestDouble/case_024
+    svc8_test.go:157: input=24
+=== RUN   TestDouble/case_025
+    svc8_test.go:157: input=25
+=== RUN   TestDouble/case_026
+    svc8_test.go:157: input=26
+=== RUN   TestDouble/case_027
+    svc8_test.go:157: input=27
+=== RUN   TestDouble/case_028
+    svc8_test.go:157: input=28
+=== RUN   TestDouble/case_029
+    svc8_test.go:157: input=29
+=== RUN   TestDouble/case_030
+    svc8_test.go:157: input=30
+=== RUN   TestDouble/case_031
+    svc8_test.go:157: input=31
+=== RUN   TestDouble/case_032
+    svc8_test.go:157: input=32
+=== RUN   TestDouble/case_033
+    svc8_test.go:157: input=33
+=== RUN   TestDouble/case_034
+    svc8_test.go:157: input=34
+=== RUN   TestDouble/case_035
+    svc8_test.go:157: input=35
+=== RUN   TestDouble/case_036
+    svc8_test.go:157: input=36
+=== RUN   TestDouble/case_037
+    svc8_test.go:157: input=37
+=== RUN   TestDouble/case_038
+    svc8_test.go:157: input=38
+=== RUN   TestDouble/case_039
+    svc8_test.go:157: input=39
+=== RUN   TestDouble/case_040
+    svc8_test.go:157: input=40
+=== RUN   TestDouble/case_041
+    svc8_test.go:157: input=41
+=== RUN   TestDouble/case_042
+    svc8_test.go:157: input=42
+=== RUN   TestDouble/case_043
+    svc8_test.go:157: input=43
+=== RUN   TestDouble/case_044
+    svc8_test.go:157: input=44
+=== RUN   TestDouble/case_045
+    svc8_test.go:157: input=45
+=== RUN   TestDouble/case_046
+    svc8_test.go:157: input=46
+=== RUN   TestDouble/case_047
+    svc8_test.go:157: input=47
+=== RUN   TestDouble/case_048
+    svc8_test.go:157: input=48
+=== RUN   TestDouble/case_049
+    svc8_test.go:157: input=49
+=== RUN   TestDouble/case_050
+    svc8_test.go:157: input=50
+=== RUN   TestDouble/case_051
+    svc8_test.go:157: input=51
+=== RUN   TestDouble/case_052
+    svc8_test.go:157: input=52
+=== RUN   TestDouble/case_053
+    svc8_test.go:157: input=53
+=== RUN   TestDouble/case_054
+    svc8_test.go:157: input=54
+=== RUN   TestDouble/case_055
+    svc8_test.go:157: input=55
+=== RUN   TestDouble/case_056
+    svc8_test.go:157: input=56
+=== RUN   TestDouble/case_057
+    svc8_test.go:157: input=57
+=== RUN   TestDouble/case_058
+    svc8_test.go:157: input=58
+=== RUN   TestDouble/case_059
+    svc8_test.go:157: input=59
+=== RUN   TestDouble/case_060
+    svc8_test.go:157: input=60
+=== RUN   TestDouble/case_061
+    svc8_test.go:157: input=61
+=== RUN   TestDouble/case_062
+    svc8_test.go:157: input=62
+=== RUN   TestDouble/case_063
+    svc8_test.go:157: input=63
+=== RUN   TestDouble/case_064
+    svc8_test.go:157: input=64
+=== RUN   TestDouble/case_065
+    svc8_test.go:157: input=65
+=== RUN   TestDouble/case_066
+    svc8_test.go:157: input=66
+=== RUN   TestDouble/case_067
+    svc8_test.go:157: input=67
+=== RUN   TestDouble/case_068
+    svc8_test.go:157: input=68
+=== RUN   TestDouble/case_069
+    svc8_test.go:157: input=69
+=== RUN   TestDouble/case_070
+    svc8_test.go:157: input=70
+=== RUN   TestDouble/case_071
+    svc8_test.go:157: input=71
+=== RUN   TestDouble/case_072
+    svc8_test.go:157: input=72
+=== RUN   TestDouble/case_073
+    svc8_test.go:157: input=73
+=== RUN   TestDouble/case_074
+    svc8_test.go:157: input=74
+=== RUN   TestDouble/case_075
+    svc8_test.go:157: input=75
+=== RUN   TestDouble/case_076
+    svc8_test.go:157: input=76
+=== RUN   TestDouble/case_077
+    svc8_test.go:157: input=77
+=== RUN   TestDouble/case_078
+    svc8_test.go:157: input=78
+=== RUN   TestDouble/case_079
+    svc8_test.go:157: input=79
+=== RUN   TestDouble/case_080
+    svc8_test.go:157: input=80
+=== RUN   TestDouble/case_081
+    svc8_test.go:157: input=81
+=== RUN   TestDouble/case_082
+    svc8_test.go:157: input=82
+=== RUN   TestDouble/case_083
+    svc8_test.go:157: input=83
+=== RUN   TestDouble/case_084
+    svc8_test.go:157: input=84
+=== RUN   TestDouble/case_085
+    svc8_test.go:157: input=85
+=== RUN   TestDouble/case_086
+    svc8_test.go:157: input=86
+=== RUN   TestDouble/case_087
+    svc8_test.go:157: input=87
+=== RUN   TestDouble/case_088
+    svc8_test.go:157: input=88
+=== RUN   TestDouble/case_089
+    svc8_test.go:157: input=89
+=== RUN   TestDouble/case_090
+    svc8_test.go:157: input=90
+=== RUN   TestDouble/case_091
+    svc8_test.go:157: input=91
+=== RUN   TestDouble/case_092
+    svc8_test.go:157: input=92
+=== RUN   TestDouble/case_093
+    svc8_test.go:157: input=93
+=== RUN   TestDouble/case_094
+    svc8_test.go:157: input=94
+=== RUN   TestDouble/case_095
+    svc8_test.go:157: input=95
+=== RUN   TestDouble/case_096
+    svc8_test.go:157: input=96
+=== RUN   TestDouble/case_097
+    svc8_test.go:157: input=97
+=== RUN   TestDouble/case_098
+    svc8_test.go:157: input=98
+=== RUN   TestDouble/case_099
+    svc8_test.go:157: input=99
+=== RUN   TestDouble/case_100
+    svc8_test.go:157: input=100
+=== RUN   TestDouble/case_101
+    svc8_test.go:157: input=101
+=== RUN   TestDouble/case_102
+    svc8_test.go:157: input=102
+=== RUN   TestDouble/case_103
+    svc8_test.go:157: input=103
+=== RUN   TestDouble/case_104
+    svc8_test.go:157: input=104
+=== RUN   TestDouble/case_105
+    svc8_test.go:157: input=105
+=== RUN   TestDouble/case_106
+    svc8_test.go:157: input=106
+=== RUN   TestDouble/case_107
+    svc8_test.go:157: input=107
+=== RUN   TestDouble/case_108
+    svc8_test.go:157: input=108
+=== RUN   TestDouble/case_109
+    svc8_test.go:157: input=109
+=== RUN   TestDouble/case_110
+    svc8_test.go:157: input=110
+=== RUN   TestDouble/case_111
+    svc8_test.go:157: input=111
+=== RUN   TestDouble/case_112
+    svc8_test.go:157: input=112
+=== RUN   TestDouble/case_113
+    svc8_test.go:157: input=113
+=== RUN   TestDouble/case_114
+    svc8_test.go:157: input=114
+=== RUN   TestDouble/case_115
+    svc8_test.go:157: input=115
+=== RUN   TestDouble/case_116
+    svc8_test.go:157: input=116
+=== RUN   TestDouble/case_117
+    svc8_test.go:157: input=117
+=== RUN   TestDouble/case_118
+    svc8_test.go:157: input=118
+=== RUN   TestDouble/case_119
+    svc8_test.go:157: input=119
+=== RUN   TestDouble/case_120
+    svc8_test.go:157: input=120
+=== RUN   TestDouble/case_121
+    svc8_test.go:157: input=121
+=== RUN   TestDouble/case_122
+    svc8_test.go:157: input=122
+=== RUN   TestDouble/case_123
+    svc8_test.go:157: input=123
+=== RUN   TestDouble/case_124
+    svc8_test.go:157: input=124
+=== RUN   TestDouble/case_125
+    svc8_test.go:157: input=125
+=== RUN   TestDouble/case_126
+    svc8_test.go:157: input=126
+=== RUN   TestDouble/case_127
+    svc8_test.go:157: input=127
+=== RUN   TestDouble/case_128
+    svc8_test.go:157: input=128
+=== RUN   TestDouble/case_129
+    svc8_test.go:157: input=129
+=== RUN   TestDouble/case_130
+    svc8_test.go:157: input=130
+=== RUN   TestDouble/case_131
+    svc8_test.go:157: input=131
+=== RUN   TestDouble/case_132
+    svc8_test.go:157: input=132
+=== RUN   TestDouble/case_133
+    svc8_test.go:157: input=133
+=== RUN   TestDouble/case_134
+    svc8_test.go:157: input=134
+=== RUN   TestDouble/case_135
+    svc8_test.go:157: input=135
+=== RUN   TestDouble/case_136
+    svc8_test.go:157: input=136
+=== RUN   TestDouble/case_137
+    svc8_test.go:157: input=137
+=== RUN   TestDouble/case_138
+    svc8_test.go:157: input=138
+=== RUN   TestDouble/case_139
+    svc8_test.go:157: input=139
+=== RUN   TestDouble/case_140
+    svc8_test.go:157: input=140
+=== RUN   TestDouble/case_141
+    svc8_test.go:157: input=141
+=== RUN   TestDouble/case_142
+    svc8_test.go:157: input=142
+=== RUN   TestDouble/case_143
+    svc8_test.go:157: input=143
+=== RUN   TestDouble/case_144
+    svc8_test.go:157: input=144
+=== RUN   TestDouble/case_145
+    svc8_test.go:157: input=145
+=== RUN   TestDouble/case_146
+    svc8_test.go:157: input=146
+=== RUN   TestDouble/case_147
+    svc8_test.go:157: input=147
+=== RUN   TestDouble/case_148
+    svc8_test.go:157: input=148
+=== RUN   TestDouble/case_149
+    svc8_test.go:157: input=149
+--- PASS: TestDouble (0.00s)
+    --- PASS: TestDouble/case_000 (0.00s)
+    --- PASS: TestDouble/case_001 (0.00s)
+    --- PASS: TestDouble/case_002 (0.00s)
+    --- PASS: TestDouble/case_003 (0.00s)
+    --- PASS: TestDouble/case_004 (0.00s)
+    --- PASS: TestDouble/case_005 (0.00s)
+    --- PASS: TestDouble/case_006 (0.00s)
+    --- PASS: TestDouble/case_007 (0.00s)
+    --- PASS: TestDouble/case_008 (0.00s)
+    --- PASS: TestDouble/case_009 (0.00s)
+    --- PASS: TestDouble/case_010 (0.00s)
+    --- PASS: TestDouble/case_011 (0.00s)
+    --- PASS: TestDouble/case_012 (0.00s)
+    --- PASS: TestDouble/case_013 (0.00s)
+    --- PASS: TestDouble/case_014 (0.00s)
+    --- PASS: TestDouble/case_015 (0.00s)
+    --- PASS: TestDouble/case_016 (0.00s)
+    --- PASS: TestDouble/case_017 (0.00s)
+    --- PASS: TestDouble/case_018 (0.00s)
+    --- PASS: TestDouble/case_019 (0.00s)
+    --- PASS: TestDouble/case_020 (0.00s)
+    --- PASS: TestDouble/case_021 (0.00s)
+    --- PASS: TestDouble/case_022 (0.00s)
+    --- PASS: TestDouble/case_023 (0.00s)
+    --- PASS: TestDouble/case_024 (0.00s)
+    --- PASS: TestDouble/case_025 (0.00s)
+    --- PASS: TestDouble/case_026 (0.00s)
+    --- PASS: TestDouble/case_027 (0.00s)
+    --- PASS: TestDouble/case_028 (0.00s)
+    --- PASS: TestDouble/case_029 (0.00s)
+    --- PASS: TestDouble/case_030 (0.00s)
+    --- PASS: TestDouble/case_031 (0.00s)
+    --- PASS: TestDouble/case_032 (0.00s)
+    --- PASS: TestDouble/case_033 (0.00s)
+    --- PASS: TestDouble/case_034 (0.00s)
+    --- PASS: TestDouble/case_035 (0.00s)
+    --- PASS: TestDouble/case_036 (0.00s)
+    --- PASS: TestDouble/case_037 (0.00s)
+    --- PASS: TestDouble/case_038 (0.00s)
+    --- PASS: TestDouble/case_039 (0.00s)
+    --- PASS: TestDouble/case_040 (0.00s)
+    --- PASS: TestDouble/case_041 (0.00s)
+    --- PASS: TestDouble/case_042 (0.00s)
+    --- PASS: TestDouble/case_043 (0.00s)
+    --- PASS: TestDouble/case_044 (0.00s)
+    --- PASS: TestDouble/case_045 (0.00s)
+    --- PASS: TestDouble/case_046 (0.00s)
+    --- PASS: TestDouble/case_047 (0.00s)
+    --- PASS: TestDouble/case_048 (0.00s)
+    --- PASS: TestDouble/case_049 (0.00s)
+    --- PASS: TestDouble/case_050 (0.00s)
+    --- PASS: TestDouble/case_051 (0.00s)
+    --- PASS: TestDouble/case_052 (0.00s)
+    --- PASS: TestDouble/case_053 (0.00s)
+    --- PASS: TestDouble/case_054 (0.00s)
+    --- PASS: TestDouble/case_055 (0.00s)
+    --- PASS: TestDouble/case_056 (0.00s)
+    --- PASS: TestDouble/case_057 (0.00s)
+    --- PASS: TestDouble/case_058 (0.00s)
+    --- PASS: TestDouble/case_059 (0.00s)
+    --- PASS: TestDouble/case_060 (0.00s)
+    --- PASS: TestDouble/case_061 (0.00s)
+    --- PASS: TestDouble/case_062 (0.00s)
+    --- PASS: TestDouble/case_063 (0.00s)
+    --- PASS: TestDouble/case_064 (0.00s)
+    --- PASS: TestDouble/case_065 (0.00s)
+    --- PASS: TestDouble/case_066 (0.00s)
+    --- PASS: TestDouble/case_067 (0.00s)
+    --- PASS: TestDouble/case_068 (0.00s)
+    --- PASS: TestDouble/case_069 (0.00s)
+    --- PASS: TestDouble/case_070 (0.00s)
+    --- PASS: TestDouble/case_071 (0.00s)
+    --- PASS: TestDouble/case_072 (0.00s)
+    --- PASS: TestDouble/case_073 (0.00s)
+    --- PASS: TestDouble/case_074 (0.00s)
+    --- PASS: TestDouble/case_075 (0.00s)
+    --- PASS: TestDouble/case_076 (0.00s)
+    --- PASS: TestDouble/case_077 (0.00s)
+    --- PASS: TestDouble/case_078 (0.00s)
+    --- PASS: TestDouble/case_079 (0.00s)
+    --- PASS: TestDouble/case_080 (0.00s)
+    --- PASS: TestDouble/case_081 (0.00s)
+    --- PASS: TestDouble/case_082 (0.00s)
+    --- PASS: TestDouble/case_083 (0.00s)
+    --- PASS: TestDouble/case_084 (0.00s)
+    --- PASS: TestDouble/case_085 (0.00s)
+    --- PASS: TestDouble/case_086 (0.00s)
+    --- PASS: TestDouble/case_087 (0.00s)
+    --- PASS: TestDouble/case_088 (0.00s)
+    --- PASS: TestDouble/case_089 (0.00s)
+    --- PASS: TestDouble/case_090 (0.00s)
+    --- PASS: TestDouble/case_091 (0.00s)
+    --- PASS: TestDouble/case_092 (0.00s)
+    --- PASS: TestDouble/case_093 (0.00s)
+    --- PASS: TestDouble/case_094 (0.00s)
+    --- PASS: TestDouble/case_095 (0.00s)
+    --- PASS: TestDouble/case_096 (0.00s)
+    --- PASS: TestDouble/case_097 (0.00s)
+    --- PASS: TestDouble/case_098 (0.00s)
+    --- PASS: TestDouble/case_099 (0.00s)
+    --- PASS: TestDouble/case_100 (0.00s)
+    --- PASS: TestDouble/case_101 (0.00s)
+    --- PASS: TestDouble/case_102 (0.00s)
+    --- PASS: TestDouble/case_103 (0.00s)
+    --- PASS: TestDouble/case_104 (0.00s)
+    --- PASS: TestDouble/case_105 (0.00s)
+    --- PASS: TestDouble/case_106 (0.00s)
+    --- PASS: TestDouble/case_107 (0.00s)
+    --- PASS: TestDouble/case_108 (0.00s)
+    --- PASS: TestDouble/case_109 (0.00s)
+    --- PASS: TestDouble/case_110 (0.00s)
+    --- PASS: TestDouble/case_111 (0.00s)
+    --- PASS: TestDouble/case_112 (0.00s)
+    --- PASS: TestDouble/case_113 (0.00s)
+    --- PASS: TestDouble/case_114 (0.00s)
+    --- PASS: TestDouble/case_115 (0.00s)
+    --- PASS: TestDouble/case_116 (0.00s)
+    --- PASS: TestDouble/case_117 (0.00s)
+    --- PASS: TestDouble/case_118 (0.00s)
+    --- PASS: TestDouble/case_119 (0.00s)
+    --- PASS: TestDouble/case_120 (0.00s)
+    --- PASS: TestDouble/case_121 (0.00s)
+    --- PASS: TestDouble/case_122 (0.00s)
+    --- PASS: TestDouble/case_123 (0.00s)
+    --- PASS: TestDouble/case_124 (0.00s)
+    --- PASS: TestDouble/case_125 (0.00s)
+    --- PASS: TestDouble/case_126 (0.00s)
+    --- PASS: TestDouble/case_127 (0.00s)
+    --- PASS: TestDouble/case_128 (0.00s)
+    --- PASS: TestDouble/case_129 (0.00s)
+    --- PASS: TestDouble/case_130 (0.00s)
+    --- PASS: TestDouble/case_131 (0.00s)
+    --- PASS: TestDouble/case_132 (0.00s)
+    --- PASS: TestDouble/case_133 (0.00s)
+    --- PASS: TestDouble/case_134 (0.00s)
+    --- PASS: TestDouble/case_135 (0.00s)
+    --- PASS: TestDouble/case_136 (0.00s)
+    --- PASS: TestDouble/case_137 (0.00s)
+    --- PASS: TestDouble/case_138 (0.00s)
+    --- PASS: TestDouble/case_139 (0.00s)
+    --- PASS: TestDouble/case_140 (0.00s)
+    --- PASS: TestDouble/case_141 (0.00s)
+    --- PASS: TestDouble/case_142 (0.00s)
+    --- PASS: TestDouble/case_143 (0.00s)
+    --- PASS: TestDouble/case_144 (0.00s)
+    --- PASS: TestDouble/case_145 (0.00s)
+    --- PASS: TestDouble/case_146 (0.00s)
+    --- PASS: TestDouble/case_147 (0.00s)
+    --- PASS: TestDouble/case_148 (0.00s)
+    --- PASS: TestDouble/case_149 (0.00s)
+PASS
+ok  	example.com/big/svc8	0.006s
+FAIL

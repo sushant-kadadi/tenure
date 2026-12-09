@@ -1,0 +1,131 @@
+# example.com/m/b
+b/b.go:5:49: cannot use total (variable of type int) as string value in argument to strings.ToUpper
+b/b.go:7:21: declared and not used: x
+b/b.go:7:29: cannot use "nope" (untyped string constant) as int value in variable declaration
+b/b.go:7:41: undefined: undefinedThing
+=== RUN   TestSum
+=== RUN   TestSum/case0
+=== RUN   TestSum/case1
+=== RUN   TestSum/case2
+=== RUN   TestSum/case3
+=== RUN   TestSum/case4
+=== RUN   TestSum/case5
+=== RUN   TestSum/case6
+=== RUN   TestSum/case7
+=== RUN   TestSum/case8
+=== RUN   TestSum/case9
+=== RUN   TestSum/case10
+=== RUN   TestSum/case11
+=== RUN   TestSum/case12
+=== RUN   TestSum/case13
+=== RUN   TestSum/case14
+=== RUN   TestSum/case15
+=== RUN   TestSum/case16
+=== RUN   TestSum/case17
+=== RUN   TestSum/case18
+=== RUN   TestSum/case19
+=== RUN   TestSum/case20
+=== RUN   TestSum/case21
+=== RUN   TestSum/case22
+=== RUN   TestSum/case23
+=== RUN   TestSum/case24
+=== RUN   TestSum/case25
+=== RUN   TestSum/case26
+=== RUN   TestSum/case27
+=== RUN   TestSum/case28
+=== RUN   TestSum/case29
+=== RUN   TestSum/case30
+=== RUN   TestSum/case31
+=== RUN   TestSum/case32
+=== RUN   TestSum/case33
+=== RUN   TestSum/case34
+=== RUN   TestSum/case35
+=== RUN   TestSum/case36
+=== RUN   TestSum/case37
+=== RUN   TestSum/case38
+=== RUN   TestSum/case39
+=== RUN   TestSum/case40
+=== RUN   TestSum/case41
+=== RUN   TestSum/case42
+=== RUN   TestSum/case43
+=== RUN   TestSum/case44
+=== RUN   TestSum/case45
+=== RUN   TestSum/case46
+=== RUN   TestSum/case47
+=== RUN   TestSum/case48
+=== RUN   TestSum/case49
+=== RUN   TestSum/case50
+=== RUN   TestSum/case51
+=== RUN   TestSum/case52
+=== RUN   TestSum/case53
+=== RUN   TestSum/case54
+=== RUN   TestSum/case55
+=== RUN   TestSum/case56
+=== RUN   TestSum/case57
+=== RUN   TestSum/case58
+=== RUN   TestSum/case59
+--- PASS: TestSum (0.00s)
+    --- PASS: TestSum/case0 (0.00s)
+    --- PASS: TestSum/case1 (0.00s)
+    --- PASS: TestSum/case2 (0.00s)
+    --- PASS: TestSum/case3 (0.00s)
+    --- PASS: TestSum/case4 (0.00s)
+    --- PASS: TestSum/case5 (0.00s)
+    --- PASS: TestSum/case6 (0.00s)
+    --- PASS: TestSum/case7 (0.00s)
+    --- PASS: TestSum/case8 (0.00s)
+    --- PASS: TestSum/case9 (0.00s)
+    --- PASS: TestSum/case10 (0.00s)
+    --- PASS: TestSum/case11 (0.00s)
+    --- PASS: TestSum/case12 (0.00s)
+    --- PASS: TestSum/case13 (0.00s)
+    --- PASS: TestSum/case14 (0.00s)
+    --- PASS: TestSum/case15 (0.00s)
+    --- PASS: TestSum/case16 (0.00s)
+    --- PASS: TestSum/case17 (0.00s)
+    --- PASS: TestSum/case18 (0.00s)
+    --- PASS: TestSum/case19 (0.00s)
+    --- PASS: TestSum/case20 (0.00s)
+    --- PASS: TestSum/case21 (0.00s)
+    --- PASS: TestSum/case22 (0.00s)
+    --- PASS: TestSum/case23 (0.00s)
+    --- PASS: TestSum/case24 (0.00s)
+    --- PASS: TestSum/case25 (0.00s)
+    --- PASS: TestSum/case26 (0.00s)
+    --- PASS: TestSum/case27 (0.00s)
+    --- PASS: TestSum/case28 (0.00s)
+    --- PASS: TestSum/case29 (0.00s)
+    --- PASS: TestSum/case30 (0.00s)
+    --- PASS: TestSum/case31 (0.00s)
+    --- PASS: TestSum/case32 (0.00s)
+    --- PASS: TestSum/case33 (0.00s)
+    --- PASS: TestSum/case34 (0.00s)
+    --- PASS: TestSum/case35 (0.00s)
+    --- PASS: TestSum/case36 (0.00s)
+    --- PASS: TestSum/case37 (0.00s)
+    --- PASS: TestSum/case38 (0.00s)
+    --- PASS: TestSum/case39 (0.00s)
+    --- PASS: TestSum/case40 (0.00s)
+    --- PASS: TestSum/case41 (0.00s)
+    --- PASS: TestSum/case42 (0.00s)
+    --- PASS: TestSum/case43 (0.00s)
+    --- PASS: TestSum/case44 (0.00s)
+    --- PASS: TestSum/case45 (0.00s)
+    --- PASS: TestSum/case46 (0.00s)
+    --- PASS: TestSum/case47 (0.00s)
+    --- PASS: TestSum/case48 (0.00s)
+    --- PASS: TestSum/case49 (0.00s)
+    --- PASS: TestSum/case50 (0.00s)
+    --- PASS: TestSum/case51 (0.00s)
+    --- PASS: TestSum/case52 (0.00s)
+    --- PASS: TestSum/case53 (0.00s)
+    --- PASS: TestSum/case54 (0.00s)
+    --- PASS: TestSum/case55 (0.00s)
+    --- PASS: TestSum/case56 (0.00s)
+    --- PASS: TestSum/case57 (0.00s)
+    --- PASS: TestSum/case58 (0.00s)
+    --- PASS: TestSum/case59 (0.00s)
+PASS
+ok  	example.com/m/a	0.002s
+FAIL	example.com/m/b [build failed]
+FAIL

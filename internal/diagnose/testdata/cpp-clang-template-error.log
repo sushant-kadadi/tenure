@@ -1,0 +1,182 @@
+lru.cc:10:60: error: member reference base type 'int' is not a structure or union
+   10 |   std::sort(v.begin(), v.end(), [](int a, int b) { return a.id < b; });
+      |                                                           ~^~~
+In file included from lru.cc:1:
+In file included from /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/map:62:
+In file included from /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_tree.h:65:
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_function.h:408:20: error: invalid operands to binary expression ('const Key' and 'const Key')
+  408 |       { return __x < __y; }
+      |                ~~~ ^ ~~~
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_map.h:531:22: note: in instantiation of member function 'std::less<Key>::operator()' requested here
+  531 |         if (__i == end() || key_comp()(__k, (*__i).first))
+      |                             ^
+lru.cc:8:4: note: in instantiation of member function 'std::map<Key, std::basic_string<char>>::operator[]' requested here
+    8 |   m[Key{1}] = "a";
+      |    ^
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_pair.h:835:5: note: candidate template ignored: could not match 'const pair<_T1, _T2>' against 'const Key'
+  835 |     operator<(const pair<_T1, _T2>& __x, const pair<_T1, _T2>& __y)
+      |     ^
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_iterator.h:455:5: note: candidate template ignored: could not match 'const reverse_iterator<_Iterator>' against 'const Key'
+  455 |     operator<(const reverse_iterator<_Iterator>& __x,
+      |     ^
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_iterator.h:500:5: note: candidate template ignored: could not match 'const reverse_iterator<_IteratorL>' against 'const Key'
+  500 |     operator<(const reverse_iterator<_IteratorL>& __x,
+      |     ^
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_iterator.h:1705:5: note: candidate template ignored: could not match 'const move_iterator<_IteratorL>' against 'const Key'
+ 1705 |     operator<(const move_iterator<_IteratorL>& __x,
+      |     ^
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_iterator.h:1770:5: note: candidate template ignored: could not match 'const move_iterator<_Iterator>' against 'const Key'
+ 1770 |     operator<(const move_iterator<_Iterator>& __x,
+      |     ^
+In file included from lru.cc:1:
+In file included from /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/map:62:
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_tree.h:764:16: error: static assertion failed due to requirement 'std::__is_invocable<std::less<Key> &, const Key &, const Key &>{}': comparison object must be invocable with two arguments of key type
+  764 |         static_assert(__is_invocable<_Compare&, const _Key&, const _Key&>{},
+      |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_tree.h:1952:30: note: in instantiation of member function 'std::_Rb_tree<Key, std::pair<const Key, std::basic_string<char>>, std::_Select1st<std::pair<const Key, std::basic_string<char>>>, std::less<Key>>::_S_key' requested here
+ 1952 |         if (!_M_impl._M_key_compare(_S_key(__x), __k))
+      |                                     ^
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_tree.h:1271:16: note: in instantiation of member function 'std::_Rb_tree<Key, std::pair<const Key, std::basic_string<char>>, std::_Select1st<std::pair<const Key, std::basic_string<char>>>, std::less<Key>>::_M_lower_bound' requested here
+ 1271 |       { return _M_lower_bound(_M_begin(), _M_end(), __k); }
+      |                ^
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_map.h:1309:21: note: in instantiation of member function 'std::_Rb_tree<Key, std::pair<const Key, std::basic_string<char>>, std::_Select1st<std::pair<const Key, std::basic_string<char>>>, std::less<Key>>::lower_bound' requested here
+ 1309 |       { return _M_t.lower_bound(__x); }
+      |                     ^
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_map.h:529:17: note: in instantiation of member function 'std::map<Key, std::basic_string<char>>::lower_bound' requested here
+  529 |         iterator __i = lower_bound(__k);
+      |                        ^
+lru.cc:8:4: note: in instantiation of member function 'std::map<Key, std::basic_string<char>>::operator[]' requested here
+    8 |   m[Key{1}] = "a";
+      |    ^
+In file included from lru.cc:4:
+In file included from /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/algorithm:61:
+In file included from /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_algo.h:61:
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_heap.h:232:8: error: no matching function for call to object of type '__gnu_cxx::__ops::_Iter_comp_iter<(lambda at lru.cc:10:33)>'
+  232 |           if (__comp(__first + __secondChild,
+      |               ^~~~~~
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_heap.h:356:9: note: in instantiation of function template specialization 'std::__adjust_heap<__gnu_cxx::__normal_iterator<int *, std::vector<int>>, long, int, __gnu_cxx::__ops::_Iter_comp_iter<(lambda at lru.cc:10:33)>>' requested here
+  356 |           std::__adjust_heap(__first, __parent, __len, _GLIBCXX_MOVE(__value),
+      |                ^
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_algo.h:1635:12: note: in instantiation of function template specialization 'std::__make_heap<__gnu_cxx::__normal_iterator<int *, std::vector<int>>, __gnu_cxx::__ops::_Iter_comp_iter<(lambda at lru.cc:10:33)>>' requested here
+ 1635 |       std::__make_heap(__first, __middle, __comp);
+      |            ^
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_algo.h:1910:12: note: in instantiation of function template specialization 'std::__heap_select<__gnu_cxx::__normal_iterator<int *, std::vector<int>>, __gnu_cxx::__ops::_Iter_comp_iter<(lambda at lru.cc:10:33)>>' requested here
+ 1910 |       std::__heap_select(__first, __middle, __last, __comp);
+      |            ^
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_algo.h:1926:13: note: in instantiation of function template specialization 'std::__partial_sort<__gnu_cxx::__normal_iterator<int *, std::vector<int>>, __gnu_cxx::__ops::_Iter_comp_iter<(lambda at lru.cc:10:33)>>' requested here
+ 1926 |               std::__partial_sort(__first, __last, __last, __comp);
+      |                    ^
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_algo.h:1947:9: note: in instantiation of function template specialization 'std::__introsort_loop<__gnu_cxx::__normal_iterator<int *, std::vector<int>>, long, __gnu_cxx::__ops::_Iter_comp_iter<(lambda at lru.cc:10:33)>>' requested here
+ 1947 |           std::__introsort_loop(__first, __last,
+      |                ^
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_algo.h:4894:12: note: in instantiation of function template specialization 'std::__sort<__gnu_cxx::__normal_iterator<int *, std::vector<int>>, __gnu_cxx::__ops::_Iter_comp_iter<(lambda at lru.cc:10:33)>>' requested here
+ 4894 |       std::__sort(__first, __last, __gnu_cxx::__ops::__iter_comp_iter(__comp));
+      |            ^
+lru.cc:10:8: note: in instantiation of function template specialization 'std::sort<__gnu_cxx::__normal_iterator<int *, std::vector<int>>, (lambda at lru.cc:10:33)>' requested here
+   10 |   std::sort(v.begin(), v.end(), [](int a, int b) { return a.id < b; });
+      |        ^
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/predefined_ops.h:157:9: note: candidate template ignored: substitution failure [with _Iterator1 = __normal_iterator<int *, vector<int>>, _Iterator2 = __normal_iterator<int *, vector<int>>]
+  157 |         operator()(_Iterator1 __it1, _Iterator2 __it2)
+      |         ^
+In file included from lru.cc:4:
+In file included from /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/algorithm:61:
+In file included from /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_algo.h:61:
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_heap.h:264:7: error: no matching function for call to '__adjust_heap'
+  264 |       std::__adjust_heap(__first, _DistanceType(0),
+      |       ^~~~~~~~~~~~~~~~~~
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_algo.h:1638:9: note: in instantiation of function template specialization 'std::__pop_heap<__gnu_cxx::__normal_iterator<int *, std::vector<int>>, __gnu_cxx::__ops::_Iter_comp_iter<(lambda at lru.cc:10:33)>>' requested here
+ 1638 |           std::__pop_heap(__first, __middle, __i, __comp);
+      |                ^
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_algo.h:1910:12: note: in instantiation of function template specialization 'std::__heap_select<__gnu_cxx::__normal_iterator<int *, std::vector<int>>, __gnu_cxx::__ops::_Iter_comp_iter<(lambda at lru.cc:10:33)>>' requested here
+ 1910 |       std::__heap_select(__first, __middle, __last, __comp);
+      |            ^
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_algo.h:1926:13: note: in instantiation of function template specialization 'std::__partial_sort<__gnu_cxx::__normal_iterator<int *, std::vector<int>>, __gnu_cxx::__ops::_Iter_comp_iter<(lambda at lru.cc:10:33)>>' requested here
+ 1926 |               std::__partial_sort(__first, __last, __last, __comp);
+      |                    ^
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_algo.h:1947:9: note: in instantiation of function template specialization 'std::__introsort_loop<__gnu_cxx::__normal_iterator<int *, std::vector<int>>, long, __gnu_cxx::__ops::_Iter_comp_iter<(lambda at lru.cc:10:33)>>' requested here
+ 1947 |           std::__introsort_loop(__first, __last,
+      |                ^
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_algo.h:4894:12: note: in instantiation of function template specialization 'std::__sort<__gnu_cxx::__normal_iterator<int *, std::vector<int>>, __gnu_cxx::__ops::_Iter_comp_iter<(lambda at lru.cc:10:33)>>' requested here
+ 4894 |       std::__sort(__first, __last, __gnu_cxx::__ops::__iter_comp_iter(__comp));
+      |            ^
+lru.cc:10:8: note: in instantiation of function template specialization 'std::sort<__gnu_cxx::__normal_iterator<int *, std::vector<int>>, (lambda at lru.cc:10:33)>' requested here
+   10 |   std::sort(v.begin(), v.end(), [](int a, int b) { return a.id < b; });
+      |        ^
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_heap.h:224:5: note: candidate template ignored: substitution failure [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<int *, std::vector<int>>, _Distance = _DistanceType, _Tp = typename std::remove_reference<int &>::type, _Compare = __gnu_cxx::__ops::_Iter_comp_iter<(lambda at lru.cc:10:33)>]
+  224 |     __adjust_heap(_RandomAccessIterator __first, _Distance __holeIndex,
+      |     ^
+In file included from lru.cc:4:
+In file included from /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/algorithm:61:
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_algo.h:88:11: error: no matching function for call to object of type '__gnu_cxx::__ops::_Iter_comp_iter<(lambda at lru.cc:10:33)>'
+   88 |       if (__comp(__a, __b))
+      |           ^~~~~~
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_algo.h:1897:12: note: in instantiation of function template specialization 'std::__move_median_to_first<__gnu_cxx::__normal_iterator<int *, std::vector<int>>, __gnu_cxx::__ops::_Iter_comp_iter<(lambda at lru.cc:10:33)>>' requested here
+ 1897 |       std::__move_median_to_first(__first, __first + 1, __mid, __last - 1,
+      |            ^
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_algo.h:1931:11: note: in instantiation of function template specialization 'std::__unguarded_partition_pivot<__gnu_cxx::__normal_iterator<int *, std::vector<int>>, __gnu_cxx::__ops::_Iter_comp_iter<(lambda at lru.cc:10:33)>>' requested here
+ 1931 |             std::__unguarded_partition_pivot(__first, __last, __comp);
+      |                  ^
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_algo.h:1947:9: note: in instantiation of function template specialization 'std::__introsort_loop<__gnu_cxx::__normal_iterator<int *, std::vector<int>>, long, __gnu_cxx::__ops::_Iter_comp_iter<(lambda at lru.cc:10:33)>>' requested here
+ 1947 |           std::__introsort_loop(__first, __last,
+      |                ^
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_algo.h:4894:12: note: in instantiation of function template specialization 'std::__sort<__gnu_cxx::__normal_iterator<int *, std::vector<int>>, __gnu_cxx::__ops::_Iter_comp_iter<(lambda at lru.cc:10:33)>>' requested here
+ 4894 |       std::__sort(__first, __last, __gnu_cxx::__ops::__iter_comp_iter(__comp));
+      |            ^
+lru.cc:10:8: note: in instantiation of function template specialization 'std::sort<__gnu_cxx::__normal_iterator<int *, std::vector<int>>, (lambda at lru.cc:10:33)>' requested here
+   10 |   std::sort(v.begin(), v.end(), [](int a, int b) { return a.id < b; });
+      |        ^
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/predefined_ops.h:157:9: note: candidate template ignored: substitution failure [with _Iterator1 = __gnu_cxx::__normal_iterator<int *, std::vector<int>>, _Iterator2 = __gnu_cxx::__normal_iterator<int *, std::vector<int>>]
+  157 |         operator()(_Iterator1 __it1, _Iterator2 __it2)
+      |         ^
+In file included from lru.cc:4:
+In file included from /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/algorithm:61:
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_algo.h:1877:11: error: no matching function for call to object of type '__gnu_cxx::__ops::_Iter_comp_iter<(lambda at lru.cc:10:33)>'
+ 1877 |           while (__comp(__first, __pivot))
+      |                  ^~~~~~
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_algo.h:1899:19: note: in instantiation of function template specialization 'std::__unguarded_partition<__gnu_cxx::__normal_iterator<int *, std::vector<int>>, __gnu_cxx::__ops::_Iter_comp_iter<(lambda at lru.cc:10:33)>>' requested here
+ 1899 |       return std::__unguarded_partition(__first + 1, __last, __first, __comp);
+      |                   ^
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_algo.h:1931:11: note: in instantiation of function template specialization 'std::__unguarded_partition_pivot<__gnu_cxx::__normal_iterator<int *, std::vector<int>>, __gnu_cxx::__ops::_Iter_comp_iter<(lambda at lru.cc:10:33)>>' requested here
+ 1931 |             std::__unguarded_partition_pivot(__first, __last, __comp);
+      |                  ^
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_algo.h:1947:9: note: in instantiation of function template specialization 'std::__introsort_loop<__gnu_cxx::__normal_iterator<int *, std::vector<int>>, long, __gnu_cxx::__ops::_Iter_comp_iter<(lambda at lru.cc:10:33)>>' requested here
+ 1947 |           std::__introsort_loop(__first, __last,
+      |                ^
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_algo.h:4894:12: note: in instantiation of function template specialization 'std::__sort<__gnu_cxx::__normal_iterator<int *, std::vector<int>>, __gnu_cxx::__ops::_Iter_comp_iter<(lambda at lru.cc:10:33)>>' requested here
+ 4894 |       std::__sort(__first, __last, __gnu_cxx::__ops::__iter_comp_iter(__comp));
+      |            ^
+lru.cc:10:8: note: in instantiation of function template specialization 'std::sort<__gnu_cxx::__normal_iterator<int *, std::vector<int>>, (lambda at lru.cc:10:33)>' requested here
+   10 |   std::sort(v.begin(), v.end(), [](int a, int b) { return a.id < b; });
+      |        ^
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/predefined_ops.h:157:9: note: candidate template ignored: substitution failure [with _Iterator1 = __gnu_cxx::__normal_iterator<int *, std::vector<int>>, _Iterator2 = __gnu_cxx::__normal_iterator<int *, std::vector<int>>]
+  157 |         operator()(_Iterator1 __it1, _Iterator2 __it2)
+      |         ^
+In file included from lru.cc:4:
+In file included from /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/algorithm:61:
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_algo.h:1880:11: error: no matching function for call to object of type '__gnu_cxx::__ops::_Iter_comp_iter<(lambda at lru.cc:10:33)>'
+ 1880 |           while (__comp(__pivot, __last))
+      |                  ^~~~~~
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/predefined_ops.h:157:9: note: candidate template ignored: substitution failure [with _Iterator1 = __gnu_cxx::__normal_iterator<int *, std::vector<int>>, _Iterator2 = __gnu_cxx::__normal_iterator<int *, std::vector<int>>]
+  157 |         operator()(_Iterator1 __it1, _Iterator2 __it2)
+      |         ^
+In file included from lru.cc:4:
+In file included from /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/algorithm:61:
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_algo.h:1819:8: error: no matching function for call to object of type '__gnu_cxx::__ops::_Iter_comp_iter<(lambda at lru.cc:10:33)>'
+ 1819 |           if (__comp(__i, __first))
+      |               ^~~~~~
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_algo.h:1859:9: note: in instantiation of function template specialization 'std::__insertion_sort<__gnu_cxx::__normal_iterator<int *, std::vector<int>>, __gnu_cxx::__ops::_Iter_comp_iter<(lambda at lru.cc:10:33)>>' requested here
+ 1859 |           std::__insertion_sort(__first, __first + int(_S_threshold), __comp);
+      |                ^
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_algo.h:1950:9: note: in instantiation of function template specialization 'std::__final_insertion_sort<__gnu_cxx::__normal_iterator<int *, std::vector<int>>, __gnu_cxx::__ops::_Iter_comp_iter<(lambda at lru.cc:10:33)>>' requested here
+ 1950 |           std::__final_insertion_sort(__first, __last, __comp);
+      |                ^
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/stl_algo.h:4894:12: note: in instantiation of function template specialization 'std::__sort<__gnu_cxx::__normal_iterator<int *, std::vector<int>>, __gnu_cxx::__ops::_Iter_comp_iter<(lambda at lru.cc:10:33)>>' requested here
+ 4894 |       std::__sort(__first, __last, __gnu_cxx::__ops::__iter_comp_iter(__comp));
+      |            ^
+lru.cc:10:8: note: in instantiation of function template specialization 'std::sort<__gnu_cxx::__normal_iterator<int *, std::vector<int>>, (lambda at lru.cc:10:33)>' requested here
+   10 |   std::sort(v.begin(), v.end(), [](int a, int b) { return a.id < b; });
+      |        ^
+/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/predefined_ops.h:157:9: note: candidate template ignored: substitution failure [with _Iterator1 = __gnu_cxx::__normal_iterator<int *, std::vector<int>>, _Iterator2 = __gnu_cxx::__normal_iterator<int *, std::vector<int>>]
+  157 |         operator()(_Iterator1 __it1, _Iterator2 __it2)
+      |         ^
+9 errors generated.

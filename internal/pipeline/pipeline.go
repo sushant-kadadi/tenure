@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/sushant-kadadi/tenure/internal/autonomy"
+	"github.com/sushant-kadadi/tenure/internal/diagnose"
 	"github.com/sushant-kadadi/tenure/internal/events"
 	"github.com/sushant-kadadi/tenure/internal/exemplar"
 	"github.com/sushant-kadadi/tenure/internal/gates"
@@ -33,12 +34,15 @@ type Ticket struct {
 
 // Config controls one factory line.
 type Config struct {
-	RepoDir           string   // git repository the agents work on
-	BaseRef           string   // branch/commit to start from (default HEAD)
-	WorkRoot          string   // where worktrees are created (default <repo>/.tenure/work)
-	TestCmd           []string // e.g. ["bazel","test","//..."]
-	MaxCodeIterations int      // build/test fix attempts (default 3)
-	MaxFileBytes      int      // per-file context cap (default 40k)
+	RepoDir  string   // git repository the agents work on
+	BaseRef  string   // branch/commit to start from (default HEAD)
+	WorkRoot string   // where worktrees are created (default <repo>/.tenure/work)
+	TestCmd  []string // e.g. ["bazel","test","//..."]
+	// RawFeedback sends the agent the last 8000 bytes of test output instead
+	// of a distilled failure report (for A/B comparisons).
+	RawFeedback       bool
+	MaxCodeIterations int // build/test fix attempts (default 3)
+	MaxFileBytes      int // per-file context cap (default 40k)
 	UseBazelRdeps     bool
 }
 
@@ -202,14 +206,13 @@ func (p *Pipeline) Run(ctx context.Context, t Ticket) (*Outcome, error) {
 			return p.abandon(o, t, fmt.Sprintf("coding agent error: %v", err), start, meter), nil
 		}
 		touched = union(touched, editedPaths(reply))
-		res := p.Runner.Run(ctx, wt, p.Cfg.TestCmd)
+		res, bep := p.runTests(ctx, wt)
 		if res.OK() {
 			o.TestsPassed = true
 			p.say("code: tests pass")
 			break
 		}
-		feedback = res.Combined(8000)
-		p.say("code: tests failed (exit %d)", res.ExitCode)
+		feedback = p.feedback(t, "code", res, bep)
 	}
 	p.stage(meter, t, "code", stageStart)
 	if !o.TestsPassed {
@@ -256,11 +259,11 @@ func (p *Pipeline) Run(ctx context.Context, t Ticket) (*Outcome, error) {
 			for i := range o.Review.Comments {
 				o.Review.Comments[i].Addressed = done[o.Review.Comments[i].ID]
 			}
-			res := p.Runner.Run(ctx, wt, p.Cfg.TestCmd)
+			res, bep := p.runTests(ctx, wt)
 			if !res.OK() {
 				p.say("fix: tests broke, one repair attempt")
-				if _, err := p.code(ctx, meter, wt, t, o.Plan, touched, res.Combined(8000), nil); err == nil {
-					res = p.Runner.Run(ctx, wt, p.Cfg.TestCmd)
+				if _, err := p.code(ctx, meter, wt, t, o.Plan, touched, p.feedback(t, "fix", res, bep), nil); err == nil {
+					res, _ = p.runTests(ctx, wt)
 				}
 			}
 			o.TestsPassed = res.OK()
@@ -499,4 +502,90 @@ func warnsFrom(rs []gates.Result, gate string) int {
 		}
 	}
 	return n
+}
+
+// bepFile is where Bazel writes its Build Event Protocol stream, relative to
+// the worktree so the path works the same inside the Docker sandbox.
+const bepFile = ".tenure-bep.json"
+
+// runTests runs the test command. For bazel build/test it also asks Bazel for
+// a BEP stream and for failing tests' logs, and returns the BEP bytes.
+func (p *Pipeline) runTests(ctx context.Context, wt string) (sandbox.Result, []byte) {
+	cmd := withBazelDiagnostics(p.Cfg.TestCmd)
+	path := filepath.Join(wt, bepFile)
+	_ = os.Remove(path)
+	res := p.Runner.Run(ctx, wt, cmd)
+	bep, _ := os.ReadFile(path)
+	_ = os.Remove(path) // never let it reach the diff
+	return res, bep
+}
+
+// withBazelDiagnostics adds --build_event_json_file and --test_output=errors
+// to a bazel build/test command unless they are already set.
+func withBazelDiagnostics(cmd []string) []string {
+	if len(cmd) < 2 || filepath.Base(cmd[0]) != "bazel" && filepath.Base(cmd[0]) != "bazelisk" {
+		return cmd
+	}
+	sub := -1
+	for i, a := range cmd[1:] {
+		if a == "test" || a == "build" {
+			sub = i + 1
+			break
+		}
+		if !strings.HasPrefix(a, "-") {
+			return cmd // some other command, e.g. query
+		}
+	}
+	if sub < 0 {
+		return cmd
+	}
+	var add []string
+	if !hasFlag(cmd, "--build_event_json_file") {
+		add = append(add, "--build_event_json_file="+bepFile)
+	}
+	if cmd[sub] == "test" && !hasFlag(cmd, "--test_output") {
+		add = append(add, "--test_output=errors")
+	}
+	out := append([]string{}, cmd[:sub+1]...)
+	out = append(out, add...)
+	return append(out, cmd[sub+1:]...)
+}
+
+func hasFlag(cmd []string, name string) bool {
+	for _, a := range cmd {
+		if a == name || strings.HasPrefix(a, name+"=") {
+			return true
+		}
+	}
+	return false
+}
+
+// feedback turns a failed test run into what the coding agent sees, and
+// records how much was cut.
+func (p *Pipeline) feedback(t Ticket, stage string, res sandbox.Result, bep []byte) string {
+	raw := res.Combined(0)
+	out := ""
+	failures := 0
+	if p.Cfg.RawFeedback {
+		out = res.Combined(8000)
+	} else {
+		r := diagnose.Analyze(raw, bep, diagnose.DefaultLimits)
+		failures = len(r.Failures)
+		out = r.String(diagnose.DefaultLimits.MaxBytes)
+		if len(raw) <= len(out) {
+			out = raw // already short: nothing to cut
+		}
+	}
+	p.say("%s: tests failed (exit %d); sending %s of %s output", stage, res.ExitCode, size(len(out)), size(len(raw)))
+	p.log(events.Event{Kind: events.TestFeedback, ChangeID: t.ID, Actor: events.Agent, Scope: t.Scope,
+		Data: map[string]any{"stage": stage, "raw_bytes": len(raw), "sent_bytes": len(out),
+			"distilled": !p.Cfg.RawFeedback, "bep_failures": failures}})
+	return out
+}
+
+func size(n int) string {
+	if n < 1024 {
+		return fmt.Sprintf("%d B", n)
+	}
+	return fmt.Sprintf("%.1f KB", float64(n)/1024)
 }
