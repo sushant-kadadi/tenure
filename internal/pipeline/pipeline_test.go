@@ -29,6 +29,26 @@ func run(t *testing.T, dir string, args ...string) {
 
 func j(v any) string { b, _ := json.Marshal(v); return string(b) }
 
+// goTestEnv gives the nested `go test` somewhere to keep its build cache.
+// Bazel's test sandbox runs without HOME, and without HOME (or GOCACHE) the
+// go command refuses to build, which looks like the agent's code not compiling.
+func goTestEnv(t *testing.T) {
+	t.Helper()
+	if os.Getenv("HOME") == "" {
+		// Inside the Bazel sandbox: no HOME, no cache and no network. Keep the
+		// nested go command local and offline so a failure means the code failed.
+		t.Setenv("HOME", t.TempDir())
+		if os.Getenv("GOPATH") == "" {
+			t.Setenv("GOPATH", filepath.Join(os.Getenv("HOME"), "go"))
+		}
+		t.Setenv("GOTOOLCHAIN", "local")
+		t.Setenv("GOPROXY", "off")
+	}
+	if os.Getenv("GOCACHE") == "" && os.Getenv("XDG_CACHE_HOME") == "" {
+		t.Setenv("GOCACHE", filepath.Join(os.Getenv("HOME"), ".cache", "go-build"))
+	}
+}
+
 func TestEndToEndWithScriptedAgents(t *testing.T) {
 	if _, err := exec.LookPath("go"); err != nil {
 		t.Skip("go toolchain not on PATH (e.g. inside the Bazel sandbox)")
@@ -36,19 +56,7 @@ func TestEndToEndWithScriptedAgents(t *testing.T) {
 	if _, err := exec.LookPath("git"); err != nil {
 		t.Skip("git not on PATH")
 	}
-	// Under `bazel test` there is no HOME, so the inner `go test` has no build
-	// cache or GOPATH and fails. Give it its own, and keep it offline.
-	if os.Getenv("HOME") == "" {
-		scratch := t.TempDir()
-		if os.Getenv("GOCACHE") == "" && os.Getenv("XDG_CACHE_HOME") == "" {
-			t.Setenv("GOCACHE", filepath.Join(scratch, "gocache"))
-		}
-		if os.Getenv("GOPATH") == "" {
-			t.Setenv("GOPATH", filepath.Join(scratch, "gopath"))
-		}
-		t.Setenv("GOTOOLCHAIN", "local")
-		t.Setenv("GOPROXY", "off")
-	}
+	goTestEnv(t)
 	repo := t.TempDir()
 	write := func(p, s string) {
 		full := filepath.Join(repo, p)

@@ -41,6 +41,7 @@ Usage:
   tenure mine     --github OWNER/REPO                   mine review history into exemplars
   tenure risk     [--base main]                         score the current diff
   tenure serve    [--addr :8080]                        HTTP API (for Kubernetes / on-prem installs)
+  tenure demo     [--dir DIR]                           the whole factory end to end, offline (no API key)
   tenure version
 
 Common flags (all commands): --repo DIR --events FILE --policy FILE --exemplars DIR
@@ -100,6 +101,8 @@ func main() {
 		err = cmdRisk(ctx, os.Args[2:])
 	case "serve":
 		err = cmdServe(ctx, os.Args[2:])
+	case "demo":
+		err = cmdDemo(ctx, os.Args[2:])
 	case "version", "--version":
 		fmt.Println("tenure", version)
 	case "help", "-h", "--help":
@@ -135,6 +138,7 @@ func parseArgs(fs *flag.FlagSet, args []string) {
 type lineFlags struct {
 	common
 	base, testCmd, dockerImage, dockerNetwork, deployCmd string
+	onboardingCmd                                        string
 	bazelRdeps, cryptoBlock, graphBlock, apply           bool
 	iterations                                           int
 }
@@ -151,6 +155,8 @@ func (lf *lineFlags) register(fs *flag.FlagSet) {
 	fs.BoolVar(&lf.apply, "apply", false, "carry out auto_merge / auto_deploy decisions locally")
 	fs.StringVar(&lf.deployCmd, "deploy-cmd", "", "command run on auto_deploy (records a deploy on success)")
 	fs.IntVar(&lf.iterations, "iterations", 3, "max code/test iterations")
+	fs.StringVar(&lf.onboardingCmd, "onboarding-cmd", "", "onboarding gate, run on the host when a change touches docs or build files, "+
+		"e.g. 'first-day . --quiet --out .tenure/onboarding' (github.com/sushant-kadadi/first-day)")
 }
 
 func (lf *lineFlags) build(progress func(string)) (*pipeline.Pipeline, *events.Log, error) {
@@ -183,18 +189,33 @@ func (lf *lineFlags) build(progress func(string)) (*pipeline.Pipeline, *events.L
 		Exemplars: exs,
 		Runner:    runner,
 		Git:       sandbox.Local{Timeout: 10 * time.Minute},
-		Gates: []gates.Gate{
-			gates.Secrets{},
-			gates.Crypto{Block: lf.cryptoBlock},
-			gates.BuildGraph{Block: lf.graphBlock},
-			gates.Command{GateName: "build-test", Cmd: test, Runner: runner},
-		},
-		Policy:   pol,
-		RiskCfg:  risk.DefaultConfig(),
-		Log:      log,
-		Progress: progress,
+		Gates:     lf.gates(test, runner),
+		Policy:    pol,
+		RiskCfg:   risk.DefaultConfig(),
+		Log:       log,
+		Progress:  progress,
 	}
 	return p, log, nil
+}
+
+// gates are the checks every change passes. The onboarding gate runs on the
+// host (first-day brings its own Docker sandbox and needs model access), and
+// only for changes that touch docs, build definitions or dependency manifests.
+func (lf *lineFlags) gates(test []string, runner sandbox.Runner) []gates.Gate {
+	gs := []gates.Gate{
+		gates.Secrets{},
+		gates.Crypto{Block: lf.cryptoBlock},
+		gates.BuildGraph{Block: lf.graphBlock},
+		gates.Command{GateName: "build-test", Cmd: test, Runner: runner},
+	}
+	if lf.onboardingCmd != "" {
+		gs = append(gs, gates.OnlyIf{
+			Inner: gates.Command{GateName: "onboarding", Cmd: []string{"sh", "-c", lf.onboardingCmd},
+				Runner: sandbox.Local{Timeout: 45 * time.Minute}},
+			Paths: gates.OnboardingPaths,
+		})
+	}
+	return gs
 }
 
 func cmdRun(ctx context.Context, args []string) error {
