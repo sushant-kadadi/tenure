@@ -96,6 +96,22 @@ Four rules keep the ladder safe:
 - **Agents can't grant themselves tenure.** Changes to `policy/`, `exemplars/`, CI and build files
   are always high-risk.
 
+## See it in five minutes, no API key
+
+```bash
+go build -o tenure ./cmd/tenure
+./tenure demo
+```
+
+Six acts on a throwaway repo: a ticket goes down the line (with a failing first attempt and a
+review round), a human approves it, the scope earns L2 from evidence, a low-risk change
+auto-merges, a change adding RSA/ECDSA gets routed back to a human by the PQC gate, and a
+production failure demotes the scope. Scripted agents stand in for the model; worktrees,
+`go test`, gates, risk, the event log and the ladder are all real. See
+[docs/STORY.md](docs/STORY.md) for how tenure fits with
+[first-day](https://github.com/sushant-kadadi/first-day) and
+[agent-delivery-index](https://github.com/sushant-kadadi/agent-delivery-index).
+
 ## Why it's different
 
 | Idea | What tenure does |
@@ -103,7 +119,7 @@ Four rules keep the ladder safe:
 | **Autonomy is earned per scope** | The ladder above, driven by delivery outcomes rather than a fixed rule. |
 | **Judgment as code: exemplars** | `tenure mine` pulls review comments from a repo's merged PRs, clusters them with a model and writes YAML rules ("exemplars") the coding and review agents must follow. Institutional knowledge lives in review threads, not docs. |
 | **Risk decides who looks** | Risk combines size, sensitive paths, missing tests, gate warnings and the **exact Bazel reverse-dependency blast radius** (`bazel query rdeps`). |
-| **Gates nobody skips** | Build and test, secrets, and a **post-quantum crypto gate** that flags new RSA/ECDSA/ECDH/Ed25519 and weak primitives in Go, Rust, C++ and Python. |
+| **Gates nobody skips** | Build and test, secrets, a **post-quantum crypto gate** that flags new RSA/ECDSA/ECDH/Ed25519 and weak primitives in Go, Rust, C++ and Python, and an optional **onboarding gate** ([first-day](https://github.com/sushant-kadadi/first-day)) for docs and build changes. |
 | **Measured, agent vs human** | `tenure report` gives DORA Core 4 plus trust metrics (review acceptance, rework, abandon rate, tokens and $ per merged change), split by agent and human. |
 | **Runs anywhere** | One Go binary with no third-party Go dependencies. CLI for laptops, `serve` plus a Helm chart for Kubernetes, the Anthropic API or any OpenAI-compatible server (vLLM, SGLang, Emmy), so air-gapped installs can run their own open-weight model. |
 
@@ -141,6 +157,7 @@ No Bazel locally? Use `--test "go test ./..."` and `--bazel-rdeps=false`.
 | `tenure ladder` | Evaluate promotions and demotions per scope |
 | `tenure mine` | Mine review history into exemplars |
 | `tenure serve` | HTTP API for Kubernetes and on-prem installs |
+| `tenure demo` | The whole story end to end with scripted agents, no API key |
 
 ### Self-hosted models
 
@@ -157,12 +174,24 @@ export FACTORY_MODEL=Qwen/Qwen3-Coder-30B-A3B-Instruct   # the name the server s
 # export OPENAI_API_KEY=...                  # only if the server requires one
 export FACTORY_TEMPERATURE=0 FACTORY_SEED=1  # repeatable runs
 export FACTORY_MAX_OUTPUT_TOKENS=8192        # keep prompt + output inside the context window
-export FACTORY_PRICE_IN=0 FACTORY_PRICE_OUT=0  # per-million-token prices for the cost metric
+export FACTORY_PRICE_IN=0 FACTORY_PRICE_OUT=0  # per-million-token prices for the cost metric;
+                                               # set from your GPU cost per token, or 0
 ./tenure run --ticket tickets/001-ratelimit-wait.md
 ```
 
 `<think>` blocks from reasoning models are stripped before the pipeline parses the answer.
 In the Helm chart, set `model.provider: openai` and `model.baseURL` to the in-cluster service.
+
+### Onboarding gate (first-day)
+
+Changes to docs, build files or dependency manifests can break a new engineer's setup without
+failing any test. Add [first-day](https://github.com/sushant-kadadi/first-day) as a gate and it
+runs an onboarding agent against the change's worktree, only when such files change:
+
+```bash
+./tenure run --ticket tickets/001-ratelimit-wait.md \
+  --onboarding-cmd "first-day . --quiet --out .tenure/onboarding"
+```
 
 ### Mine your own exemplars
 
@@ -182,7 +211,7 @@ your Git and CD history (see the [Agent Delivery Index](https://github.com/susha
 ## Status and results
 
 **v0.1, early.** The full line (plan, code with a failing first iteration, test repair, review,
-fix, gates, risk, decision, event log) runs end to end with scripted agents in `go test ./...`.
+fix, gates, risk, decision, event log) runs end to end with scripted agents in `go test ./...` and `tenure demo`.
 Recorded live runs against the Claude API on the demo tickets will be committed here as they
 are collected.
 
@@ -196,6 +225,8 @@ run themselves can safely take on:
   Go, Rust and C++ projects, scored by the tests from their actual fixes.
 - Report change failure rate, rework, review acceptance, autonomy level and cost per merged
   change, by language and change type, across a range of promotion thresholds.
+- Compare serving engines inside the agent loop: end-to-end time and cost per merged change,
+  not just tokens per second.
 
 The result is meant to be a routing policy: which changes can go to the self-hosted model, at
 what autonomy level, and which should stay with a stronger model or a human.

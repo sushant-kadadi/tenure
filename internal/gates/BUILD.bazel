@@ -5,7 +5,10 @@ go_library(
     srcs = ["gates.go"],
     importpath = "github.com/sushant-kadadi/tenure/internal/gates",
     visibility = ["//:__subpackages__"],
-    deps = ["//internal/sandbox"],
+    deps = [
+        "//internal/exemplar",
+        "//internal/sandbox",
+    ],
 )
 
 go_test(
