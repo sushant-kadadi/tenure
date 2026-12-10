@@ -47,6 +47,7 @@ func TestDemoTellsTheWholeStory(t *testing.T) {
 		"NOTIFY-1": autonomy.NeedsApproval, // L1: a human approves
 		"NOTIFY-2": autonomy.AutoMerge,     // earned L2, low risk
 		"NOTIFY-3": autonomy.NeedsApproval, // L2, but PQC warnings raise the risk
+		"NOTIFY-4": autonomy.NeedsApproval, // L2, but hiding a test in Bazel is high risk
 	}
 	for id, a := range want {
 		if actions[id] != string(a) {
@@ -57,8 +58,8 @@ func TestDemoTellsTheWholeStory(t *testing.T) {
 		t.Errorf("ladder moves = %v, want promote to L2 then demote to L1", ladder)
 	}
 	reports, _ := filepath.Glob(filepath.Join(dir, ".tenure", "changes", "*.md"))
-	if len(reports) != 3 {
-		t.Errorf("want 3 change reports, got %d", len(reports))
+	if len(reports) != 4 {
+		t.Errorf("want 4 change reports, got %d", len(reports))
 	}
 }
 

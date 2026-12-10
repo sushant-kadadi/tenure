@@ -23,6 +23,10 @@ type Input struct {
 	RdepsKnown   bool // false when bazel was unavailable
 	TestsChanged bool
 	GateWarnings int
+	// BuildGraphFindings counts build-graph shortcuts (widened visibility,
+	// hidden tests, sandbox escapes, unpinned deps). Any of them makes the
+	// change high risk, so a person always reviews it.
+	BuildGraphFindings int
 }
 
 // Config tunes the scorer.
@@ -116,6 +120,13 @@ func Score(cfg Config, in Input) Result {
 			pts = 30
 		}
 		add("gate-warnings", pts, fmt.Sprintf("%d non-blocking findings", in.GateWarnings))
+	}
+	if in.BuildGraphFindings > 0 {
+		pts := cfg.HighAt
+		if pts < 1 {
+			pts = 1
+		}
+		add("build-graph", pts, fmt.Sprintf("%d Bazel build-graph shortcut(s): a human must review", in.BuildGraphFindings))
 	}
 	switch {
 	case r.Score >= cfg.HighAt:

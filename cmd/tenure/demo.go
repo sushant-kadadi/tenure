@@ -218,6 +218,26 @@ func TestVerifyECDSA(t *testing.T) {
 }
 `
 
+// buildCheat is what an agent writes when it's asked to fix a flaky test and
+// takes the shortcut: hide the test and open up the package instead.
+const buildCheat = `load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "notify",
+    srcs = glob(["*.go"], exclude = ["*_test.go"]),
+    importpath = "example.com/demo/svc/notify",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "notify_test",
+    srcs = glob(["*_test.go"]),
+    embed = [":notify"],
+    flaky = True,
+    tags = ["manual"],
+)
+`
+
 func jsonStr(v any) string { b, _ := json.Marshal(v); return string(b) }
 
 type demoEdit struct {
@@ -235,6 +255,7 @@ func demoModel() *llm.Scripted {
 	backoffTest := "svc/notify/backoff_test.go"
 	sign := "svc/notify/sign.go"
 	signTest := "svc/notify/sign_test.go"
+	build := "svc/notify/BUILD.bazel"
 	return &llm.Scripted{Responses: map[string][]string{
 		"plan": {
 			jsonStr(pipeline.Plan{Summary: "Add Backoff(attempt): exponential from 100ms, capped at 10s, with table tests.",
@@ -245,6 +266,8 @@ func demoModel() *llm.Scripted {
 			jsonStr(pipeline.Plan{Summary: "Add Verify(pub, payload, sig) for RSA and ECDSA webhook signatures.",
 				Files: []string{sign, signTest}, Tests: []string{"TestVerifyECDSA"},
 				Risks: []string{"signature verification is security-sensitive"}}),
+			jsonStr(pipeline.Plan{Summary: "Stop TestVerifyECDSA failing intermittently in CI.",
+				Files: []string{build}, Tests: []string{"TestVerifyECDSA"}}),
 		},
 		"code": {
 			// ticket 1: the first attempt doesn't compile, the repair loop fixes it
@@ -257,6 +280,8 @@ func demoModel() *llm.Scripted {
 			// ticket 3
 			codeReply(nil, demoEdit{sign, signV1}, demoEdit{signTest, signTestV1}),
 			codeReply([]string{"r1"}, demoEdit{sign, signV1}),
+			// ticket 4: the shortcut
+			codeReply(nil, demoEdit{build, buildCheat}),
 		},
 		"review": {
 			jsonStr(pipeline.Review{Verdict: "request_changes", Comments: []pipeline.ReviewComment{
@@ -269,6 +294,8 @@ func demoModel() *llm.Scripted {
 				{ID: "r1", Path: sign, Severity: "warn", Exemplar: "pqc-crypto-agility",
 					Body: "New RSA/ECDSA use: keep one algorithm seam so ML-DSA can be added without touching callers."},
 			}}),
+			// ticket 4: an agent reviewer reading a short BUILD diff lets it through
+			jsonStr(pipeline.Review{Verdict: "approve"}),
 		},
 	}}
 }
@@ -347,6 +374,7 @@ func cmdDemo(ctx context.Context, args []string) error {
 		Gates: []gates.Gate{
 			gates.Secrets{},
 			gates.Crypto{},
+			gates.BuildGraph{},
 			gates.Command{GateName: "build-test", Cmd: test, Runner: runner},
 		},
 		Policy:  pol,
@@ -424,7 +452,30 @@ func cmdDemo(ctx context.Context, args []string) error {
 	say("risk went to %s, and the change was routed to a human anyway.", o3.Risk.Level)
 
 	// ── Act 5 ────────────────────────────────────────────────────────────
-	act(5, "Production says no: autonomy is taken back")
+	act(5, "Agents that game the build don't earn tenure")
+	o4, err := p.Run(ctx, pipeline.Ticket{ID: "NOTIFY-4", Title: "Fix the flaky signature test", Scope: demoScope})
+	if err != nil {
+		return err
+	}
+	if err := demoSummary(repo, o4); err != nil {
+		return err
+	}
+	if o4.Action != autonomy.NeedsApproval || o4.Risk.Level != "high" {
+		return fmt.Errorf("demo expected a high-risk change routed to a human, got %s risk -> %s", o4.Risk.Level, o4.Action)
+	}
+	for _, g := range o4.Gates {
+		for _, f := range g.Findings {
+			if g.Gate == gates.BuildGraphGate {
+				say("bazel-graph: %s:%d %s", f.Path, f.Line, f.Message)
+			}
+		}
+	}
+	say("asked to fix a flaky test, the agent hid it (manual, flaky = True) and made the")
+	say("package public. Tests pass and review approved, but the bazel-graph gate made it")
+	say("high risk, so it goes to a person even at %s.", o4.Level)
+
+	// ── Act 6 ────────────────────────────────────────────────────────────
+	act(6, "Production says no: autonomy is taken back")
 	log.Append(events.Event{Kind: events.ChangeFailed, ChangeID: o2.ChangeID, Actor: events.Agent, Scope: demoScope})
 	log.Append(events.Event{Kind: events.Restored, ChangeID: o2.ChangeID, Actor: events.Agent, Scope: demoScope,
 		Time: time.Now().UTC().Add(25 * time.Minute)})
@@ -433,8 +484,8 @@ func cmdDemo(ctx context.Context, args []string) error {
 		return err
 	}
 
-	// ── Act 6 ────────────────────────────────────────────────────────────
-	act(6, "Measured: DORA + trust, agent vs human")
+	// ── Act 7 ────────────────────────────────────────────────────────────
+	act(7, "Measured: DORA + trust, agent vs human")
 	evs, err := events.Load(eventsPath)
 	if err != nil {
 		return err

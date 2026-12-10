@@ -27,7 +27,7 @@ flowchart LR
   end
   subgraph outer["Outer loop: gates nobody skips"]
     C --> R[Review agent<br/>follows exemplars]
-    R --> G[Gates<br/>build-test · secrets · PQC crypto · onboarding]
+    R --> G[Gates<br/>build-test · secrets · PQC crypto · Bazel graph · onboarding]
     G --> K[Risk<br/>size · sensitive paths · Bazel blast radius · warnings]
     K --> D{Autonomy decision<br/>scope level × risk}
   end

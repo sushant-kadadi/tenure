@@ -139,7 +139,7 @@ type lineFlags struct {
 	common
 	base, testCmd, dockerImage, dockerNetwork, deployCmd string
 	onboardingCmd                                        string
-	bazelRdeps, cryptoBlock, apply                       bool
+	bazelRdeps, cryptoBlock, graphBlock, apply           bool
 	iterations                                           int
 }
 
@@ -151,6 +151,7 @@ func (lf *lineFlags) register(fs *flag.FlagSet) {
 	fs.StringVar(&lf.dockerNetwork, "docker-network", "none", "docker network for the sandbox")
 	fs.BoolVar(&lf.bazelRdeps, "bazel-rdeps", true, "use `bazel query rdeps` for blast radius")
 	fs.BoolVar(&lf.cryptoBlock, "crypto-block", false, "fail (not warn) on new quantum-vulnerable crypto")
+	fs.BoolVar(&lf.graphBlock, "graph-block", false, "fail (not just escalate) on Bazel build-graph shortcuts")
 	fs.BoolVar(&lf.apply, "apply", false, "carry out auto_merge / auto_deploy decisions locally")
 	fs.StringVar(&lf.deployCmd, "deploy-cmd", "", "command run on auto_deploy (records a deploy on success)")
 	fs.IntVar(&lf.iterations, "iterations", 3, "max code/test iterations")
@@ -204,6 +205,7 @@ func (lf *lineFlags) gates(test []string, runner sandbox.Runner) []gates.Gate {
 	gs := []gates.Gate{
 		gates.Secrets{},
 		gates.Crypto{Block: lf.cryptoBlock},
+		gates.BuildGraph{Block: lf.graphBlock},
 		gates.Command{GateName: "build-test", Cmd: test, Runner: runner},
 	}
 	if lf.onboardingCmd != "" {

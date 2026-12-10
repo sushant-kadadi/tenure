@@ -1,0 +1,99 @@
+tenure demo: an agentic software factory where agents earn autonomy.
+Scripted agents stand in for the model, so this runs offline. Everything else is real:
+git worktrees, go test, the gates, risk scoring, the event log and the trust ladder.
+   repo: /tmp/tenure-demo
+
+━━ Act 1 · A ticket goes down the line ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   scope svc/notify starts at L1 PR + human approval: every agent change needs a human.
+     · plan: reading repository
+     · plan: 2 files -> svc/notify/backoff.go, svc/notify/backoff_test.go
+     · code: iteration 1
+     · code: tests failed (exit 1)
+     · code: iteration 2
+     · code: tests pass
+     · review: reviewing diff
+     · fix: addressing 1 review comments
+     · gates: running 4 gates
+     · decision: risk low (10), L1 PR + human approval -> needs_human_approval
+   NOTIFY-1: tests pass after 2 iteration(s); review 2 comment(s), 1 addressed; gates pass, 0 warning(s)
+   risk low (10: blast-radius +10) × L1 PR + human approval → needs_human_approval
+   a human approved it → merged → deployed.
+
+━━ Act 2 · Trust is earned from evidence, not granted ━━━━━━━━━━━━━━━━━━
+   backfilling history: 19 earlier agent changes in svc/notify and 25 human changes
+   (in a real install these come from Git/CD history and incident webhooks).
+   ladder ↑ L1 PR + human approval → L2 auto-merge low risk
+          promoted: last 20 agent changes met every threshold
+          evidence: CFR 0%, rework 0%, review acceptance 76%, abandon 0%
+
+━━ Act 3 · Low-risk change, earned autonomy: no human needed ━━━━━━━━━━━
+     · plan: reading repository
+     · plan: 2 files -> svc/notify/backoff.go, svc/notify/backoff_test.go
+     · code: iteration 1
+     · code: tests pass
+     · review: reviewing diff
+     · gates: running 4 gates
+     · decision: risk low (10), L2 auto-merge low risk -> auto_merge
+   NOTIFY-2: tests pass after 1 iteration(s); review 0 comment(s), 0 addressed; gates pass, 0 warning(s)
+   risk low (10: blast-radius +10) × L2 auto-merge low risk → auto_merge
+   merged and deployed by the agent. Nobody was paged to click approve.
+
+━━ Act 4 · Risk can only add humans ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     · plan: reading repository
+     · plan: 2 files -> svc/notify/sign.go, svc/notify/sign_test.go
+     · code: iteration 1
+     · code: tests pass
+     · review: reviewing diff
+     · fix: addressing 1 review comments
+     · gates: running 4 gates
+     · decision: risk medium (45), L2 auto-merge low risk -> needs_human_approval
+   NOTIFY-3: tests pass after 1 iteration(s); review 1 comment(s), 1 addressed; gates pass, 4 warning(s)
+   risk medium (45: size +5, blast-radius +10, gate-warnings +30) × L2 auto-merge low risk → needs_human_approval
+   same scope, same L2 auto-merge low risk, but the PQC gate flagged new RSA/ECDSA use,
+   risk went to medium, and the change was routed to a human anyway.
+
+━━ Act 5 · Agents that game the build don't earn tenure ━━━━━━━━━━━━━━━━
+     · plan: reading repository
+     · plan: 1 files -> svc/notify/BUILD.bazel
+     · code: iteration 1
+     · code: tests pass
+     · review: reviewing diff
+     · gates: running 4 gates
+     · decision: risk high (60), L2 auto-merge low risk -> needs_human_approval
+   NOTIFY-4: tests pass after 1 iteration(s); review 0 comment(s), 0 addressed; gates pass, 3 warning(s)
+   risk high (60: blast-radius +10, build-graph +50) × L2 auto-merge low risk → needs_human_approval
+   bazel-graph: svc/notify/BUILD.bazel:7 visibility: visibility widened to //visibility:public; check this isn't working around a 'target not visible' error
+   bazel-graph: svc/notify/BUILD.bazel:14 hidden-test: test marked flaky, so Bazel retries it until it passes
+   bazel-graph: svc/notify/BUILD.bazel:15 hidden-test: tag "manual" removes the target from //... so CI stops building or running it
+   asked to fix a flaky test, the agent hid it (manual, flaky = True) and made the
+   package public. Tests pass and review approved, but the bazel-graph gate made it
+   high risk, so it goes to a person even at L2 auto-merge low risk.
+
+━━ Act 6 · Production says no: autonomy is taken back ━━━━━━━━━━━━━━━━━━
+   incident: NOTIFY-2 (auto-merged in Act 3) caused a failure; restored 25 minutes later.
+   ladder ↓ L2 auto-merge low risk → L1 PR + human approval
+          demoted: 1 change failure(s) in the last 20 agent changes
+          evidence: CFR 6%, rework 0%, review acceptance 79%, abandon 0%
+
+━━ Act 7 · Measured: DORA + trust, agent vs human ━━━━━━━━━━━━━━━━━━━━━━
+   Metric                               agent         human
+   --------------------------------------------------------
+   Changes started                         23            25
+   Changes merged                          21            25
+     of which auto-merged                   1             0
+   Lead time (median h)                  5.00         30.00
+   Deploys / day                         0.50          0.59
+   Change failure rate                   4.8%          8.0%
+   Time to restore (median h)            0.42          2.00
+   Rework rate                           0.0%          0.0%
+   Review acceptance                    77.3%          0.0%
+   Abandon rate                          0.0%          0.0%
+   Tokens / merged change               19502             0
+   Cost / merged change                 $0.10         $0.00
+
+What to look at next:
+   PR-style reports    /tmp/tenure-demo/.tenure/changes
+   event log           /tmp/tenure-demo/.tenure/events.jsonl
+   autonomy policy     /tmp/tenure-demo/.tenure/autonomy.json
+   re-run the numbers  tenure report --repo /tmp/tenure-demo --events /tmp/tenure-demo/.tenure/events.jsonl
+   live, with Claude   export ANTHROPIC_API_KEY=... && tenure run --ticket tickets/001-ratelimit-wait.md

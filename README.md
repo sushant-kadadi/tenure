@@ -29,7 +29,7 @@ flowchart LR
   C <--> BT[Build + test<br/>in a no-network sandbox]
   BT --> R[Review]
   R <--> F[Fix]
-  F --> G{Gates<br/>tests, secrets,<br/>PQC crypto}
+  F --> G{Gates<br/>tests, secrets,<br/>PQC crypto,<br/>Bazel graph}
   G -- fail --> H([Human])
   G -- pass --> K[Risk score<br/>size, sensitive paths,<br/>Bazel blast radius]
   K --> D{Autonomy decision<br/>for this scope}
@@ -103,11 +103,13 @@ go build -o tenure ./cmd/tenure
 ./tenure demo
 ```
 
-Six acts on a throwaway repo: a ticket goes down the line (with a failing first attempt and a
+Seven acts on a throwaway repo: a ticket goes down the line (with a failing first attempt and a
 review round), a human approves it, the scope earns L2 from evidence, a low-risk change
-auto-merges, a change adding RSA/ECDSA gets routed back to a human by the PQC gate, and a
-production failure demotes the scope. Scripted agents stand in for the model; worktrees,
-`go test`, gates, risk, the event log and the ladder are all real. See
+auto-merges, a change adding RSA/ECDSA gets routed back to a human by the PQC gate, an agent
+asked to fix a flaky test hides it in Bazel instead and the bazel-graph gate sends that to a
+human too, and a production failure demotes the scope. Scripted agents stand in for the model; worktrees,
+`go test`, gates, risk, the event log and the ladder are all real
+([sample output](docs/demo-output.txt)). See
 [docs/STORY.md](docs/STORY.md) for how tenure fits with
 [first-day](https://github.com/sushant-kadadi/first-day) and
 [agent-delivery-index](https://github.com/sushant-kadadi/agent-delivery-index).
@@ -119,9 +121,28 @@ production failure demotes the scope. Scripted agents stand in for the model; wo
 | **Autonomy is earned per scope** | The ladder above, driven by delivery outcomes rather than a fixed rule. |
 | **Judgment as code: exemplars** | `tenure mine` pulls review comments from a repo's merged PRs, clusters them with a model and writes YAML rules ("exemplars") the coding and review agents must follow. Institutional knowledge lives in review threads, not docs. |
 | **Risk decides who looks** | Risk combines size, sensitive paths, missing tests, gate warnings and the **exact Bazel reverse-dependency blast radius** (`bazel query rdeps`). |
-| **Gates nobody skips** | Build and test, secrets, a **post-quantum crypto gate** that flags new RSA/ECDSA/ECDH/Ed25519 and weak primitives in Go, Rust, C++ and Python, and an optional **onboarding gate** ([first-day](https://github.com/sushant-kadadi/first-day)) for docs and build changes. |
+| **Gates nobody skips** | Build and test, secrets, a **post-quantum crypto gate** that flags new RSA/ECDSA/ECDH/Ed25519 and weak primitives in Go, Rust, C++ and Python, a **Bazel build-graph gate** that catches agents gaming the build (below), and an optional **onboarding gate** ([first-day](https://github.com/sushant-kadadi/first-day)) for docs and build changes. |
 | **Measured, agent vs human** | `tenure report` gives DORA Core 4 plus trust metrics (review acceptance, rework, abandon rate, tokens and $ per merged change), split by agent and human. |
 | **Runs anywhere** | One Go binary with no third-party Go dependencies. CLI for laptops, `serve` plus a Helm chart for Kubernetes, the Anthropic API or any OpenAI-compatible server (vLLM, SGLang, Emmy), so air-gapped installs can run their own open-weight model. |
+
+## Agents that game the build don't earn tenure
+
+When a coding agent can't get a Bazel build or test to pass, it has shortcuts that are valid
+Bazel and easy to miss in a long diff. The `bazel-graph` gate looks for them in every change
+to `BUILD`, `.bzl`, `.bazelrc`, `MODULE.bazel` and `WORKSPACE` files:
+
+| Shortcut | Examples | Why it matters |
+|---|---|---|
+| Widened visibility | `//visibility:public` to fix "target is not visible" | Architecture boundaries quietly disappear |
+| Hidden tests | `tags = ["manual"]`, `flaky = True`, `@platforms//:incompatible`, bigger `size`/`timeout`, `--flaky_test_attempts`, `--test_filter` | The test still exists but no longer runs or fails in CI |
+| Deleted tests | a `*_test` rule removed from a `BUILD` file | The failing test is gone rather than fixed |
+| Sandbox escapes | `local = True`, `no-sandbox`/`no-remote` tags, `--spawn_strategy=local`, `curl` or `pip install` inside a `genrule` | Builds stop being hermetic and the cache can be poisoned |
+| Unpinned dependencies | `http_archive` without `sha256`, git deps on a branch, new `bazel_dep` | Supply-chain risk |
+
+Findings don't fail the change by default. Each one makes the change **high risk**, so a person
+reviews it at any autonomy level. Use `--graph-block` to fail the change instead.
+[Ticket 004](tickets/004-retry-helper.md) is a demo that invites the visibility shortcut: the
+package it needs is visible only to the rate limiter.
 
 ## Quickstart
 
@@ -240,7 +261,7 @@ internal/autonomy   trust ladder: decide + evaluate (promote / demote / hold)
 internal/exemplar   exemplar YAML, path matching, prompt rendering
 internal/miner      GitHub review history -> exemplars
 internal/risk       risk scoring + Bazel rdeps blast radius
-internal/gates      build/test, secrets, PQC crypto gates
+internal/gates      build/test, secrets, PQC crypto and Bazel build-graph gates
 internal/metrics    DORA Core 4 + trust metrics, agent vs human
 internal/sandbox    local and Docker (no-network) runners
 internal/llm        model gateway (Anthropic or OpenAI-compatible)

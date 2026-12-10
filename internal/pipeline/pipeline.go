@@ -300,7 +300,10 @@ func (p *Pipeline) Run(ctx context.Context, t Ticket) (*Outcome, error) {
 	if err != nil {
 		return o, err
 	}
-	in := risk.Input{Files: changed, Additions: add, Deletions: del, GateWarnings: gates.WarnCount(o.Gates)}
+	graph := gates.CountGate(o.Gates, gates.BuildGraphGate)
+	in := risk.Input{Files: changed, Additions: add, Deletions: del,
+		// build-graph findings get their own high-risk factor; don't count them twice
+		GateWarnings: gates.WarnCount(o.Gates) - warnsFrom(o.Gates, gates.BuildGraphGate), BuildGraphFindings: graph}
 	for _, f := range changed {
 		if risk.IsTest(f) {
 			in.TestsChanged = true
@@ -485,4 +488,15 @@ func truncate(s string, n int) string {
 		return s
 	}
 	return s[:n] + "\n...(truncated)"
+}
+
+// warnsFrom counts the warnings raised by one gate.
+func warnsFrom(rs []gates.Result, gate string) int {
+	n := 0
+	for _, r := range rs {
+		if r.Gate == gate {
+			n += gates.WarnCount([]gates.Result{r})
+		}
+	}
+	return n
 }
