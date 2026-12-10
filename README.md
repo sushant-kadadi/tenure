@@ -21,13 +21,29 @@ ticket ─▶ plan ─▶ code ⇄ build/test ─▶ review ⇄ fix ─▶ gates
 | **Autonomy is earned per scope** | An L0–L3 ladder per area of the codebase (`targets/go`, `payments`, ...). Promotion needs N recent agent changes that meet thresholds on change-failure rate, rework, review acceptance and abandon rate. Any production failure demotes immediately. Ceilings keep sensitive scopes (policy, auth) supervised forever. |
 | **Judgment as code: exemplars** | `tenure mine` pulls review comments from a repo's merged PRs, clusters them with a model and writes YAML rules ("exemplars") that the coding and review agents must follow. The institutional knowledge lives in review threads, not docs. |
 | **Risk decides who looks** | Medium/high-risk changes always get a human, whatever the level. Risk combines size, sensitive paths, missing tests, gate warnings and the **exact Bazel reverse-dependency blast radius** (`bazel query rdeps`). |
-| **Gates nobody skips** | Build+test, secrets, and a **post-quantum crypto gate** that flags new RSA/ECDSA/ECDH/Ed25519 and weak primitives in Go, Rust, C++ and Python (warn or block). |
+| **Gates nobody skips** | Build+test, secrets, a **post-quantum crypto gate** that flags new RSA/ECDSA/ECDH/Ed25519 and weak primitives in Go, Rust, C++ and Python (warn or block), and an optional **onboarding gate** ([first-day](https://github.com/sushant-kadadi/first-day)) for docs and build changes. |
 | **Measured, agent vs human** | Every stage writes to one event log. `tenure report` gives DORA Core 4 plus trust metrics (review acceptance, rework, abandon rate, tokens and $ per merged change), split by agent and human. |
 | **Runs anywhere** | One Go binary, no third-party Go dependencies. CLI for laptops, `serve` + Helm chart for Kubernetes, Anthropic API or any OpenAI-compatible server (vLLM, SGLang, Emmy), so on-prem / air-gapped installs can run their own open-weight model, Docker sandbox with no network by default. |
 
 The trust-ladder and exemplar ideas are inspired by Andrew Swerdlow's public talks on how
 Roblox scaled AI code review and autonomous merges ("Trust Is How Autonomy Scales", ELC 2026;
 "Prompt to Prod", QCon AI 2026). This is an independent implementation.
+
+## See it in five minutes, no API key
+
+```bash
+go build -o tenure ./cmd/tenure
+./tenure demo
+```
+
+Six acts on a throwaway repo: a ticket goes down the line (with a failing first attempt and a
+review round), a human approves it, the scope earns L2 from evidence, a low-risk change
+auto-merges, a change adding RSA/ECDSA gets routed back to a human by the PQC gate, and a
+production failure demotes the scope. Scripted agents stand in for the model; worktrees,
+`go test`, gates, risk, the event log and the ladder are all real. See
+[docs/STORY.md](docs/STORY.md) for the end-to-end narrative across tenure,
+[first-day](https://github.com/sushant-kadadi/first-day) and
+[agent-delivery-index](https://github.com/sushant-kadadi/agent-delivery-index).
 
 ## Quickstart
 
@@ -78,6 +94,17 @@ export FACTORY_PRICE_IN=0 FACTORY_PRICE_OUT=0  # per-million-token prices for th
 `<think>` blocks from reasoning models are stripped before the pipeline parses the answer.
 In the Helm chart, set `model.provider: openai` and `model.baseURL` to the in-cluster service.
 
+### Onboarding gate (first-day)
+
+Changes to docs, build files or dependency manifests can break a new engineer's setup without
+failing any test. Add [first-day](https://github.com/sushant-kadadi/first-day) as a gate and it
+runs an onboarding agent against the change's worktree, only when such files change:
+
+```bash
+./tenure run --ticket tickets/001-ratelimit-wait.md \
+  --onboarding-cmd "first-day . --quiet --out .tenure/onboarding"
+```
+
 ### Mine your own exemplars
 
 ```bash
@@ -107,7 +134,7 @@ Policy lives in [`policy/autonomy.json`](policy/autonomy.json). Changes to `poli
 ## Layout
 
 ```
-cmd/tenure          CLI + HTTP server
+cmd/tenure          CLI + HTTP server + `tenure demo`
 internal/pipeline   the factory line (plan, code, review, fix, gates, risk, decision)
 internal/autonomy   trust ladder: Decide + Evaluate (promote / demote / hold)
 internal/exemplar   exemplar YAML, path matching, prompt rendering
@@ -128,7 +155,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for design decisions and the ro
 
 v0.1, early. The full line (plan, code with a failing first iteration, test repair, review,
 fix, gates, risk, decision, event log) runs end to end with scripted agents in
-`go test ./...`. Live runs against the Claude API on the demo tickets, and results on real
+`go test ./...` and `tenure demo`. Live runs against the Claude API on the demo tickets, and results on real
 tickets, will be published here as they're collected. Built by [Sushant Kadadi](https://github.com/sushant-kadadi).
 
 ### Next experiment: what can a self-hosted model be trusted with?

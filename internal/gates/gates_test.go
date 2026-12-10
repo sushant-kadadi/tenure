@@ -43,3 +43,27 @@ func TestParseAndGates(t *testing.T) {
 		t.Fatal("warn count")
 	}
 }
+
+type countingGate struct{ runs *int }
+
+func (countingGate) Name() string { return "onboarding" }
+func (g countingGate) Run(context.Context, string, Change) Result {
+	*g.runs++
+	return Result{Gate: "onboarding", Pass: false}
+}
+
+func TestOnlyIfRunsOnlyForMatchingFiles(t *testing.T) {
+	runs := 0
+	g := OnlyIf{Inner: countingGate{&runs}, Paths: OnboardingPaths}
+	if r := g.Run(context.Background(), ".", Change{Files: []string{"svc/notify/retry.go"}}); !r.Pass || runs != 0 {
+		t.Fatalf("code-only change should skip: pass=%v runs=%d", r.Pass, runs)
+	}
+	for _, f := range []string{"README.md", "svc/api/go.mod", "MODULE.bazel", "docs/setup.md", "web/package.json"} {
+		if r := g.Run(context.Background(), ".", Change{Files: []string{f}}); r.Pass {
+			t.Fatalf("%s should have run the inner gate", f)
+		}
+	}
+	if runs != 5 {
+		t.Fatalf("runs=%d", runs)
+	}
+}
