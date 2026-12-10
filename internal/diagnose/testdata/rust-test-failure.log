@@ -1,0 +1,71 @@
+   Compiling rt v0.1.0 (/work/rt)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.37s
+     Running unittests src/lib.rs (target/debug/deps/rt-38792033c6f4ed5f)
+
+running 31 tests
+test tests::ok_0 ... ok
+test tests::ok_1 ... ok
+test tests::ok_10 ... ok
+test tests::ok_11 ... ok
+test tests::ok_12 ... ok
+test tests::ok_13 ... ok
+test tests::ok_14 ... ok
+test tests::ok_15 ... ok
+test tests::ok_16 ... ok
+test tests::ok_17 ... ok
+test tests::ok_18 ... ok
+test tests::ok_19 ... ok
+test tests::ok_2 ... ok
+test tests::ok_20 ... ok
+test tests::ok_21 ... ok
+test tests::ok_22 ... ok
+test tests::ok_23 ... ok
+test tests::ok_24 ... ok
+test tests::ok_25 ... ok
+test tests::ok_26 ... ok
+test tests::ok_27 ... ok
+test tests::ok_28 ... ok
+test tests::ok_29 ... ok
+test tests::ok_3 ... ok
+test tests::ok_4 ... ok
+test tests::ok_5 ... ok
+test tests::ok_6 ... ok
+test tests::ok_7 ... ok
+test tests::ok_8 ... ok
+test tests::ok_9 ... ok
+test tests::checksum_of_empty_is_zero ... FAILED
+
+failures:
+
+---- tests::checksum_of_empty_is_zero stdout ----
+
+thread 'tests::checksum_of_empty_is_zero' (740) panicked at src/lib.rs:36:46:
+assertion `left == right` failed
+  left: 1
+ right: 0
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/std/src/panicking.rs:689:5
+   1: core::panicking::panic_fmt
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:80:14
+   2: core::panicking::assert_failed_inner
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:439:17
+   3: core::panicking::assert_failed::<u32, u32>
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/panicking.rs:394:5
+   4: rt::tests::checksum_of_empty_is_zero
+             at ./src/lib.rs:36:46
+   5: rt::tests::checksum_of_empty_is_zero::{closure#0}
+             at ./src/lib.rs:36:43
+   6: <rt::tests::checksum_of_empty_is_zero::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/ops/function.rs:250:5
+   7: <fn() -> core::result::Result<(), alloc::string::String> as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/2d8144b7880597b6e6d3dfd63a9a9efae3f533d3/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+
+failures:
+    tests::checksum_of_empty_is_zero
+
+test result: FAILED. 30 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+error: test failed, to rerun pass `--lib`

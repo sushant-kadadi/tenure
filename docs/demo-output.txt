@@ -8,7 +8,7 @@ git worktrees, go test, the gates, risk scoring, the event log and the trust lad
      · plan: reading repository
      · plan: 2 files -> svc/notify/backoff.go, svc/notify/backoff_test.go
      · code: iteration 1
-     · code: tests failed (exit 1)
+     · code: tests failed (exit 1); sending 173 B of 173 B output
      · code: iteration 2
      · code: tests pass
      · review: reviewing diff

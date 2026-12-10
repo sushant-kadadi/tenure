@@ -1,0 +1,46 @@
+=== RUN   TestBackoff
+=== RUN   TestBackoff/attempt0
+    r_test.go:15: checking attempt 0
+=== RUN   TestBackoff/attempt1
+    r_test.go:15: checking attempt 1
+=== RUN   TestBackoff/attempt2
+    r_test.go:15: checking attempt 2
+=== RUN   TestBackoff/attempt3
+    r_test.go:15: checking attempt 3
+=== RUN   TestBackoff/attempt4
+    r_test.go:15: checking attempt 4
+=== RUN   TestBackoff/attempt5
+    r_test.go:15: checking attempt 5
+=== RUN   TestBackoff/attempt6
+    r_test.go:15: checking attempt 6
+=== RUN   TestBackoff/negative
+    r_test.go:15: checking attempt -1
+--- FAIL: TestBackoff (0.00s)
+    --- PASS: TestBackoff/attempt0 (0.00s)
+    --- PASS: TestBackoff/attempt1 (0.00s)
+    --- PASS: TestBackoff/attempt2 (0.00s)
+    --- PASS: TestBackoff/attempt3 (0.00s)
+    --- PASS: TestBackoff/attempt4 (0.00s)
+    --- PASS: TestBackoff/attempt5 (0.00s)
+    --- PASS: TestBackoff/attempt6 (0.00s)
+    --- FAIL: TestBackoff/negative (0.00s)
+panic: runtime error: negative shift amount [recovered]
+	panic: runtime error: negative shift amount
+
+goroutine 14 [running]:
+testing.tRunner.func1.2({0x54fee0, 0x6a06f0})
+	/usr/local/go1.24.7/src/testing/testing.go:1734 +0x21c
+testing.tRunner.func1()
+	/usr/local/go1.24.7/src/testing/testing.go:1737 +0x35e
+panic({0x54fee0?, 0x6a06f0?})
+	/usr/local/go1.24.7/src/runtime/panic.go:792 +0x132
+example.com/f.Backoff(...)
+	/work/gofail/r.go:3
+example.com/f.TestBackoff.func1(0xc0000b8e00)
+	/work/gofail/r_test.go:16 +0x16a
+testing.tRunner(0xc0000b8e00, 0xc00008ca20)
+	/usr/local/go1.24.7/src/testing/testing.go:1792 +0xf4
+created by testing.(*T).Run in goroutine 6
+	/usr/local/go1.24.7/src/testing/testing.go:1851 +0x413
+FAIL	example.com/f	0.004s
+FAIL

@@ -144,6 +144,40 @@ reviews it at any autonomy level. Use `--graph-block` to fail the change instead
 [Ticket 004](tickets/004-retry-helper.md) is a demo that invites the visibility shortcut: the
 package it needs is visible only to the rate limiter.
 
+## Agents see the cause, not the log
+
+When tests fail, most agent loops send the model the tail of the output. That wastes tokens
+and, worse, often drops the first error, which is usually the real cause. tenure sends a
+**distilled report** instead: for Bazel, the failed targets from the Build Event Protocol
+(`--build_event_json_file` and `--test_output=errors` are added automatically), and for any
+toolchain, the first occurrence of each error with a little context. Log lines from passing
+tests, include chains, standard-library frames and repeated template notes are dropped.
+
+Measured on real failure output from `go test`, g++, clang++, cargo and pytest
+([corpus and test](internal/diagnose)), against the 8,000-byte tail tenure used to send:
+
+| Log | Raw | Tail sent before | Distilled | Facts the tail lost |
+|---|---:|---:|---:|---|
+| clang++ template error | 20,067 B | 8,000 B | 1,495 B | 3 of 4, including the first error |
+| `go test -v` with an early compile error | 124,813 B | 8,000 B | 223 B | 2 of 2: the only error |
+| g++ template error | 4,288 B | 4,288 B | 501 B | none |
+| Go compile errors | 4,107 B | 4,107 B | 414 B | none |
+| pytest failure | 2,935 B | 2,935 B | 444 B | none |
+| Rust test failure | 2,626 B | 2,626 B | 324 B | none |
+| Go test panic | 1,689 B | 1,689 B | 473 B | none |
+| Rust compile errors | 1,600 B | 1,600 B | 599 B | none |
+| **All 8** | **162,125 B** | **33,245 B** | **4,473 B (−87%)** | **2 logs lost the cause** |
+
+The distilled report kept all 28 facts the test checks for (error locations, messages,
+assertion values). Every failed run logs a `test_feedback` event with raw and sent sizes, and
+`--raw-feedback` switches back to the tail so you can A/B the effect on repair rate and cost.
+Try it on your own logs:
+
+```bash
+go test ./... 2>&1 | ./tenure distill
+./tenure distill --bep build_events.json bazel-output.log
+```
+
 ## Quickstart
 
 ```bash
@@ -179,6 +213,7 @@ No Bazel locally? Use `--test "go test ./..."` and `--bazel-rdeps=false`.
 | `tenure mine` | Mine review history into exemplars |
 | `tenure serve` | HTTP API for Kubernetes and on-prem installs |
 | `tenure demo` | The whole story end to end with scripted agents, no API key |
+| `tenure distill` | Shrink build/test output to the failure report an agent gets |
 
 ### Self-hosted models
 
@@ -262,6 +297,7 @@ internal/exemplar   exemplar YAML, path matching, prompt rendering
 internal/miner      GitHub review history -> exemplars
 internal/risk       risk scoring + Bazel rdeps blast radius
 internal/gates      build/test, secrets, PQC crypto and Bazel build-graph gates
+internal/diagnose   distils build/test failures (BEP + toolchain output) for the agent
 internal/metrics    DORA Core 4 + trust metrics, agent vs human
 internal/sandbox    local and Docker (no-network) runners
 internal/llm        model gateway (Anthropic or OpenAI-compatible)

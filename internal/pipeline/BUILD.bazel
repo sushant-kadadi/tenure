@@ -5,7 +5,7 @@ go_library(
     srcs = ["pipeline.go", "prompts.go"],
     importpath = "github.com/sushant-kadadi/tenure/internal/pipeline",
     visibility = ["//:__subpackages__"],
-    deps = ["//internal/autonomy", "//internal/events", "//internal/exemplar", "//internal/gates", "//internal/jsonx", "//internal/llm", "//internal/risk", "//internal/sandbox"],
+    deps = ["//internal/autonomy", "//internal/diagnose", "//internal/events", "//internal/exemplar", "//internal/gates", "//internal/jsonx", "//internal/llm", "//internal/risk", "//internal/sandbox"],
 )
 
 go_test(

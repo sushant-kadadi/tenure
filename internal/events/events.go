@@ -28,6 +28,7 @@ const (
 	Reworked        = "reworked"         // change had to be modified/reverted within the rework window
 	AutonomyChanged = "autonomy_changed" // data: from, to, reason
 	ChangeAbandoned = "change_abandoned" // pipeline gave up
+	TestFeedback    = "test_feedback"    // data: stage, raw_bytes, sent_bytes, distilled(bool), bep_failures
 )
 
 // Actors.

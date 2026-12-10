@@ -8,6 +8,7 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"io"
 	"net/http"
 	"os"
 	"os/signal"
@@ -17,6 +18,7 @@ import (
 	"time"
 
 	"github.com/sushant-kadadi/tenure/internal/autonomy"
+	"github.com/sushant-kadadi/tenure/internal/diagnose"
 	"github.com/sushant-kadadi/tenure/internal/events"
 	"github.com/sushant-kadadi/tenure/internal/exemplar"
 	"github.com/sushant-kadadi/tenure/internal/gates"
@@ -42,6 +44,7 @@ Usage:
   tenure risk     [--base main]                         score the current diff
   tenure serve    [--addr :8080]                        HTTP API (for Kubernetes / on-prem installs)
   tenure demo     [--dir DIR]                           the whole factory end to end, offline (no API key)
+  tenure distill  [--bep FILE] [LOG]                    shrink build/test output to what an agent needs to fix it
   tenure version
 
 Common flags (all commands): --repo DIR --events FILE --policy FILE --exemplars DIR
@@ -103,6 +106,8 @@ func main() {
 		err = cmdServe(ctx, os.Args[2:])
 	case "demo":
 		err = cmdDemo(ctx, os.Args[2:])
+	case "distill":
+		err = cmdDistill(os.Args[2:])
 	case "version", "--version":
 		fmt.Println("tenure", version)
 	case "help", "-h", "--help":
@@ -137,10 +142,10 @@ func parseArgs(fs *flag.FlagSet, args []string) {
 
 type lineFlags struct {
 	common
-	base, testCmd, dockerImage, dockerNetwork, deployCmd string
-	onboardingCmd                                        string
-	bazelRdeps, cryptoBlock, graphBlock, apply           bool
-	iterations                                           int
+	base, testCmd, dockerImage, dockerNetwork, deployCmd    string
+	onboardingCmd                                           string
+	bazelRdeps, cryptoBlock, graphBlock, rawFeedback, apply bool
+	iterations                                              int
 }
 
 func (lf *lineFlags) register(fs *flag.FlagSet) {
@@ -152,6 +157,7 @@ func (lf *lineFlags) register(fs *flag.FlagSet) {
 	fs.BoolVar(&lf.bazelRdeps, "bazel-rdeps", true, "use `bazel query rdeps` for blast radius")
 	fs.BoolVar(&lf.cryptoBlock, "crypto-block", false, "fail (not warn) on new quantum-vulnerable crypto")
 	fs.BoolVar(&lf.graphBlock, "graph-block", false, "fail (not just escalate) on Bazel build-graph shortcuts")
+	fs.BoolVar(&lf.rawFeedback, "raw-feedback", false, "send the agent the raw tail of failing test output instead of a distilled report (A/B)")
 	fs.BoolVar(&lf.apply, "apply", false, "carry out auto_merge / auto_deploy decisions locally")
 	fs.StringVar(&lf.deployCmd, "deploy-cmd", "", "command run on auto_deploy (records a deploy on success)")
 	fs.IntVar(&lf.iterations, "iterations", 3, "max code/test iterations")
@@ -184,7 +190,7 @@ func (lf *lineFlags) build(progress func(string)) (*pipeline.Pipeline, *events.L
 	test := strings.Fields(lf.testCmd)
 	p := &pipeline.Pipeline{
 		Cfg: pipeline.Config{RepoDir: lf.repo, BaseRef: lf.base, TestCmd: test,
-			MaxCodeIterations: lf.iterations, UseBazelRdeps: lf.bazelRdeps},
+			MaxCodeIterations: lf.iterations, UseBazelRdeps: lf.bazelRdeps, RawFeedback: lf.rawFeedback},
 		Model:     model,
 		Exemplars: exs,
 		Runner:    runner,
@@ -689,6 +695,37 @@ func cmdServe(ctx context.Context, args []string) error {
 	fmt.Fprintln(os.Stderr, "tenure serving on", *addr)
 	if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 		return err
+	}
+	return nil
+}
+
+// cmdDistill prints the report an agent would get for a failing build or test
+// log, and how much smaller it is, to stderr.
+func cmdDistill(args []string) error {
+	fs := flag.NewFlagSet("distill", flag.ExitOnError)
+	bepPath := fs.String("bep", "", "Bazel --build_event_json_file output to read failed targets from")
+	_ = fs.Parse(args)
+	var raw []byte
+	var err error
+	if fs.NArg() > 0 {
+		raw, err = os.ReadFile(fs.Arg(0))
+	} else {
+		raw, err = io.ReadAll(os.Stdin)
+	}
+	if err != nil {
+		return err
+	}
+	var bep []byte
+	if *bepPath != "" {
+		if bep, err = os.ReadFile(*bepPath); err != nil {
+			return err
+		}
+	}
+	out := diagnose.Distill(string(raw), bep)
+	fmt.Print(out)
+	if len(raw) > 0 {
+		fmt.Fprintf(os.Stderr, "\n%d bytes -> %d bytes (%.1f%% smaller)\n", len(raw), len(out),
+			100*(1-float64(len(out))/float64(len(raw))))
 	}
 	return nil
 }
